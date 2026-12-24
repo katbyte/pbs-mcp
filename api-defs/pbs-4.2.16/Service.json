@@ -1,0 +1,21 @@
+{
+  "Name": "pbs",
+  "Package": "pbs",
+  "Title": "pbs",
+  "ApiVersion": "4.2.16",
+  "Source": "api-defs/pbs-apidoc-4.2.16.json",
+  "Auth": "PBSToken",
+  "Workarounds": [
+    "pbs-snapshot-files",
+    "pbs-task-log",
+    "pbs-node-fields",
+    "pbs-apt-digest",
+    "pbs-downloads",
+    "pbs-job-runs",
+    "pbs-job-depth",
+    "pbs-task-starts",
+    "pbs-namespace-removed",
+    "pbs-key-made",
+    "pbs-backup-log"
+  ]
+}

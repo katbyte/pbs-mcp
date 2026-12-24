@@ -1,0 +1,406 @@
+{
+  "Name": "Status",
+  "Tag": "status",
+  "Operations": [
+    {
+      "Name": "GetStatus",
+      "Method": "GET",
+      "Path": "/api2/json/status",
+      "Description": "Directory index.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetStatusAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetStatusDatastoreUsage",
+      "Method": "GET",
+      "Path": "/api2/json/status/datastore-usage",
+      "Description": "List Datastore usages and estimates",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetStatusDatastoreUsageAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetStatusMetrics",
+      "Method": "GET",
+      "Path": "/api2/json/status/metrics",
+      "Description": "Return backup server metrics.",
+      "Options": [
+        {
+          "Name": "history",
+          "Field": "History",
+          "In": "Query",
+          "Description": "Include historic values (last 30 minutes)",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "start-time",
+          "Field": "StartTime",
+          "In": "Query",
+          "Description": "Only return values with a timestamp > start-time. Only has an effect if 'history' is also set",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetStatusMetricsAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GetStatusAnswer",
+      "Fields": [
+        {
+          "Name": "Subdir",
+          "JsonName": "subdir",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "GetStatusDatastoreUsageAnswer",
+      "Description": "Status of a Datastore",
+      "Fields": [
+        {
+          "Name": "Avail",
+          "JsonName": "avail",
+          "Description": "The available bytes of the underlying storage. (-1 on error)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "BackendType",
+          "JsonName": "backend-type",
+          "Description": "Datastore backend type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Error",
+          "JsonName": "error",
+          "Description": "An error description, for example, when the datastore could not be looked up",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "EstimatedFullDate",
+          "JsonName": "estimated-full-date",
+          "Description": "Estimation of the UNIX epoch when the storage will be full.\nIt's calculated via a simple Linear Regression (Least Squares) over the RRD data of the\nlast Month. Missing if not enough data points are available yet. An estimate in the past\nmeans that usage is declining or not changing.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "GcStatus",
+          "JsonName": "gc-status",
+          "Description": "Garbage collection status.",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetStatusDatastoreUsageAnswerGcStatus"
+          }
+        },
+        {
+          "Name": "History",
+          "JsonName": "history",
+          "Description": "A list of usages of the past (last Month).",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Double"
+            }
+          }
+        },
+        {
+          "Name": "HistoryDelta",
+          "JsonName": "history-delta",
+          "Description": "History resolution (seconds)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "HistoryStart",
+          "JsonName": "history-start",
+          "Description": "History start time (epoch)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "MountStatus",
+          "JsonName": "mount-status",
+          "Description": "Current mounting status of a datastore, useful for removable datastores.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Store",
+          "JsonName": "store",
+          "Description": "Datastore name.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Total",
+          "JsonName": "total",
+          "Description": "The Size of the underlying storage in bytes.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Used",
+          "JsonName": "used",
+          "Description": "The used bytes of the underlying storage.",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetStatusDatastoreUsageAnswerGcStatus",
+      "Description": "Garbage collection status.",
+      "Fields": [
+        {
+          "Name": "CacheStats",
+          "JsonName": "cache-stats",
+          "Description": "Garbage collection cache statistics",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetStatusDatastoreUsageAnswerGcStatusCacheStats"
+          }
+        },
+        {
+          "Name": "DiskBytes",
+          "JsonName": "disk-bytes",
+          "Description": "Bytes used on disk.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DiskChunks",
+          "JsonName": "disk-chunks",
+          "Description": "Chunks used on disk.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IndexDataBytes",
+          "JsonName": "index-data-bytes",
+          "Description": "Sum of bytes referred by index files.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IndexFileCount",
+          "JsonName": "index-file-count",
+          "Description": "Number of processed index files.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PendingBytes",
+          "JsonName": "pending-bytes",
+          "Description": "Sum of pending bytes (pending removal - kept for safety).",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PendingChunks",
+          "JsonName": "pending-chunks",
+          "Description": "Number of pending chunks (pending removal - kept for safety).",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemovedBad",
+          "JsonName": "removed-bad",
+          "Description": "Number of chunks marked as .bad by verify that have been removed by GC.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemovedBytes",
+          "JsonName": "removed-bytes",
+          "Description": "Sum of removed bytes.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemovedChunks",
+          "JsonName": "removed-chunks",
+          "Description": "Number of removed chunks.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StillBad",
+          "JsonName": "still-bad",
+          "Description": "Number of chunks still marked as .bad after garbage collection.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Upid",
+          "JsonName": "upid",
+          "Description": "Unique Process/Task Identifier",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetStatusDatastoreUsageAnswerGcStatusCacheStats",
+      "Description": "Garbage collection cache statistics",
+      "Fields": [
+        {
+          "Name": "Hits",
+          "JsonName": "hits",
+          "Description": "Number of atime update cache hits",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Misses",
+          "JsonName": "misses",
+          "Description": "Number of atime update cache misses",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetStatusMetricsAnswer",
+      "Fields": [
+        {
+          "Name": "Data",
+          "JsonName": "data",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "GetStatusMetricsAnswerData"
+            }
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "GetStatusMetricsAnswerData",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Metric",
+          "JsonName": "metric",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Timestamp",
+          "JsonName": "timestamp",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Value",
+          "JsonName": "value",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    }
+  ]
+}

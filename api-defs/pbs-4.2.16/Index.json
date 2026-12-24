@@ -1,0 +1,41 @@
+{
+  "Name": "Index",
+  "Tag": "index",
+  "Operations": [
+    {
+      "Name": "Get",
+      "Method": "GET",
+      "Path": "/api2/json",
+      "Description": "Directory index.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GetAnswer",
+      "Fields": [
+        {
+          "Name": "Subdir",
+          "JsonName": "subdir",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    }
+  ]
+}

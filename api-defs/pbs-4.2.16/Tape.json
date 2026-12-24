@@ -1,0 +1,2917 @@
+{
+  "Name": "Tape",
+  "Tag": "tape",
+  "Operations": [
+    {
+      "Name": "GetTape",
+      "Method": "GET",
+      "Path": "/api2/json/tape",
+      "Description": "Directory index.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetTapeAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetTapeBackup",
+      "Method": "GET",
+      "Path": "/api2/json/tape/backup",
+      "Description": "List all tape backup jobs",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetTapeBackupAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetTapeChanger",
+      "Method": "GET",
+      "Path": "/api2/json/tape/changer",
+      "Description": "List changers",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetTapeChangerAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetTapeChangerByName",
+      "Method": "GET",
+      "Path": "/api2/json/tape/changer/{name}",
+      "Description": "Directory index.",
+      "PathParameters": [
+        {
+          "Name": "name",
+          "Argument": "name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetTapeChangerByNameStatus",
+      "Method": "GET",
+      "Path": "/api2/json/tape/changer/{name}/status",
+      "Description": "Get tape changer status",
+      "PathParameters": [
+        {
+          "Name": "name",
+          "Argument": "name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "cache",
+          "Field": "Cache",
+          "In": "Query",
+          "Description": "Use cached value.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetTapeChangerByNameStatusAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetTapeDrive",
+      "Method": "GET",
+      "Path": "/api2/json/tape/drive",
+      "Description": "List drives",
+      "Options": [
+        {
+          "Name": "changer",
+          "Field": "Changer",
+          "In": "Query",
+          "Description": "Tape Changer Identifier.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "query-activity",
+          "Field": "QueryActivity",
+          "In": "Query",
+          "Description": "If true, queries and returns the drive activity for each drive.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetTapeDriveAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetTapeDriveByDrive",
+      "Method": "GET",
+      "Path": "/api2/json/tape/drive/{drive}",
+      "Description": "Directory index.",
+      "PathParameters": [
+        {
+          "Name": "drive",
+          "Argument": "drive",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetTapeDriveByDriveAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetTapeDriveByDriveCartridgeMemory",
+      "Method": "GET",
+      "Path": "/api2/json/tape/drive/{drive}/cartridge-memory",
+      "Description": "Read Cartridge Memory (Medium auxiliary memory attributes)",
+      "PathParameters": [
+        {
+          "Name": "drive",
+          "Argument": "drive",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetTapeDriveByDriveCartridgeMemoryAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetTapeDriveByDriveInventory",
+      "Method": "GET",
+      "Path": "/api2/json/tape/drive/{drive}/inventory",
+      "Description": "List known media labels (Changer Inventory)",
+      "PathParameters": [
+        {
+          "Name": "drive",
+          "Argument": "drive",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetTapeDriveByDriveInventoryAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetTapeDriveByDriveReadLabel",
+      "Method": "GET",
+      "Path": "/api2/json/tape/drive/{drive}/read-label",
+      "Description": "Read media label (optionally inventorize media)",
+      "PathParameters": [
+        {
+          "Name": "drive",
+          "Argument": "drive",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "inventorize",
+          "Field": "Inventorize",
+          "In": "Query",
+          "Description": "Inventorize media",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetTapeDriveByDriveReadLabelAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetTapeDriveByDriveStatus",
+      "Method": "GET",
+      "Path": "/api2/json/tape/drive/{drive}/status",
+      "Description": "Get drive/media status",
+      "PathParameters": [
+        {
+          "Name": "drive",
+          "Argument": "drive",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetTapeDriveByDriveStatusAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetTapeDriveByDriveVolumeStatistics",
+      "Method": "GET",
+      "Path": "/api2/json/tape/drive/{drive}/volume-statistics",
+      "Description": "Read Volume Statistics (SCSI log page 17h)",
+      "PathParameters": [
+        {
+          "Name": "drive",
+          "Argument": "drive",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetTapeDriveByDriveVolumeStatisticsAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetTapeMedia",
+      "Method": "GET",
+      "Path": "/api2/json/tape/media",
+      "Description": "Directory index.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetTapeMediaAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetTapeMediaContent",
+      "Method": "GET",
+      "Path": "/api2/json/tape/media/content",
+      "Description": "List media content",
+      "Options": [
+        {
+          "Name": "backup-id",
+          "Field": "BackupId",
+          "In": "Query",
+          "Description": "Backup ID.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "backup-type",
+          "Field": "BackupType",
+          "In": "Query",
+          "Description": "Backup types.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "label-text",
+          "Field": "LabelText",
+          "In": "Query",
+          "Description": "Media Label/Barcode.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "media",
+          "Field": "Media",
+          "In": "Query",
+          "Description": "Media Uuid.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "media-set",
+          "Field": "MediaSet",
+          "In": "Query",
+          "Description": "MediaSet Uuid (We use the all-zero Uuid to reserve an empty media for a specific pool).",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "pool",
+          "Field": "Pool",
+          "In": "Query",
+          "Description": "Media pool name.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetTapeMediaContentAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetTapeMediaDestroy",
+      "Method": "GET",
+      "Path": "/api2/json/tape/media/destroy",
+      "Description": "Destroy media (completely remove from database)",
+      "Options": [
+        {
+          "Name": "force",
+          "Field": "Force",
+          "In": "Query",
+          "Description": "Force removal (even if media is used in a media set).",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "label-text",
+          "Field": "LabelText",
+          "In": "Query",
+          "Description": "Media Label/Barcode.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "uuid",
+          "Field": "Uuid",
+          "In": "Query",
+          "Description": "Media Uuid.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetTapeMediaList",
+      "Method": "GET",
+      "Path": "/api2/json/tape/media/list",
+      "Description": "List pool media",
+      "Options": [
+        {
+          "Name": "pool",
+          "Field": "Pool",
+          "In": "Query",
+          "Description": "Media pool name.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "update-status",
+          "Field": "UpdateStatus",
+          "In": "Query",
+          "Description": "Try to update tape library status (check what tapes are online).",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "update-status-changer",
+          "Field": "UpdateStatusChanger",
+          "In": "Query",
+          "Description": "Tape Changer Identifier.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetTapeMediaListAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetTapeMediaListByUuid",
+      "Method": "GET",
+      "Path": "/api2/json/tape/media/list/{uuid}",
+      "Description": "Directory index.",
+      "PathParameters": [
+        {
+          "Name": "uuid",
+          "Argument": "uuid",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetTapeMediaListByUuidAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetTapeMediaListByUuidStatus",
+      "Method": "GET",
+      "Path": "/api2/json/tape/media/list/{uuid}/status",
+      "Description": "Get current media status",
+      "PathParameters": [
+        {
+          "Name": "uuid",
+          "Argument": "uuid",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetTapeMediaMediaSets",
+      "Method": "GET",
+      "Path": "/api2/json/tape/media/media-sets",
+      "Description": "List Media sets",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetTapeMediaMediaSetsAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetTapeScanChangers",
+      "Method": "GET",
+      "Path": "/api2/json/tape/scan-changers",
+      "Description": "Scan for SCSI tape changers",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetTapeScanChangersAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetTapeScanDrives",
+      "Method": "GET",
+      "Path": "/api2/json/tape/scan-drives",
+      "Description": "Scan tape drives",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetTapeScanDrivesAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostTapeBackup",
+      "Method": "POST",
+      "Path": "/api2/json/tape/backup",
+      "Description": "Backup datastore to tape media pool",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostTapeBackupRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostTapeBackupById",
+      "Method": "POST",
+      "Path": "/api2/json/tape/backup/{id}",
+      "Description": "Runs a tape backup job manually.",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostTapeChangerByNameTransfer",
+      "Method": "POST",
+      "Path": "/api2/json/tape/changer/{name}/transfer",
+      "Description": "Transfers media from one slot to another",
+      "PathParameters": [
+        {
+          "Name": "name",
+          "Argument": "name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostTapeChangerByNameTransferRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostTapeDriveByDriveBarcodeLabelMedia",
+      "Method": "POST",
+      "Path": "/api2/json/tape/drive/{drive}/barcode-label-media",
+      "Description": "Label media with barcodes from changer device",
+      "PathParameters": [
+        {
+          "Name": "drive",
+          "Argument": "drive",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostTapeDriveByDriveBarcodeLabelMediaRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostTapeDriveByDriveCatalog",
+      "Method": "POST",
+      "Path": "/api2/json/tape/drive/{drive}/catalog",
+      "Description": "Scan media and record content",
+      "PathParameters": [
+        {
+          "Name": "drive",
+          "Argument": "drive",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostTapeDriveByDriveCatalogRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostTapeDriveByDriveEjectMedia",
+      "Method": "POST",
+      "Path": "/api2/json/tape/drive/{drive}/eject-media",
+      "Description": "Eject/Unload drive media",
+      "PathParameters": [
+        {
+          "Name": "drive",
+          "Argument": "drive",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostTapeDriveByDriveFormatMedia",
+      "Method": "POST",
+      "Path": "/api2/json/tape/drive/{drive}/format-media",
+      "Description": "Format media. Check for label-text if given (cancels if wrong media).",
+      "PathParameters": [
+        {
+          "Name": "drive",
+          "Argument": "drive",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostTapeDriveByDriveFormatMediaRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostTapeDriveByDriveLabelMedia",
+      "Method": "POST",
+      "Path": "/api2/json/tape/drive/{drive}/label-media",
+      "Description": "Label media",
+      "PathParameters": [
+        {
+          "Name": "drive",
+          "Argument": "drive",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostTapeDriveByDriveLabelMediaRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostTapeDriveByDriveLoadMedia",
+      "Method": "POST",
+      "Path": "/api2/json/tape/drive/{drive}/load-media",
+      "Description": "Load media with specified label",
+      "PathParameters": [
+        {
+          "Name": "drive",
+          "Argument": "drive",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostTapeDriveByDriveLoadMediaRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostTapeDriveByDriveLoadSlot",
+      "Method": "POST",
+      "Path": "/api2/json/tape/drive/{drive}/load-slot",
+      "Description": "Load media from the specified slot",
+      "PathParameters": [
+        {
+          "Name": "drive",
+          "Argument": "drive",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostTapeDriveByDriveLoadSlotRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostTapeDriveByDriveRestoreKey",
+      "Method": "POST",
+      "Path": "/api2/json/tape/drive/{drive}/restore-key",
+      "Description": "Try to restore a tape encryption key",
+      "PathParameters": [
+        {
+          "Name": "drive",
+          "Argument": "drive",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostTapeDriveByDriveRestoreKeyRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostTapeDriveByDriveRewind",
+      "Method": "POST",
+      "Path": "/api2/json/tape/drive/{drive}/rewind",
+      "Description": "Rewind tape",
+      "PathParameters": [
+        {
+          "Name": "drive",
+          "Argument": "drive",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostTapeDriveByDriveUnload",
+      "Method": "POST",
+      "Path": "/api2/json/tape/drive/{drive}/unload",
+      "Description": "Unload media via changer",
+      "PathParameters": [
+        {
+          "Name": "drive",
+          "Argument": "drive",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostTapeDriveByDriveUnloadRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostTapeMediaListByUuidStatus",
+      "Method": "POST",
+      "Path": "/api2/json/tape/media/list/{uuid}/status",
+      "Description": "Update media status (None, 'full', 'damaged' or 'retired')",
+      "PathParameters": [
+        {
+          "Name": "uuid",
+          "Argument": "uuid",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostTapeMediaListByUuidStatusRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostTapeMediaMove",
+      "Method": "POST",
+      "Path": "/api2/json/tape/media/move",
+      "Description": "Change Tape location to vault (if given), or offline.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostTapeMediaMoveRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostTapeRestore",
+      "Method": "POST",
+      "Path": "/api2/json/tape/restore",
+      "Description": "Restore data from media-set. Namespaces will be automatically created if necessary.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostTapeRestoreRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PutTapeDriveByDriveClean",
+      "Method": "PUT",
+      "Path": "/api2/json/tape/drive/{drive}/clean",
+      "Description": "Clean drive",
+      "PathParameters": [
+        {
+          "Name": "drive",
+          "Argument": "drive",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PutTapeDriveByDriveExportMedia",
+      "Method": "PUT",
+      "Path": "/api2/json/tape/drive/{drive}/export-media",
+      "Description": "Export media with specified label",
+      "PathParameters": [
+        {
+          "Name": "drive",
+          "Argument": "drive",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PutTapeDriveByDriveExportMediaRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Integer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PutTapeDriveByDriveInventory",
+      "Method": "PUT",
+      "Path": "/api2/json/tape/drive/{drive}/inventory",
+      "Description": "Update inventory",
+      "PathParameters": [
+        {
+          "Name": "drive",
+          "Argument": "drive",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PutTapeDriveByDriveInventoryRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GetTapeAnswer",
+      "Fields": [
+        {
+          "Name": "Subdir",
+          "JsonName": "subdir",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "GetTapeBackupAnswer",
+      "Description": "Status of Tape Backup Job",
+      "Fields": [
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "Comment.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Drive",
+          "JsonName": "drive",
+          "Description": "Drive Identifier.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EjectMedia",
+          "JsonName": "eject-media",
+          "Description": "Eject media upon job completion.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ExportMediaSet",
+          "JsonName": "export-media-set",
+          "Description": "Export media set upon job completion.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "GroupFilter",
+          "JsonName": "group-filter",
+          "Description": "List of group filters.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Description": "Job ID.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastRunEndtime",
+          "JsonName": "last-run-endtime",
+          "Description": "Endtime of the last run.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "LastRunState",
+          "JsonName": "last-run-state",
+          "Description": "Result of the last run.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "LastRunUpid",
+          "JsonName": "last-run-upid",
+          "Description": "Task UPID of the last run.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "LatestOnly",
+          "JsonName": "latest-only",
+          "Description": "Backup latest snapshots only.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "MaxDepth",
+          "JsonName": "max-depth",
+          "Description": "How many levels of namespaces should be operated on (0 == no recursion)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "NextMediaLabel",
+          "JsonName": "next-media-label",
+          "Description": "Next tape used (best guess)",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "NextRun",
+          "JsonName": "next-run",
+          "Description": "Estimated time of the next run (UNIX epoch).",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "NotificationMode",
+          "JsonName": "notification-mode",
+          "Description": "Configure how notifications for this datastore should be sent.\n`legacy-sendmail` sends email notifications to the user configured\nin `notify-user` via the system's `sendmail` executable.\n`notification-system` emits matchable notification events to the\nnotification system.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "NotifyUser",
+          "JsonName": "notify-user",
+          "Description": "User ID",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Ns",
+          "JsonName": "ns",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Pool",
+          "JsonName": "pool",
+          "Description": "Media pool name.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Schedule",
+          "JsonName": "schedule",
+          "Description": "Run sync job at specified schedule.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Store",
+          "JsonName": "store",
+          "Description": "Datastore name.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "WorkerThreads",
+          "JsonName": "worker-threads",
+          "Description": "The number of threads to use for the tape backup job.",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetTapeChangerAnswer",
+      "Description": "Changer config with optional device identification attributes",
+      "Fields": [
+        {
+          "Name": "EjectBeforeUnload",
+          "JsonName": "eject-before-unload",
+          "Description": "if set to true, tapes are ejected manually before unloading",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ExportSlots",
+          "JsonName": "export-slots",
+          "Description": "A list of slot numbers, comma separated. Those slots are reserved for\nImport/Export, i.e. any media in those slots are considered to be\n'offline'.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Model",
+          "JsonName": "model",
+          "Description": "Model (autodetected)",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Description": "Tape Changer Identifier.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Path",
+          "JsonName": "path",
+          "Description": "Path to Linux generic SCSI device (e.g. '/dev/sg4')",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Serial",
+          "JsonName": "serial",
+          "Description": "Serial number (autodetected)",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Vendor",
+          "JsonName": "vendor",
+          "Description": "Vendor (autodetected)",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetTapeChangerByNameStatusAnswer",
+      "Description": "Mtx Status Entry",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry-id",
+          "Description": "The ID of the slot or drive",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntryKind",
+          "JsonName": "entry-kind",
+          "Description": "Mtx Entry Kind",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LabelText",
+          "JsonName": "label-text",
+          "Description": "Media Label/Barcode.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "LoadedSlot",
+          "JsonName": "loaded-slot",
+          "Description": "The slot the drive was loaded from",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Description": "The current state of the drive",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetTapeDriveAnswer",
+      "Description": "Drive list entry",
+      "Fields": [
+        {
+          "Name": "Activity",
+          "JsonName": "activity",
+          "Description": "The DT Device Activity from DT Device Status LP page",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Changer",
+          "JsonName": "changer",
+          "Description": "Tape Changer Identifier.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ChangerDrivenum",
+          "JsonName": "changer-drivenum",
+          "Description": "Associated changer drive number (requires option changer)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Model",
+          "JsonName": "model",
+          "Description": "Model (autodetected)",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Description": "Drive Identifier.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Path",
+          "JsonName": "path",
+          "Description": "The path to a LTO SCSI-generic tape device (i.e. '/dev/sg0')",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Serial",
+          "JsonName": "serial",
+          "Description": "Serial number (autodetected)",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Description": "the state of the drive if locked",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Vendor",
+          "JsonName": "vendor",
+          "Description": "Vendor (autodetected)",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetTapeDriveByDriveAnswer",
+      "Fields": [
+        {
+          "Name": "Subdir",
+          "JsonName": "subdir",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "GetTapeDriveByDriveCartridgeMemoryAnswer",
+      "Description": "Medium auxiliary memory attributes (MAM)",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Description": "Attribute id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Description": "Attribute name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Value",
+          "JsonName": "value",
+          "Description": "Attribute value",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetTapeDriveByDriveInventoryAnswer",
+      "Description": "Label with optional Uuid",
+      "Fields": [
+        {
+          "Name": "LabelText",
+          "JsonName": "label-text",
+          "Description": "Changer label text (or Barcode)",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Uuid",
+          "JsonName": "uuid",
+          "Description": "Media Uuid.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetTapeDriveByDriveReadLabelAnswer",
+      "Description": "Media label info",
+      "Fields": [
+        {
+          "Name": "Ctime",
+          "JsonName": "ctime",
+          "Description": "Creation time stamp",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EncryptionKeyFingerprint",
+          "JsonName": "encryption-key-fingerprint",
+          "Description": "Encryption key fingerprint",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "LabelText",
+          "JsonName": "label-text",
+          "Description": "Media label text (or Barcode)",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MediaSetCtime",
+          "JsonName": "media-set-ctime",
+          "Description": "MediaSet Creation time stamp",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "MediaSetUuid",
+          "JsonName": "media-set-uuid",
+          "Description": "MediaSet Uuid (We use the all-zero Uuid to reserve an empty media for a specific pool).",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Pool",
+          "JsonName": "pool",
+          "Description": "MediaSet Pool",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "SeqNr",
+          "JsonName": "seq-nr",
+          "Description": "MediaSet media sequence number",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Uuid",
+          "JsonName": "uuid",
+          "Description": "Media Uuid.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetTapeDriveByDriveStatusAnswer",
+      "Description": "Drive/Media status for Lto SCSI drives.\n\nMedia related data is optional - only set if there is a medium\nloaded.",
+      "Fields": [
+        {
+          "Name": "AlertFlags",
+          "JsonName": "alert-flags",
+          "Description": "Tape Alert Flags",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "BlockNumber",
+          "JsonName": "block-number",
+          "Description": "Current block number",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Blocksize",
+          "JsonName": "blocksize",
+          "Description": "Block size (0 is variable size)",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BufferMode",
+          "JsonName": "buffer-mode",
+          "Description": "Drive buffer mode",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BytesRead",
+          "JsonName": "bytes-read",
+          "Description": "Total Bytes Read in Medium Life",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "BytesWritten",
+          "JsonName": "bytes-written",
+          "Description": "Total Bytes Written in Medium Life",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Compression",
+          "JsonName": "compression",
+          "Description": "Compression enabled",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Density",
+          "JsonName": "density",
+          "Description": "The density of a tape medium, derived from the LTO version.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "DriveActivity",
+          "JsonName": "drive-activity",
+          "Description": "The DT Device Activity from DT Device Status LP page",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "FileNumber",
+          "JsonName": "file-number",
+          "Description": "Current file number",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Manufactured",
+          "JsonName": "manufactured",
+          "Description": "Medium Manufacture Date (epoch)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "MediumPasses",
+          "JsonName": "medium-passes",
+          "Description": "Count of the total number of times the medium has passed over\nthe head.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "MediumWearout",
+          "JsonName": "medium-wearout",
+          "Description": "Estimated tape wearout factor (assuming max. 16000 end-to-end passes)",
+          "Type": {
+            "Type": "Double"
+          }
+        },
+        {
+          "Name": "Product",
+          "JsonName": "product",
+          "Description": "Product",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Revision",
+          "JsonName": "revision",
+          "Description": "Revision",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Vendor",
+          "JsonName": "vendor",
+          "Description": "Vendor",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "VolumeMounts",
+          "JsonName": "volume-mounts",
+          "Description": "Number of mounts for the current volume (i.e., Thread Count)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "WriteProtect",
+          "JsonName": "write-protect",
+          "Description": "Media is write protected",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetTapeDriveByDriveVolumeStatisticsAnswer",
+      "Description": "Volume statistics from SCSI log page 17h",
+      "Fields": [
+        {
+          "Name": "BeginningOfMediumPasses",
+          "JsonName": "beginning-of-medium-passes",
+          "Description": "Beginning of medium passes",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastLoadReadCompressionRatio",
+          "JsonName": "last-load-read-compression-ratio",
+          "Description": "Last load read compression ratio",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastLoadWriteCompressionRatio",
+          "JsonName": "last-load-write-compression-ratio",
+          "Description": "Last load write compression ratio",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastMountBytesRead",
+          "JsonName": "last-mount-bytes-read",
+          "Description": "Last mount bytes read",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastMountBytesWritten",
+          "JsonName": "last-mount-bytes-written",
+          "Description": "Last mount bytes written",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastMountUnrecoveredReadErrors",
+          "JsonName": "last-mount-unrecovered-read-errors",
+          "Description": "Last mount unrecovered read errors",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastMountUnrecoveredWriteErrors",
+          "JsonName": "last-mount-unrecovered-write-errors",
+          "Description": "Last mount unrecovered write errors",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LifetimeBytesRead",
+          "JsonName": "lifetime-bytes-read",
+          "Description": "Lifetime bytes read",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LifetimeBytesWritten",
+          "JsonName": "lifetime-bytes-written",
+          "Description": "Lifetime bytes written",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MediumMountTime",
+          "JsonName": "medium-mount-time",
+          "Description": "Medium mount time",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MediumReadyTime",
+          "JsonName": "medium-ready-time",
+          "Description": "Medium ready time",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MiddleOfTapePasses",
+          "JsonName": "middle-of-tape-passes",
+          "Description": "Middle of medium passes",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Serial",
+          "JsonName": "serial",
+          "Description": "Volume serial number",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TotalNativeCapacity",
+          "JsonName": "total-native-capacity",
+          "Description": "Total native capacity",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TotalUsedNativeCapacity",
+          "JsonName": "total-used-native-capacity",
+          "Description": "Total used native capacity",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "VolumeDatasetsRead",
+          "JsonName": "volume-datasets-read",
+          "Description": "Total datasets read",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "VolumeDatasetsWritten",
+          "JsonName": "volume-datasets-written",
+          "Description": "Total data sets written",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "VolumeMounts",
+          "JsonName": "volume-mounts",
+          "Description": "Volume mounts (thread count)",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "VolumeRecoveredReadErrors",
+          "JsonName": "volume-recovered-read-errors",
+          "Description": "Total read retries",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "VolumeRecoveredWriteDataErrors",
+          "JsonName": "volume-recovered-write-data-errors",
+          "Description": "Write retries",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "VolumeUnrecoveredReadErrors",
+          "JsonName": "volume-unrecovered-read-errors",
+          "Description": "Total unrecovered read errors",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "VolumeUnrecoveredWriteDataErrors",
+          "JsonName": "volume-unrecovered-write-data-errors",
+          "Description": "Total unrecovered write errors",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "VolumeUnrecoveredWriteServoErrors",
+          "JsonName": "volume-unrecovered-write-servo-errors",
+          "Description": "Total fatal suspended writes",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "VolumeWriteServoErrors",
+          "JsonName": "volume-write-servo-errors",
+          "Description": "Total suspended writes",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Worm",
+          "JsonName": "worm",
+          "Description": "Volume is WORM",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "WriteProtect",
+          "JsonName": "write-protect",
+          "Description": "Write protect",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetTapeMediaAnswer",
+      "Fields": [
+        {
+          "Name": "Subdir",
+          "JsonName": "subdir",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "GetTapeMediaContentAnswer",
+      "Description": "Media content list entry",
+      "Fields": [
+        {
+          "Name": "BackupTime",
+          "JsonName": "backup-time",
+          "Description": "Snapshot creation time (epoch)",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LabelText",
+          "JsonName": "label-text",
+          "Description": "Media label text (or Barcode)",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MediaSetCtime",
+          "JsonName": "media-set-ctime",
+          "Description": "MediaSet Creation time stamp",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MediaSetName",
+          "JsonName": "media-set-name",
+          "Description": "Media set name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MediaSetUuid",
+          "JsonName": "media-set-uuid",
+          "Description": "MediaSet Uuid (We use the all-zero Uuid to reserve an empty media for a specific pool).",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Pool",
+          "JsonName": "pool",
+          "Description": "Media Pool",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SeqNr",
+          "JsonName": "seq-nr",
+          "Description": "Media set seq_nr",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Snapshot",
+          "JsonName": "snapshot",
+          "Description": "Backup snapshot",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Store",
+          "JsonName": "store",
+          "Description": "Datastore Name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Uuid",
+          "JsonName": "uuid",
+          "Description": "Media Uuid.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetTapeMediaListAnswer",
+      "Description": "Media list entry",
+      "Fields": [
+        {
+          "Name": "BytesUsed",
+          "JsonName": "bytes-used",
+          "Description": "Bytes currently used",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Catalog",
+          "JsonName": "catalog",
+          "Description": "Catalog status OK",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ctime",
+          "JsonName": "ctime",
+          "Description": "Creation time stamp",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Expired",
+          "JsonName": "expired",
+          "Description": "Expired flag",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LabelText",
+          "JsonName": "label-text",
+          "Description": "Media label text (or Barcode)",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Location",
+          "JsonName": "location",
+          "Description": "Media location (e.g. 'offline', 'online-<changer_name>', 'vault-<vault_name>')",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MediaSetCtime",
+          "JsonName": "media-set-ctime",
+          "Description": "MediaSet creation time stamp",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "MediaSetName",
+          "JsonName": "media-set-name",
+          "Description": "Media set name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "MediaSetUuid",
+          "JsonName": "media-set-uuid",
+          "Description": "MediaSet Uuid (We use the all-zero Uuid to reserve an empty media for a specific pool).",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Pool",
+          "JsonName": "pool",
+          "Description": "Media Pool",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "SeqNr",
+          "JsonName": "seq-nr",
+          "Description": "Media set seq_nr",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Status",
+          "JsonName": "status",
+          "Description": "Media status\nMedia Status",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Uuid",
+          "JsonName": "uuid",
+          "Description": "Media Uuid.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetTapeMediaListByUuidAnswer",
+      "Fields": [
+        {
+          "Name": "Subdir",
+          "JsonName": "subdir",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "GetTapeMediaMediaSetsAnswer",
+      "Description": "Media Set list entry",
+      "Fields": [
+        {
+          "Name": "MediaSetCtime",
+          "JsonName": "media-set-ctime",
+          "Description": "MediaSet creation time stamp",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MediaSetName",
+          "JsonName": "media-set-name",
+          "Description": "Media set name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MediaSetUuid",
+          "JsonName": "media-set-uuid",
+          "Description": "MediaSet Uuid (We use the all-zero Uuid to reserve an empty media for a specific pool).",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Pool",
+          "JsonName": "pool",
+          "Description": "Media Pool",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetTapeScanChangersAnswer",
+      "Description": "Tape device information",
+      "Fields": [
+        {
+          "Name": "Kind",
+          "JsonName": "kind",
+          "Description": "Kind of device",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Major",
+          "JsonName": "major",
+          "Description": "Device major number",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Minor",
+          "JsonName": "minor",
+          "Description": "Device minor number",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Model",
+          "JsonName": "model",
+          "Description": "Model (autodetected)",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Path",
+          "JsonName": "path",
+          "Description": "Path to the linux device node",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Serial",
+          "JsonName": "serial",
+          "Description": "Serial number (autodetected)",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Vendor",
+          "JsonName": "vendor",
+          "Description": "Vendor (autodetected)",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetTapeScanDrivesAnswer",
+      "Description": "Tape device information",
+      "Fields": [
+        {
+          "Name": "Kind",
+          "JsonName": "kind",
+          "Description": "Kind of device",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Major",
+          "JsonName": "major",
+          "Description": "Device major number",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Minor",
+          "JsonName": "minor",
+          "Description": "Device minor number",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Model",
+          "JsonName": "model",
+          "Description": "Model (autodetected)",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Path",
+          "JsonName": "path",
+          "Description": "Path to the linux device node",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Serial",
+          "JsonName": "serial",
+          "Description": "Serial number (autodetected)",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Vendor",
+          "JsonName": "vendor",
+          "Description": "Vendor (autodetected)",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostTapeBackupRequest",
+      "Fields": [
+        {
+          "Name": "Drive",
+          "JsonName": "drive",
+          "Description": "Drive Identifier.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EjectMedia",
+          "JsonName": "eject-media",
+          "Description": "Eject media upon job completion.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ExportMediaSet",
+          "JsonName": "export-media-set",
+          "Description": "Export media set upon job completion.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ForceMediaSet",
+          "JsonName": "force-media-set",
+          "Description": "Ignore the allocation policy and start a new media-set.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "GroupFilter",
+          "JsonName": "group-filter",
+          "Description": "List of group filters.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "LatestOnly",
+          "JsonName": "latest-only",
+          "Description": "Backup latest snapshots only.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "MaxDepth",
+          "JsonName": "max-depth",
+          "Description": "How many levels of namespaces should be operated on (0 == no recursion)",
+          "Type": {
+            "Type": "Integer"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "NotificationMode",
+          "JsonName": "notification-mode",
+          "Description": "Configure how notifications for this datastore should be sent.\n`legacy-sendmail` sends email notifications to the user configured\nin `notify-user` via the system's `sendmail` executable.\n`notification-system` emits matchable notification events to the\nnotification system.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "NotifyUser",
+          "JsonName": "notify-user",
+          "Description": "User ID",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Ns",
+          "JsonName": "ns",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Pool",
+          "JsonName": "pool",
+          "Description": "Media pool name.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Store",
+          "JsonName": "store",
+          "Description": "Datastore name.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "WorkerThreads",
+          "JsonName": "worker-threads",
+          "Description": "The number of threads to use for the tape backup job.",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PostTapeChangerByNameTransferRequest",
+      "Fields": [
+        {
+          "Name": "From",
+          "JsonName": "from",
+          "Description": "Source slot number",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "To",
+          "JsonName": "to",
+          "Description": "Destination slot number",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostTapeDriveByDriveBarcodeLabelMediaRequest",
+      "Fields": [
+        {
+          "Name": "Pool",
+          "JsonName": "pool",
+          "Description": "Media pool name.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PostTapeDriveByDriveCatalogRequest",
+      "Fields": [
+        {
+          "Name": "Force",
+          "JsonName": "force",
+          "Description": "Force overriding existing index.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Scan",
+          "JsonName": "scan",
+          "Description": "Re-read the whole tape to reconstruct the catalog instead of restoring saved versions.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Verbose",
+          "JsonName": "verbose",
+          "Description": "Verbose mode - log all found chunks.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PostTapeDriveByDriveFormatMediaRequest",
+      "Fields": [
+        {
+          "Name": "Fast",
+          "JsonName": "fast",
+          "Description": "Use fast erase.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "LabelText",
+          "JsonName": "label-text",
+          "Description": "Media Label/Barcode.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "LoadBarcode",
+          "JsonName": "load-barcode",
+          "Description": "Media Label/Barcode.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PostTapeDriveByDriveLabelMediaRequest",
+      "Fields": [
+        {
+          "Name": "LabelText",
+          "JsonName": "label-text",
+          "Description": "Media Label/Barcode.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Pool",
+          "JsonName": "pool",
+          "Description": "Media pool name.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PostTapeDriveByDriveLoadMediaRequest",
+      "Fields": [
+        {
+          "Name": "LabelText",
+          "JsonName": "label-text",
+          "Description": "Media Label/Barcode.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostTapeDriveByDriveLoadSlotRequest",
+      "Fields": [
+        {
+          "Name": "SourceSlot",
+          "JsonName": "source-slot",
+          "Description": "Source slot number.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostTapeDriveByDriveRestoreKeyRequest",
+      "Fields": [
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Description": "The password the key was encrypted with.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostTapeDriveByDriveUnloadRequest",
+      "Fields": [
+        {
+          "Name": "TargetSlot",
+          "JsonName": "target-slot",
+          "Description": "Target slot number. If omitted, defaults to the slot that the drive was loaded from.",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PostTapeMediaListByUuidStatusRequest",
+      "Fields": [
+        {
+          "Name": "Status",
+          "JsonName": "status",
+          "Description": "Media status\nMedia Status",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PostTapeMediaMoveRequest",
+      "Fields": [
+        {
+          "Name": "LabelText",
+          "JsonName": "label-text",
+          "Description": "Media Label/Barcode.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Uuid",
+          "JsonName": "uuid",
+          "Description": "Media Uuid.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "VaultName",
+          "JsonName": "vault-name",
+          "Description": "Vault name.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PostTapeRestoreRequest",
+      "Fields": [
+        {
+          "Name": "Drive",
+          "JsonName": "drive",
+          "Description": "Drive Identifier.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MediaSet",
+          "JsonName": "media-set",
+          "Description": "Media set UUID.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Namespaces",
+          "JsonName": "namespaces",
+          "Description": "List of namespace to restore.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "NotificationMode",
+          "JsonName": "notification-mode",
+          "Description": "Configure how notifications for this datastore should be sent.\n`legacy-sendmail` sends email notifications to the user configured\nin `notify-user` via the system's `sendmail` executable.\n`notification-system` emits matchable notification events to the\nnotification system.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "NotifyUser",
+          "JsonName": "notify-user",
+          "Description": "User ID",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Owner",
+          "JsonName": "owner",
+          "Description": "Authentication ID",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Snapshots",
+          "JsonName": "snapshots",
+          "Description": "List of snapshots.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Store",
+          "JsonName": "store",
+          "Description": "A list of Datastore mappings (or single datastore), comma separated. For example 'a=b,e' maps the source datastore 'a' to target 'b and all other sources to the default 'e'. If no default is given, only the specified sources are mapped.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PutTapeDriveByDriveExportMediaRequest",
+      "Fields": [
+        {
+          "Name": "LabelText",
+          "JsonName": "label-text",
+          "Description": "Media Label/Barcode.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PutTapeDriveByDriveInventoryRequest",
+      "Fields": [
+        {
+          "Name": "Catalog",
+          "JsonName": "catalog",
+          "Description": "Restore the catalog from tape.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ReadAllLabels",
+          "JsonName": "read-all-labels",
+          "Description": "Load all tapes and try read labels (even if already inventoried)",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "Name": "Ping",
+  "Tag": "ping",
+  "Operations": [
+    {
+      "Name": "GetPing",
+      "Method": "GET",
+      "Path": "/api2/json/ping",
+      "Description": "Dummy method which replies with `{ \"pong\": True }`",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetPingAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GetPingAnswer",
+      "Description": "Dummy ping",
+      "Fields": [
+        {
+          "Name": "Pong",
+          "JsonName": "pong",
+          "Description": "Always true",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

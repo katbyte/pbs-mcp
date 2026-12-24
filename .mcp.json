@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pbs": {
+      "command": "pbs-mcp",
+      "args": ["serve"]
+    }
+  }
+}

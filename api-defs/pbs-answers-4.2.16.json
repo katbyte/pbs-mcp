@@ -1,0 +1,4487 @@
+{
+  "GET /api2/json": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/access": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/access/acl": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "path": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "propagate": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "roleid": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "ugid": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "ugid_type": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/access/domains": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "comment": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "default": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "realm": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "type": {
+          "kinds": [
+            "string"
+          ]
+        }
+      },
+      "optional": [
+        "comment",
+        "default"
+      ]
+    }
+  },
+  "GET /api2/json/access/openid": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/access/permissions": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "boolean"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/access/roles": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "comment": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "privs": {
+          "kinds": [
+            "array"
+          ],
+          "items": {
+            "kinds": [
+              "string"
+            ]
+          }
+        },
+        "roleid": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/access/tfa": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "entries": {
+          "kinds": [
+            "array"
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "created": {
+                "kinds": [
+                  "integer"
+                ]
+              },
+              "id": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "type": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          }
+        },
+        "userid": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/access/tfa/{userid}": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "created": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "id": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "type": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/access/tfa/{userid}/{id}": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "created": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "id": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "type": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/access/users": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "comment": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "userid": {
+          "kinds": [
+            "string"
+          ]
+        }
+      },
+      "optional": [
+        "comment"
+      ]
+    }
+  },
+  "GET /api2/json/access/users/{userid}": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "userid": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/access/users/{userid}/token": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/access/users/{userid}/token/{token-name}": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "tokenid": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/admin": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/admin/datastore": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "string"
+        ],
+        "null": true
+      }
+    }
+  },
+  "GET /api2/json/admin/datastore/{store}": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/admin/datastore/{store}/active-operations": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "read": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "write": {
+        "kinds": [
+          "integer"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/admin/datastore/{store}/catalog": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "filepath": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "leaf": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "mtime": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "size": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "text": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "type": {
+          "kinds": [
+            "string"
+          ]
+        }
+      },
+      "optional": [
+        "mtime",
+        "size"
+      ]
+    }
+  },
+  "GET /api2/json/admin/datastore/{store}/download": {
+    "kinds": [
+      "file",
+      "integer"
+    ]
+  },
+  "GET /api2/json/admin/datastore/{store}/download-decoded": {
+    "kinds": [
+      "file",
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "array",
+        "integer",
+        "object",
+        "string"
+      ],
+      "null": true,
+      "items": {
+        "kinds": [
+          "object"
+        ],
+        "keyed": {
+          "kinds": [
+            "integer",
+            "string"
+          ]
+        }
+      },
+      "fields": {
+        "chunk_upload_stats": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "compressed_size": {
+              "kinds": [
+                "integer"
+              ]
+            },
+            "count": {
+              "kinds": [
+                "integer"
+              ]
+            },
+            "duplicates": {
+              "kinds": [
+                "integer"
+              ]
+            },
+            "size": {
+              "kinds": [
+                "integer"
+              ]
+            }
+          }
+        },
+        "notes": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "verify_state": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "state": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "upid": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /api2/json/admin/datastore/{store}/files": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "integer",
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/admin/datastore/{store}/gc": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "integer",
+        "object",
+        "string"
+      ],
+      "fields": {
+        "hits": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "misses": {
+          "kinds": [
+            "integer"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/admin/datastore/{store}/group-notes": {
+    "kinds": [
+      "string"
+    ]
+  },
+  "GET /api2/json/admin/datastore/{store}/groups": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "array",
+          "integer",
+          "string"
+        ],
+        "items": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/admin/datastore/{store}/namespace": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "ns": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/admin/datastore/{store}/notes": {
+    "kinds": [
+      "string"
+    ]
+  },
+  "GET /api2/json/admin/datastore/{store}/protected": {
+    "kinds": [
+      "boolean"
+    ]
+  },
+  "GET /api2/json/admin/datastore/{store}/pxar-file-download": {
+    "kinds": [
+      "file"
+    ]
+  },
+  "GET /api2/json/admin/datastore/{store}/rrd": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "available": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "time": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "total": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "used": {
+          "kinds": [
+            "number"
+          ]
+        }
+      },
+      "optional": [
+        "available",
+        "total",
+        "used"
+      ]
+    }
+  },
+  "GET /api2/json/admin/datastore/{store}/snapshots": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "array",
+          "boolean",
+          "integer",
+          "object",
+          "string"
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "keyed": {
+            "kinds": [
+              "integer",
+              "string"
+            ]
+          }
+        },
+        "fields": {
+          "state": {
+            "kinds": [
+              "string"
+            ]
+          },
+          "upid": {
+            "kinds": [
+              "string"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /api2/json/admin/datastore/{store}/status": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "integer",
+        "string"
+      ]
+    }
+  },
+  "GET /api2/json/admin/gc": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "integer",
+          "object",
+          "string"
+        ],
+        "null": true,
+        "fields": {
+          "hits": {
+            "kinds": [
+              "integer"
+            ]
+          },
+          "misses": {
+            "kinds": [
+              "integer"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /api2/json/admin/gc/{store}": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "integer",
+          "object",
+          "string"
+        ],
+        "fields": {
+          "hits": {
+            "kinds": [
+              "integer"
+            ]
+          },
+          "misses": {
+            "kinds": [
+              "integer"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /api2/json/admin/metrics": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "enable": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "server": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "type": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/admin/prune": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "boolean",
+          "integer",
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/admin/prune/{id}": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/admin/s3/{s3-endpoint-id}": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/admin/sync": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "array",
+          "integer",
+          "string"
+        ],
+        "items": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/admin/sync/{id}": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/admin/traffic-control": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "array",
+          "integer",
+          "string"
+        ],
+        "items": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/admin/verify": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "integer",
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/admin/verify/{id}": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/access": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/access/ad": {
+    "kinds": [
+      "array"
+    ]
+  },
+  "GET /api2/json/config/access/ldap": {
+    "kinds": [
+      "array"
+    ]
+  },
+  "GET /api2/json/config/access/openid": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/config/access/openid/{realm}": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "string"
+      ]
+    }
+  },
+  "GET /api2/json/config/access/pam": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "comment": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "default": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "realm": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "type": {
+        "kinds": [
+          "string"
+        ]
+      }
+    },
+    "optional": [
+      "default"
+    ]
+  },
+  "GET /api2/json/config/access/pbs": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "comment": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "realm": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "type": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/config/access/tfa": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/access/tfa/webauthn": {
+    "kinds": [
+      "object"
+    ],
+    "null": true,
+    "fields": {
+      "id": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "origin": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "rp": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/config/acme": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/acme/account": {
+    "kinds": [
+      "array"
+    ]
+  },
+  "GET /api2/json/config/acme/challenge-schema": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "id": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "schema": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "description": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "fields": {
+              "kinds": [
+                "object"
+              ],
+              "fields": {
+                "ACMEDNS_BASE_URL": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "ACMEDNS_PASSWORD": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "ACMEDNS_SUBDOMAIN": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "ACMEDNS_USERNAME": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "AD_API_KEY": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "AURORA_Key": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "AURORA_Secret": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "AWS_ACCESS_KEY_ID": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "name": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "AWS_SECRET_ACCESS_KEY": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "name": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "Active24_ApiKey": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "Active24_ApiSecret": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "Ali_API": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "default": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "optional": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "Ali_Key": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "Ali_Secret": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "CF_Account_ID": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "CF_Email": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "CF_Key": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "CF_Token": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "CF_Zone_ID": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "DO_API_KEY": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "GD_Key": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "GD_Secret": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "HETZNER_API": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "default": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "optional": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "HETZNER_MAX_ATTEMPTS": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "default": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "optional": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "HETZNER_TOKEN": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "HETZNER_TTL": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "default": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "optional": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "INWX_Password": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "INWX_Shared_Secret": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "INWX_User": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "KAPPERNETDNS_Key": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "KAPPERNETDNS_Secret": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "KNOT_KEY": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "KNOT_SERVER": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "NSUPDATE_KEY": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "NSUPDATE_SERVER": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "NSUPDATE_ZONE": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "optional": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "OPENPROVIDER_REST_PASSWORD": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "OPENPROVIDER_REST_USERNAME": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "OVH_AK": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "OVH_AS": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "OVH_CK": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "optional": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "OVH_END_POINT": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "default": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "optional": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "PDNS_ServerId": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "PDNS_Token": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "PDNS_Ttl": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "PDNS_Url": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "PORKBUN_API_KEY": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "PORKBUN_SECRET_API_KEY": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "SPACESHIP_API_KEY": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "SPACESHIP_API_SECRET": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "SPACESHIP_ROOT_DOMAIN": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "optional": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "WORLD4YOU_PASSWORD": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "WORLD4YOU_USERNAME": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "description": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                }
+              },
+              "optional": [
+                "ACMEDNS_BASE_URL",
+                "ACMEDNS_PASSWORD",
+                "ACMEDNS_SUBDOMAIN",
+                "ACMEDNS_USERNAME",
+                "AD_API_KEY",
+                "AURORA_Key",
+                "AURORA_Secret",
+                "AWS_ACCESS_KEY_ID",
+                "AWS_SECRET_ACCESS_KEY",
+                "Active24_ApiKey",
+                "Active24_ApiSecret",
+                "Ali_API",
+                "Ali_Key",
+                "Ali_Secret",
+                "CF_Account_ID",
+                "CF_Email",
+                "CF_Key",
+                "CF_Token",
+                "CF_Zone_ID",
+                "DO_API_KEY",
+                "GD_Key",
+                "GD_Secret",
+                "HETZNER_API",
+                "HETZNER_MAX_ATTEMPTS",
+                "HETZNER_TOKEN",
+                "HETZNER_TTL",
+                "INWX_Password",
+                "INWX_Shared_Secret",
+                "INWX_User",
+                "KAPPERNETDNS_Key",
+                "KAPPERNETDNS_Secret",
+                "KNOT_KEY",
+                "KNOT_SERVER",
+                "NSUPDATE_KEY",
+                "NSUPDATE_SERVER",
+                "NSUPDATE_ZONE",
+                "OPENPROVIDER_REST_PASSWORD",
+                "OPENPROVIDER_REST_USERNAME",
+                "OVH_AK",
+                "OVH_AS",
+                "OVH_CK",
+                "OVH_END_POINT",
+                "PDNS_ServerId",
+                "PDNS_Token",
+                "PDNS_Ttl",
+                "PDNS_Url",
+                "PORKBUN_API_KEY",
+                "PORKBUN_SECRET_API_KEY",
+                "SPACESHIP_API_KEY",
+                "SPACESHIP_API_SECRET",
+                "SPACESHIP_ROOT_DOMAIN",
+                "WORLD4YOU_PASSWORD",
+                "WORLD4YOU_USERNAME"
+              ]
+            },
+            "name": {
+              "kinds": [
+                "string"
+              ]
+            }
+          },
+          "optional": [
+            "description",
+            "fields",
+            "name"
+          ]
+        },
+        "type": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/acme/directories": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "url": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/acme/plugins": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "api": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "data": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "plugin": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "type": {
+          "kinds": [
+            "string"
+          ]
+        }
+      },
+      "optional": [
+        "api",
+        "data"
+      ]
+    }
+  },
+  "GET /api2/json/config/acme/plugins/{id}": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "api": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "data": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "plugin": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "type": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/config/acme/tos": {
+    "kinds": [
+      "string"
+    ]
+  },
+  "GET /api2/json/config/changer": {
+    "kinds": [
+      "array"
+    ]
+  },
+  "GET /api2/json/config/datastore": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/config/datastore/{name}": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "string"
+      ]
+    }
+  },
+  "GET /api2/json/config/drive": {
+    "kinds": [
+      "array"
+    ]
+  },
+  "GET /api2/json/config/encryption-keys": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "created": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "fingerprint": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "id": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "kdf": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "modified": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "path": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/media-pool": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/media-pool/{name}": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "name": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/config/metrics": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/metrics/influxdb-http": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "bucket": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "enable": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "organization": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "url": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/metrics/influxdb-http/{name}": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "bucket": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "enable": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "name": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "organization": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "url": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/config/metrics/influxdb-udp": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "enable": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "host": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/metrics/influxdb-udp/{name}": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "enable": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "host": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "name": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/config/notifications": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/notifications/endpoints": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/notifications/endpoints/gotify": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "origin": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "server": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/notifications/endpoints/gotify/{name}": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "name": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "origin": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "server": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/config/notifications/endpoints/sendmail": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "array",
+          "string"
+        ],
+        "items": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/notifications/endpoints/sendmail/{name}": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "array",
+        "string"
+      ],
+      "items": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/config/notifications/endpoints/smtp": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "array",
+          "string"
+        ],
+        "items": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/notifications/endpoints/smtp/{name}": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "array",
+        "string"
+      ],
+      "items": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/config/notifications/endpoints/webhook": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "method": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "origin": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "url": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/notifications/endpoints/webhook/{name}": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "method": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "name": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "origin": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "url": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/config/notifications/matcher-field-values": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "comment": {
+          "null": true
+        },
+        "field": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "value": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/notifications/matcher-fields": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/notifications/matchers": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "array",
+          "boolean",
+          "string"
+        ],
+        "items": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/notifications/matchers/{name}": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "array",
+        "string"
+      ],
+      "items": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/config/notifications/targets": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "comment": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "origin": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "type": {
+          "kinds": [
+            "string"
+          ]
+        }
+      },
+      "optional": [
+        "comment"
+      ]
+    }
+  },
+  "GET /api2/json/config/notifications/targets/{name}": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/prune": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "boolean",
+          "integer",
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/config/prune/{id}": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "integer",
+        "string"
+      ]
+    }
+  },
+  "GET /api2/json/config/remote": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "integer",
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/config/remote/{name}": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "integer",
+        "string"
+      ]
+    }
+  },
+  "GET /api2/json/config/remote/{name}/scan/{store}": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/s3": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "integer",
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/config/s3/{id}": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "string"
+      ]
+    }
+  },
+  "GET /api2/json/config/sync": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "array",
+          "string"
+        ],
+        "items": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/sync/{id}": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "array",
+        "string"
+      ],
+      "items": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/config/tape-backup-job": {
+    "kinds": [
+      "array"
+    ]
+  },
+  "GET /api2/json/config/tape-encryption-keys": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "created": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "fingerprint": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "hint": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "kdf": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "modified": {
+          "kinds": [
+            "integer"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/traffic-control": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "array",
+          "string"
+        ],
+        "items": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/config/traffic-control/{name}": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "array",
+        "string"
+      ],
+      "items": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/config/verify": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "integer",
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/config/verify/{id}": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "id": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "schedule": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "store": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/access-log": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "array",
+        "boolean",
+        "integer",
+        "string"
+      ],
+      "items": {
+        "kinds": [
+          "object"
+        ],
+        "keyed": {
+          "kinds": [
+            "integer",
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/access-log/stats": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "array",
+        "boolean",
+        "integer",
+        "object"
+      ],
+      "items": {
+        "kinds": [
+          "object"
+        ],
+        "fields": {
+          "end": {
+            "kinds": [
+              "integer"
+            ]
+          },
+          "file": {
+            "kinds": [
+              "string"
+            ]
+          },
+          "start": {
+            "kinds": [
+              "integer"
+            ]
+          }
+        }
+      },
+      "keyed": {
+        "kinds": [
+          "array",
+          "boolean",
+          "integer",
+          "object"
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "keyed": {
+            "kinds": [
+              "integer",
+              "string"
+            ]
+          }
+        },
+        "keyed": {
+          "kinds": [
+            "integer"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/apt": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/apt/changelog": {
+    "kinds": [
+      "string"
+    ]
+  },
+  "GET /api2/json/nodes/{node}/apt/history": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "array",
+          "integer",
+          "string"
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "keyed": {
+            "kinds": [
+              "boolean",
+              "string"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/apt/repositories": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "array",
+        "string"
+      ],
+      "items": {
+        "kinds": [
+          "object"
+        ],
+        "keyed": {
+          "kinds": [
+            "array",
+            "boolean",
+            "integer",
+            "string"
+          ],
+          "items": {
+            "kinds": [
+              "integer",
+              "object"
+            ],
+            "fields": {
+              "Comment": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "Components": {
+                "kinds": [
+                  "array"
+                ],
+                "items": {
+                  "kinds": [
+                    "string"
+                  ]
+                }
+              },
+              "Enabled": {
+                "kinds": [
+                  "boolean"
+                ]
+              },
+              "FileType": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "Options": {
+                "kinds": [
+                  "array"
+                ],
+                "items": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "Key": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "Values": {
+                      "kinds": [
+                        "array"
+                      ],
+                      "items": {
+                        "kinds": [
+                          "string"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "Suites": {
+                "kinds": [
+                  "array"
+                ],
+                "items": {
+                  "kinds": [
+                    "string"
+                  ]
+                }
+              },
+              "Types": {
+                "kinds": [
+                  "array"
+                ],
+                "items": {
+                  "kinds": [
+                    "string"
+                  ]
+                }
+              },
+              "URIs": {
+                "kinds": [
+                  "array"
+                ],
+                "items": {
+                  "kinds": [
+                    "string"
+                  ]
+                }
+              }
+            },
+            "optional": [
+              "Comment"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/apt/termlog": {
+    "kinds": [
+      "string"
+    ]
+  },
+  "GET /api2/json/nodes/{node}/apt/transaction-changelogs": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "entries": {
+          "kinds": [
+            "array"
+          ]
+        },
+        "packages": {
+          "kinds": [
+            "array"
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "keyed": {
+              "kinds": [
+                "boolean",
+                "string"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/apt/update": {
+    "kinds": [
+      "array"
+    ]
+  },
+  "GET /api2/json/nodes/{node}/apt/update-changelogs": {
+    "kinds": [
+      "array"
+    ]
+  },
+  "GET /api2/json/nodes/{node}/apt/versions": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "Arch": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "Description": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "ExtraInfo": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "OldVersion": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "Origin": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "Package": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "Priority": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "Section": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "Title": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "Version": {
+          "kinds": [
+            "string"
+          ]
+        }
+      },
+      "optional": [
+        "ExtraInfo",
+        "OldVersion"
+      ]
+    }
+  },
+  "GET /api2/json/nodes/{node}/certificates": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/certificates/acme": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/certificates/info": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "array",
+          "integer",
+          "string"
+        ],
+        "items": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/config": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "description": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/disks": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/disks/directory": {
+    "kinds": [
+      "array"
+    ]
+  },
+  "GET /api2/json/nodes/{node}/disks/list": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "boolean",
+          "integer",
+          "string"
+        ],
+        "null": true
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/dns": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "digest": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "dns1": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "options": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/identity": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "string"
+      ]
+    }
+  },
+  "GET /api2/json/nodes/{node}/journal": {
+    "kinds": [
+      "array"
+    ]
+  },
+  "GET /api2/json/nodes/{node}/network": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "active": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "autostart": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "digest": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "iface": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "method": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "type": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/network/{iface}": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "active": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "autostart": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "digest": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "method": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "name": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "type": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/report": {
+    "kinds": [
+      "string"
+    ]
+  },
+  "GET /api2/json/nodes/{node}/rrd": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "cpu": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "iowait": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "loadavg": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "memtotal": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "memused": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "netin": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "netout": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "swaptotal": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "swapused": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "time": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "total": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "used": {
+          "kinds": [
+            "number"
+          ]
+        }
+      },
+      "optional": [
+        "cpu",
+        "iowait",
+        "loadavg",
+        "memtotal",
+        "memused",
+        "netin",
+        "netout",
+        "swaptotal",
+        "swapused",
+        "total",
+        "used"
+      ]
+    }
+  },
+  "GET /api2/json/nodes/{node}/services": {
+    "kinds": [
+      "array"
+    ]
+  },
+  "GET /api2/json/nodes/{node}/services/{service}": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/status": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "array",
+        "number",
+        "object",
+        "string"
+      ],
+      "items": {
+        "kinds": [
+          "number"
+        ]
+      },
+      "fields": {
+        "avail": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "cpus": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "fingerprint": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "free": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "machine": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "mode": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "model": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "release": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "secureboot": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "sockets": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "sysname": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "total": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "used": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "version": {
+          "kinds": [
+            "string"
+          ]
+        }
+      },
+      "optional": [
+        "avail",
+        "cpus",
+        "fingerprint",
+        "free",
+        "machine",
+        "mode",
+        "model",
+        "release",
+        "secureboot",
+        "sockets",
+        "sysname",
+        "total",
+        "used",
+        "version"
+      ]
+    }
+  },
+  "GET /api2/json/nodes/{node}/subscription": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "message": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "serverid": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "status": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "url": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/syslog": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "n": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "t": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/tasks": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "endtime": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "node": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "pid": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "pstart": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "starttime": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "status": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "upid": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "user": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "worker_id": {
+          "kinds": [
+            "string"
+          ],
+          "null": true
+        },
+        "worker_type": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/tasks/{upid}": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/tasks/{upid}/log": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "n": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "t": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/tasks/{upid}/status": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "endtime": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "exitstatus": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "id": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "node": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "pid": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "pstart": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "starttime": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "status": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "type": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "upid": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "user": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/nodes/{node}/time": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "localtime": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "time": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "timezone": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/ping": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "pong": {
+        "kinds": [
+          "boolean"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/status": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/status/datastore-usage": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "array",
+          "integer",
+          "object",
+          "string"
+        ],
+        "items": {
+          "kinds": [
+            "number"
+          ],
+          "null": true
+        },
+        "keyed": {
+          "kinds": [
+            "integer",
+            "object",
+            "string"
+          ],
+          "null": true,
+          "fields": {
+            "hits": {
+              "kinds": [
+                "integer"
+              ]
+            },
+            "misses": {
+              "kinds": [
+                "integer"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /api2/json/status/metrics": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "kinds": [
+          "array"
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "metric": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "timestamp": {
+              "kinds": [
+                "integer"
+              ]
+            },
+            "type": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "value": {
+              "kinds": [
+                "number"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /api2/json/tape": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/tape/backup": {
+    "kinds": [
+      "array"
+    ]
+  },
+  "GET /api2/json/tape/changer": {
+    "kinds": [
+      "array"
+    ]
+  },
+  "GET /api2/json/tape/drive": {
+    "kinds": [
+      "array"
+    ]
+  },
+  "GET /api2/json/tape/drive/{drive}": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/tape/drive/{drive}/inventory": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "string"
+        ],
+        "null": true
+      }
+    }
+  },
+  "GET /api2/json/tape/media": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/tape/media/content": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "integer",
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/tape/media/list": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "boolean",
+          "integer",
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/tape/media/list/{uuid}": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "subdir": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "GET /api2/json/tape/media/media-sets": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "keyed": {
+        "kinds": [
+          "integer",
+          "string"
+        ]
+      }
+    }
+  },
+  "GET /api2/json/version": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "release": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "repoid": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "version": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  }
+}

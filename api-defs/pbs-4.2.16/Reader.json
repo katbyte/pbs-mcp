@@ -1,0 +1,165 @@
+{
+  "Name": "Reader",
+  "Tag": "reader",
+  "Operations": [
+    {
+      "Name": "GetReader",
+      "Method": "GET",
+      "Path": "/api2/json/reader",
+      "Description": "Upgraded to backup protocol ('proxmox-backup-reader-protocol-v1').",
+      "Options": [
+        {
+          "Name": "backup-id",
+          "Field": "BackupId",
+          "In": "Query",
+          "Description": "Backup ID.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "backup-time",
+          "Field": "BackupTime",
+          "In": "Query",
+          "Description": "Backup time (Unix epoch.)",
+          "Required": true,
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "backup-type",
+          "Field": "BackupType",
+          "In": "Query",
+          "Description": "Backup type.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "debug",
+          "Field": "Debug",
+          "In": "Query",
+          "Description": "Enable verbose debug logging.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ns",
+          "Field": "Ns",
+          "In": "Query",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "store",
+          "Field": "Store",
+          "In": "Query",
+          "Description": "Datastore name.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetReaderUpgrade",
+      "Method": "GET",
+      "Path": "/api2/json/reader/_upgrade_",
+      "Description": "Directory index.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetReaderUpgradeChunk",
+      "Method": "GET",
+      "Path": "/api2/json/reader/_upgrade_/chunk",
+      "Description": "Download specified chunk.",
+      "Options": [
+        {
+          "Name": "digest",
+          "Field": "Digest",
+          "In": "Query",
+          "Description": "Chunk digest (SHA256).",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetReaderUpgradeDownload",
+      "Method": "GET",
+      "Path": "/api2/json/reader/_upgrade_/download",
+      "Description": "Download specified file.",
+      "Options": [
+        {
+          "Name": "file-name",
+          "Field": "FileName",
+          "In": "Query",
+          "Description": "Backup archive name.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetReaderUpgradeSpeedtest",
+      "Method": "GET",
+      "Path": "/api2/json/reader/_upgrade_/speedtest",
+      "Description": "Test 1M block download speed.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

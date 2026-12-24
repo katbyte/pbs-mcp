@@ -1,0 +1,29 @@
+# Default always-on deployment: runs the released image from ghcr.io and serves MCP over HTTP.
+# To run a local build instead: make docker, then set image: pbs-mcp (or add build: .).
+# Secrets (PBS_TOKEN, PBS_AUTH_TOKEN) come from a gitignored .env next to this file,
+# see .env.example. Then register it in Claude Code:
+#   claude mcp add --transport http pbs http://<host>:8080/mcp \
+#     --header "Authorization: Bearer <PBS_AUTH_TOKEN>"
+
+services:
+  pbs-mcp:
+    image: ghcr.io/katbyte/pbs-mcp:latest
+    container_name: pbs-mcp
+    restart: always
+    logging:
+      options:
+        max-size: 100m
+        max-file: "1"
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      - "PBS_SERVER=https://pbs.example.net:8007"
+      # the fingerprint the server's dashboard shows, for a server on the certificate it made itself
+      - "PBS_FINGERPRINT=AB:CD:EF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC"
+      - "PBS_LISTEN=:8080"
+      - "PBS_LOG=INFO"
+      # - "PBS_TOOLSETS=all"          # every tool; default core and audit
+      # - "PBS_ENABLE_WRITE=true"     # register the tools that change the server; without it every tool only reads
+      # - "PBS_ENABLE_DELETE=true"    # and the tools that delete; needs PBS_ENABLE_WRITE too

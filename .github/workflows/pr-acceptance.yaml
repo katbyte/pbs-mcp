@@ -1,0 +1,58 @@
+---
+name: acceptance
+on:
+  push:
+    branches: [ 'main' ]
+  pull_request:
+    types: ['opened', 'synchronize']
+    paths:
+      - '**.go'
+      - 'go.mod'
+      - 'go.sum'
+      - 'vendor/**'
+      - 'makefile'
+      - 'api-defs/**'
+      - 'acceptance/**'
+      - 'testpbs/**'
+      - '.scripts/testenv.sh'
+      - '.github/workflows/pr-acceptance.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # the one place the client and the tools are held to what a real backup server says, not to canned answers: the server is built in Docker from
+  # Proxmox's own packages and filled with made-up backups. one job per suite, each with a server of its own, so a failure names which layer broke:
+  # the client's view of the API, or the tools on top of it
+  acceptance:
+    name: acceptance of the ${{ matrix.suite }} (against a real Proxmox Backup Server in Docker)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: sdk
+            target: testacc-sdk
+          - suite: tools
+            target: testacc-tools
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: ./.go-version
+
+      # make owns the server's life, so CI runs exactly what a developer runs
+      - name: Run the live suite
+        env:
+          TARGET: ${{ matrix.target }}
+        run: make "$TARGET"
+
+      - name: Tear down
+        if: always()
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: PBS_TEST_CONTAINER="pbs-mcp-$SUITE" .scripts/testenv.sh down || true

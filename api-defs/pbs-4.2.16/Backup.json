@@ -1,0 +1,627 @@
+{
+  "Name": "Backup",
+  "Tag": "backup",
+  "Operations": [
+    {
+      "Name": "GetBackup",
+      "Method": "GET",
+      "Path": "/api2/json/backup",
+      "Description": "Upgraded to backup protocol ('proxmox-backup-protocol-v1').",
+      "Options": [
+        {
+          "Name": "backup-id",
+          "Field": "BackupId",
+          "In": "Query",
+          "Description": "Backup ID.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "backup-time",
+          "Field": "BackupTime",
+          "In": "Query",
+          "Description": "Backup time (Unix epoch.)",
+          "Required": true,
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "backup-type",
+          "Field": "BackupType",
+          "In": "Query",
+          "Description": "Backup type.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "benchmark",
+          "Field": "Benchmark",
+          "In": "Query",
+          "Description": "Job is a benchmark (do not keep data).",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "debug",
+          "Field": "Debug",
+          "In": "Query",
+          "Description": "Enable verbose debug logging.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "no-cache",
+          "Field": "NoCache",
+          "In": "Query",
+          "Description": "Disable local datastore cache for network storages",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ns",
+          "Field": "Ns",
+          "In": "Query",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "store",
+          "Field": "Store",
+          "In": "Query",
+          "Description": "Datastore name.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetBackupUpgrade",
+      "Method": "GET",
+      "Path": "/api2/json/backup/_upgrade_",
+      "Description": "Directory index.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetBackupUpgradePrevious",
+      "Method": "GET",
+      "Path": "/api2/json/backup/_upgrade_/previous",
+      "Description": "Download archive from previous backup.",
+      "Options": [
+        {
+          "Name": "archive-name",
+          "Field": "ArchiveName",
+          "In": "Query",
+          "Description": "Backup archive name.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetBackupUpgradePreviousBackupTime",
+      "Method": "GET",
+      "Path": "/api2/json/backup/_upgrade_/previous_backup_time",
+      "Description": "Get previous backup time.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostBackupUpgradeBlob",
+      "Method": "POST",
+      "Path": "/api2/json/backup/_upgrade_/blob",
+      "Description": "Upload binary blob file.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostBackupUpgradeBlobRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostBackupUpgradeDynamicChunk",
+      "Method": "POST",
+      "Path": "/api2/json/backup/_upgrade_/dynamic_chunk",
+      "Description": "Upload a new chunk.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostBackupUpgradeDynamicChunkRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostBackupUpgradeDynamicClose",
+      "Method": "POST",
+      "Path": "/api2/json/backup/_upgrade_/dynamic_close",
+      "Description": "Close dynamic index writer.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostBackupUpgradeDynamicCloseRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostBackupUpgradeDynamicIndex",
+      "Method": "POST",
+      "Path": "/api2/json/backup/_upgrade_/dynamic_index",
+      "Description": "Create dynamic chunk index file.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostBackupUpgradeDynamicIndexRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostBackupUpgradeFinish",
+      "Method": "POST",
+      "Path": "/api2/json/backup/_upgrade_/finish",
+      "Description": "Mark backup as finished.",
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostBackupUpgradeFixedChunk",
+      "Method": "POST",
+      "Path": "/api2/json/backup/_upgrade_/fixed_chunk",
+      "Description": "Upload a new chunk.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostBackupUpgradeFixedChunkRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostBackupUpgradeFixedClose",
+      "Method": "POST",
+      "Path": "/api2/json/backup/_upgrade_/fixed_close",
+      "Description": "Close fixed index writer.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostBackupUpgradeFixedCloseRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostBackupUpgradeFixedIndex",
+      "Method": "POST",
+      "Path": "/api2/json/backup/_upgrade_/fixed_index",
+      "Description": "Create fixed chunk index file.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostBackupUpgradeFixedIndexRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostBackupUpgradeSpeedtest",
+      "Method": "POST",
+      "Path": "/api2/json/backup/_upgrade_/speedtest",
+      "Description": "Test upload speed.",
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PutBackupUpgradeDynamicIndex",
+      "Method": "PUT",
+      "Path": "/api2/json/backup/_upgrade_/dynamic_index",
+      "Description": "Append chunk to dynamic index writer.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PutBackupUpgradeDynamicIndexRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PutBackupUpgradeFixedIndex",
+      "Method": "PUT",
+      "Path": "/api2/json/backup/_upgrade_/fixed_index",
+      "Description": "Append chunk to fixed index writer.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PutBackupUpgradeFixedIndexRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "PostBackupUpgradeBlobRequest",
+      "Fields": [
+        {
+          "Name": "EncodedSize",
+          "JsonName": "encoded-size",
+          "Description": "Encoded blob size.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FileName",
+          "JsonName": "file-name",
+          "Description": "Backup archive name.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostBackupUpgradeDynamicChunkRequest",
+      "Fields": [
+        {
+          "Name": "Digest",
+          "JsonName": "digest",
+          "Description": "Chunk digest (SHA256).",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EncodedSize",
+          "JsonName": "encoded-size",
+          "Description": "Encoded chunk size.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Size",
+          "JsonName": "size",
+          "Description": "Chunk size.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Wid",
+          "JsonName": "wid",
+          "Description": "Dynamic writer ID.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostBackupUpgradeDynamicCloseRequest",
+      "Fields": [
+        {
+          "Name": "ChunkCount",
+          "JsonName": "chunk-count",
+          "Description": "Chunk count. This is used to verify that the server got all chunks.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Csum",
+          "JsonName": "csum",
+          "Description": "Digest list checksum.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Size",
+          "JsonName": "size",
+          "Description": "File size. This is used to verify that the server got all data.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Wid",
+          "JsonName": "wid",
+          "Description": "Dynamic writer ID.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostBackupUpgradeDynamicIndexRequest",
+      "Fields": [
+        {
+          "Name": "ArchiveName",
+          "JsonName": "archive-name",
+          "Description": "Backup archive name.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostBackupUpgradeFixedChunkRequest",
+      "Fields": [
+        {
+          "Name": "Digest",
+          "JsonName": "digest",
+          "Description": "Chunk digest (SHA256).",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EncodedSize",
+          "JsonName": "encoded-size",
+          "Description": "Encoded chunk size.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Size",
+          "JsonName": "size",
+          "Description": "Chunk size.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Wid",
+          "JsonName": "wid",
+          "Description": "Fixed writer ID.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostBackupUpgradeFixedCloseRequest",
+      "Fields": [
+        {
+          "Name": "ChunkCount",
+          "JsonName": "chunk-count",
+          "Description": "Number of new and re-indexed chunks. Used to verify that the server got all chunk digests.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Csum",
+          "JsonName": "csum",
+          "Description": "Digest list checksum.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Size",
+          "JsonName": "size",
+          "Description": "File size. This is used to verify that the server got all data. Ignored for incremental backups.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Wid",
+          "JsonName": "wid",
+          "Description": "Fixed writer ID.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostBackupUpgradeFixedIndexRequest",
+      "Fields": [
+        {
+          "Name": "ArchiveName",
+          "JsonName": "archive-name",
+          "Description": "Backup archive name.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ReuseCsum",
+          "JsonName": "reuse-csum",
+          "Description": "If set, compare last backup's csum and reuse index for incremental backup if it matches.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Size",
+          "JsonName": "size",
+          "Description": "File size.",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PutBackupUpgradeDynamicIndexRequest",
+      "Fields": [
+        {
+          "Name": "DigestList",
+          "JsonName": "digest-list",
+          "Description": "Chunk digest list.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "OffsetList",
+          "JsonName": "offset-list",
+          "Description": "Chunk offset list.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Integer"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Wid",
+          "JsonName": "wid",
+          "Description": "Dynamic writer ID.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PutBackupUpgradeFixedIndexRequest",
+      "Fields": [
+        {
+          "Name": "DigestList",
+          "JsonName": "digest-list",
+          "Description": "Chunk digest list.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "OffsetList",
+          "JsonName": "offset-list",
+          "Description": "Chunk offset list.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Integer"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Wid",
+          "JsonName": "wid",
+          "Description": "Fixed writer ID.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

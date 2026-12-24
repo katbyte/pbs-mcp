@@ -1,0 +1,57 @@
+{
+  "Name": "Version",
+  "Tag": "version",
+  "Operations": [
+    {
+      "Name": "GetVersion",
+      "Method": "GET",
+      "Path": "/api2/json/version",
+      "Description": "Proxmox Backup Server API version.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetVersionAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GetVersionAnswer",
+      "Description": "Api version information",
+      "Fields": [
+        {
+          "Name": "Release",
+          "JsonName": "release",
+          "Description": "Version release",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Repoid",
+          "JsonName": "repoid",
+          "Description": "Version repository id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Description": "Version 'major.minor'",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

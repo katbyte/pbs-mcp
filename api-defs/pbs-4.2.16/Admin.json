@@ -1,0 +1,4859 @@
+{
+  "Name": "Admin",
+  "Tag": "admin",
+  "Operations": [
+    {
+      "Name": "DeleteAdminDatastoreByStoreGroups",
+      "Method": "DELETE",
+      "Path": "/api2/json/admin/datastore/{store}/groups",
+      "Description": "Delete backup group including all snapshots.",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "backup-id",
+          "Field": "BackupId",
+          "In": "Query",
+          "Description": "Backup ID.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "backup-type",
+          "Field": "BackupType",
+          "In": "Query",
+          "Description": "Backup types.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "error-on-protected",
+          "Field": "ErrorOnProtected",
+          "In": "Query",
+          "Description": "Return error when group cannot be deleted because of protected snapshots",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ns",
+          "Field": "Ns",
+          "In": "Query",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DeleteAdminDatastoreByStoreGroupsAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "DeleteAdminDatastoreByStoreNamespace",
+      "Method": "DELETE",
+      "Path": "/api2/json/admin/datastore/{store}/namespace",
+      "Description": "Delete a backup namespace including all snapshots.",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "delete-groups",
+          "Field": "DeleteGroups",
+          "In": "Query",
+          "Description": "If set, all groups will be destroyed in the whole hierarchy below andincluding `ns`. If not set, only empty namespaces will be pruned.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "error-on-protected",
+          "Field": "ErrorOnProtected",
+          "In": "Query",
+          "Description": "Return error when namespace cannot be deleted because of protected snapshots",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ns",
+          "Field": "Ns",
+          "In": "Query",
+          "Description": "Namespace.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DeleteAdminDatastoreByStoreNamespaceAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "DeleteAdminDatastoreByStoreSnapshots",
+      "Method": "DELETE",
+      "Path": "/api2/json/admin/datastore/{store}/snapshots",
+      "Description": "Delete backup snapshot.",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "backup-id",
+          "Field": "BackupId",
+          "In": "Query",
+          "Description": "Backup ID.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "backup-time",
+          "Field": "BackupTime",
+          "In": "Query",
+          "Description": "Backup time (Unix epoch.)",
+          "Required": true,
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "backup-type",
+          "Field": "BackupType",
+          "In": "Query",
+          "Description": "Backup types.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ns",
+          "Field": "Ns",
+          "In": "Query",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdmin",
+      "Method": "GET",
+      "Path": "/api2/json/admin",
+      "Description": "Directory index.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminDatastore",
+      "Method": "GET",
+      "Path": "/api2/json/admin/datastore",
+      "Description": "Datastore list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminDatastoreAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStore",
+      "Method": "GET",
+      "Path": "/api2/json/admin/datastore/{store}",
+      "Description": "Directory index.",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminDatastoreByStoreAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreActiveOperations",
+      "Method": "GET",
+      "Path": "/api2/json/admin/datastore/{store}/active-operations",
+      "Description": "Read datastore stats",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetAdminDatastoreByStoreActiveOperationsAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreCatalog",
+      "Method": "GET",
+      "Path": "/api2/json/admin/datastore/{store}/catalog",
+      "Description": "Get the entries of the given path of the catalog",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "archive-name",
+          "Field": "ArchiveName",
+          "In": "Query",
+          "Description": "Backup archive name.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "backup-id",
+          "Field": "BackupId",
+          "In": "Query",
+          "Description": "Backup ID.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "backup-time",
+          "Field": "BackupTime",
+          "In": "Query",
+          "Description": "Backup time (Unix epoch.)",
+          "Required": true,
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "backup-type",
+          "Field": "BackupType",
+          "In": "Query",
+          "Description": "Backup types.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "filepath",
+          "Field": "Filepath",
+          "In": "Query",
+          "Description": "Base64 encoded path.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ns",
+          "Field": "Ns",
+          "In": "Query",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminDatastoreByStoreCatalogAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreDownload",
+      "Method": "GET",
+      "Path": "/api2/json/admin/datastore/{store}/download",
+      "Description": "Download single raw file from backup snapshot.",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "backup-id",
+          "Field": "BackupId",
+          "In": "Query",
+          "Description": "Backup ID.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "backup-time",
+          "Field": "BackupTime",
+          "In": "Query",
+          "Description": "Backup time (Unix epoch.)",
+          "Required": true,
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "backup-type",
+          "Field": "BackupType",
+          "In": "Query",
+          "Description": "Backup type.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "file-name",
+          "Field": "FileName",
+          "In": "Query",
+          "Description": "Backup archive name.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ns",
+          "Field": "Ns",
+          "In": "Query",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreDownloadDecoded",
+      "Method": "GET",
+      "Path": "/api2/json/admin/datastore/{store}/download-decoded",
+      "Description": "Download single decoded file from backup snapshot. Only works if it's not encrypted.",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "backup-id",
+          "Field": "BackupId",
+          "In": "Query",
+          "Description": "Backup ID.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "backup-time",
+          "Field": "BackupTime",
+          "In": "Query",
+          "Description": "Backup time (Unix epoch.)",
+          "Required": true,
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "backup-type",
+          "Field": "BackupType",
+          "In": "Query",
+          "Description": "Backup type.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "file-name",
+          "Field": "FileName",
+          "In": "Query",
+          "Description": "Backup archive name.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ns",
+          "Field": "Ns",
+          "In": "Query",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreFiles",
+      "Method": "GET",
+      "Path": "/api2/json/admin/datastore/{store}/files",
+      "Description": "List snapshot files.",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "backup-id",
+          "Field": "BackupId",
+          "In": "Query",
+          "Description": "Backup ID.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "backup-time",
+          "Field": "BackupTime",
+          "In": "Query",
+          "Description": "Backup time (Unix epoch.)",
+          "Required": true,
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "backup-type",
+          "Field": "BackupType",
+          "In": "Query",
+          "Description": "Backup types.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ns",
+          "Field": "Ns",
+          "In": "Query",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminDatastoreByStoreFilesAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreGc",
+      "Method": "GET",
+      "Path": "/api2/json/admin/datastore/{store}/gc",
+      "Description": "Garbage collection status.",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetAdminDatastoreByStoreGcAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreGroupNotes",
+      "Method": "GET",
+      "Path": "/api2/json/admin/datastore/{store}/group-notes",
+      "Description": "Get \"notes\" for a backup group",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "backup-id",
+          "Field": "BackupId",
+          "In": "Query",
+          "Description": "Backup ID.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "backup-type",
+          "Field": "BackupType",
+          "In": "Query",
+          "Description": "Backup types.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ns",
+          "Field": "Ns",
+          "In": "Query",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreGroups",
+      "Method": "GET",
+      "Path": "/api2/json/admin/datastore/{store}/groups",
+      "Description": "List backup groups.",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "ns",
+          "Field": "Ns",
+          "In": "Query",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminDatastoreByStoreGroupsAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreNamespace",
+      "Method": "GET",
+      "Path": "/api2/json/admin/datastore/{store}/namespace",
+      "Description": "List the namespaces of a datastore.",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "max-depth",
+          "Field": "MaxDepth",
+          "In": "Query",
+          "Description": "How many levels of namespaces should be operated on (0 == no recursion)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "parent",
+          "Field": "Parent",
+          "In": "Query",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminDatastoreByStoreNamespaceAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreNotes",
+      "Method": "GET",
+      "Path": "/api2/json/admin/datastore/{store}/notes",
+      "Description": "Get \"notes\" for a specific backup",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "backup-id",
+          "Field": "BackupId",
+          "In": "Query",
+          "Description": "Backup ID.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "backup-time",
+          "Field": "BackupTime",
+          "In": "Query",
+          "Description": "Backup time (Unix epoch.)",
+          "Required": true,
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "backup-type",
+          "Field": "BackupType",
+          "In": "Query",
+          "Description": "Backup types.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ns",
+          "Field": "Ns",
+          "In": "Query",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreProtected",
+      "Method": "GET",
+      "Path": "/api2/json/admin/datastore/{store}/protected",
+      "Description": "Query protection for a specific backup",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "backup-id",
+          "Field": "BackupId",
+          "In": "Query",
+          "Description": "Backup ID.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "backup-time",
+          "Field": "BackupTime",
+          "In": "Query",
+          "Description": "Backup time (Unix epoch.)",
+          "Required": true,
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "backup-type",
+          "Field": "BackupType",
+          "In": "Query",
+          "Description": "Backup types.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ns",
+          "Field": "Ns",
+          "In": "Query",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Boolean"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStorePxarFileDownload",
+      "Method": "GET",
+      "Path": "/api2/json/admin/datastore/{store}/pxar-file-download",
+      "Description": "Download single file from pxar file of a backup snapshot. Only works if it's not encrypted.",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "archive-name",
+          "Field": "ArchiveName",
+          "In": "Query",
+          "Description": "Backup archive name.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "backup-id",
+          "Field": "BackupId",
+          "In": "Query",
+          "Description": "Backup ID.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "backup-time",
+          "Field": "BackupTime",
+          "In": "Query",
+          "Description": "Backup time (Unix epoch.)",
+          "Required": true,
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "backup-type",
+          "Field": "BackupType",
+          "In": "Query",
+          "Description": "Backup type.",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "filepath",
+          "Field": "Filepath",
+          "In": "Query",
+          "Description": "Base64 encoded path",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ns",
+          "Field": "Ns",
+          "In": "Query",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "tar",
+          "Field": "Tar",
+          "In": "Query",
+          "Description": "Download as .tar.zst",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreRrd",
+      "Method": "GET",
+      "Path": "/api2/json/admin/datastore/{store}/rrd",
+      "Description": "Read datastore stats",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "cf",
+          "Field": "Cf",
+          "In": "Query",
+          "Description": "RRD consolidation mode",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "timeframe",
+          "Field": "Timeframe",
+          "In": "Query",
+          "Description": "RRD time frame",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminDatastoreByStoreRrdAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreSnapshots",
+      "Method": "GET",
+      "Path": "/api2/json/admin/datastore/{store}/snapshots",
+      "Description": "List backup snapshots.",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "backup-id",
+          "Field": "BackupId",
+          "In": "Query",
+          "Description": "Backup ID.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "backup-type",
+          "Field": "BackupType",
+          "In": "Query",
+          "Description": "Backup types.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ns",
+          "Field": "Ns",
+          "In": "Query",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminDatastoreByStoreSnapshotsAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreStatus",
+      "Method": "GET",
+      "Path": "/api2/json/admin/datastore/{store}/status",
+      "Description": "Get datastore status.",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "verbose",
+          "Field": "Verbose",
+          "In": "Query",
+          "Description": "Include additional information like snapshot counts and GC status.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetAdminDatastoreByStoreStatusAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminGc",
+      "Method": "GET",
+      "Path": "/api2/json/admin/gc",
+      "Description": "List all GC jobs (max one per datastore)",
+      "Options": [
+        {
+          "Name": "store",
+          "Field": "Store",
+          "In": "Query",
+          "Description": "Datastore name.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminGcAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminGcByStore",
+      "Method": "GET",
+      "Path": "/api2/json/admin/gc/{store}",
+      "Description": "List all GC jobs (max one per datastore)",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminGcByStoreAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminMetrics",
+      "Method": "GET",
+      "Path": "/api2/json/admin/metrics",
+      "Description": "List configured metric servers.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminMetricsAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminPrune",
+      "Method": "GET",
+      "Path": "/api2/json/admin/prune",
+      "Description": "List all prune jobs",
+      "Options": [
+        {
+          "Name": "store",
+          "Field": "Store",
+          "In": "Query",
+          "Description": "Datastore name.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminPruneAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminPruneById",
+      "Method": "GET",
+      "Path": "/api2/json/admin/prune/{id}",
+      "Description": "Directory index.",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminPruneByIdAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminS3ByS3EndpointId",
+      "Method": "GET",
+      "Path": "/api2/json/admin/s3/{s3-endpoint-id}",
+      "Description": "Directory index.",
+      "PathParameters": [
+        {
+          "Name": "s3-endpoint-id",
+          "Argument": "s3EndpointId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminS3ByS3EndpointIdAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminSync",
+      "Method": "GET",
+      "Path": "/api2/json/admin/sync",
+      "Description": "List all configured sync jobs",
+      "Options": [
+        {
+          "Name": "store",
+          "Field": "Store",
+          "In": "Query",
+          "Description": "Datastore name.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "sync-direction",
+          "Field": "SyncDirection",
+          "In": "Query",
+          "Description": "The direction of the listed sync jobs: push, pull or all.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminSyncAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminSyncById",
+      "Method": "GET",
+      "Path": "/api2/json/admin/sync/{id}",
+      "Description": "Directory index.",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminSyncByIdAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminTrafficControl",
+      "Method": "GET",
+      "Path": "/api2/json/admin/traffic-control",
+      "Description": "Show current traffic for all traffic control rules.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminTrafficControlAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminVerify",
+      "Method": "GET",
+      "Path": "/api2/json/admin/verify",
+      "Description": "List all verification jobs",
+      "Options": [
+        {
+          "Name": "store",
+          "Field": "Store",
+          "In": "Query",
+          "Description": "Datastore name.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminVerifyAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminVerifyById",
+      "Method": "GET",
+      "Path": "/api2/json/admin/verify/{id}",
+      "Description": "Directory index.",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminVerifyByIdAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAdminDatastoreByStoreChangeOwner",
+      "Method": "POST",
+      "Path": "/api2/json/admin/datastore/{store}/change-owner",
+      "Description": "Change owner of a backup group",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostAdminDatastoreByStoreChangeOwnerRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAdminDatastoreByStoreGc",
+      "Method": "POST",
+      "Path": "/api2/json/admin/datastore/{store}/gc",
+      "Description": "Start garbage collection.",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAdminDatastoreByStoreMount",
+      "Method": "POST",
+      "Path": "/api2/json/admin/datastore/{store}/mount",
+      "Description": "Mount removable datastore.",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAdminDatastoreByStoreMoveGroup",
+      "Method": "POST",
+      "Path": "/api2/json/admin/datastore/{store}/move-group",
+      "Description": "Move a backup group to a different namespace within the same datastore.",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostAdminDatastoreByStoreMoveGroupRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAdminDatastoreByStoreMoveNamespace",
+      "Method": "POST",
+      "Path": "/api2/json/admin/datastore/{store}/move-namespace",
+      "Description": "Move a backup namespace (including all child namespaces and groups) to a new location.",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostAdminDatastoreByStoreMoveNamespaceRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAdminDatastoreByStoreNamespace",
+      "Method": "POST",
+      "Path": "/api2/json/admin/datastore/{store}/namespace",
+      "Description": "Create a new datastore namespace.",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostAdminDatastoreByStoreNamespaceRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAdminDatastoreByStorePrune",
+      "Method": "POST",
+      "Path": "/api2/json/admin/datastore/{store}/prune",
+      "Description": "Prune a group on the datastore",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostAdminDatastoreByStorePruneRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "PostAdminDatastoreByStorePruneAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAdminDatastoreByStorePruneDatastore",
+      "Method": "POST",
+      "Path": "/api2/json/admin/datastore/{store}/prune-datastore",
+      "Description": "Prune the datastore",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostAdminDatastoreByStorePruneDatastoreRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAdminDatastoreByStoreUnmount",
+      "Method": "POST",
+      "Path": "/api2/json/admin/datastore/{store}/unmount",
+      "Description": "Unmount a removable device that is associated with the datastore",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAdminDatastoreByStoreUploadBackupLog",
+      "Method": "POST",
+      "Path": "/api2/json/admin/datastore/{store}/upload-backup-log",
+      "Description": "Upload the client backup log file into a backup snapshot ('client.log.blob').",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "backup-id",
+          "Field": "BackupId",
+          "In": "Query",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "backup-time",
+          "Field": "BackupTime",
+          "In": "Query",
+          "Required": true,
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "backup-type",
+          "Field": "BackupType",
+          "In": "Query",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ns",
+          "Field": "Ns",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAdminDatastoreByStoreVerify",
+      "Method": "POST",
+      "Path": "/api2/json/admin/datastore/{store}/verify",
+      "Description": "Verify backups.",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostAdminDatastoreByStoreVerifyRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAdminPruneByIdRun",
+      "Method": "POST",
+      "Path": "/api2/json/admin/prune/{id}/run",
+      "Description": "Runs a prune job manually.",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAdminSyncByIdRun",
+      "Method": "POST",
+      "Path": "/api2/json/admin/sync/{id}/run",
+      "Description": "Runs the sync jobs manually.",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAdminVerifyByIdRun",
+      "Method": "POST",
+      "Path": "/api2/json/admin/verify/{id}/run",
+      "Description": "Runs a verification job manually.",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PutAdminDatastoreByStoreGroupNotes",
+      "Method": "PUT",
+      "Path": "/api2/json/admin/datastore/{store}/group-notes",
+      "Description": "Set \"notes\" for a backup group",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PutAdminDatastoreByStoreGroupNotesRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PutAdminDatastoreByStoreNotes",
+      "Method": "PUT",
+      "Path": "/api2/json/admin/datastore/{store}/notes",
+      "Description": "Set \"notes\" for a specific backup",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PutAdminDatastoreByStoreNotesRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PutAdminDatastoreByStoreProtected",
+      "Method": "PUT",
+      "Path": "/api2/json/admin/datastore/{store}/protected",
+      "Description": "En- or disable protection for a specific backup",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PutAdminDatastoreByStoreProtectedRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PutAdminDatastoreByStoreS3Refresh",
+      "Method": "PUT",
+      "Path": "/api2/json/admin/datastore/{store}/s3-refresh",
+      "Description": "Refresh datastore contents from S3 to local cache store.",
+      "PathParameters": [
+        {
+          "Name": "store",
+          "Argument": "store",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PutAdminS3ByS3EndpointIdCheck",
+      "Method": "PUT",
+      "Path": "/api2/json/admin/s3/{s3-endpoint-id}/check",
+      "Description": "Perform basic sanity check for given s3 client configuration",
+      "PathParameters": [
+        {
+          "Name": "s3-endpoint-id",
+          "Argument": "s3EndpointId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PutAdminS3ByS3EndpointIdCheckRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PutAdminS3ByS3EndpointIdResetCounters",
+      "Method": "PUT",
+      "Path": "/api2/json/admin/s3/{s3-endpoint-id}/reset-counters",
+      "Description": "Reset the S3 request counters for matching endpoint, bucket or datastore (if prefix is given).",
+      "PathParameters": [
+        {
+          "Name": "s3-endpoint-id",
+          "Argument": "s3EndpointId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PutAdminS3ByS3EndpointIdResetCountersRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "DeleteAdminDatastoreByStoreGroupsAnswer",
+      "Description": "Statistics for removed backup groups",
+      "Fields": [
+        {
+          "Name": "ProtectedSnapshots",
+          "JsonName": "protected-snapshots",
+          "Description": "Number of entities",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemovedGroups",
+          "JsonName": "removed-groups",
+          "Description": "Number of entities",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemovedSnapshots",
+          "JsonName": "removed-snapshots",
+          "Description": "Number of entities",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeleteAdminDatastoreByStoreNamespaceAnswer",
+      "Description": "What removing the namespace removed with it.",
+      "Fields": [
+        {
+          "Name": "ProtectedSnapshots",
+          "JsonName": "protected-snapshots",
+          "Description": "The protected backups left in place, which keep the namespace.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "RemovedGroups",
+          "JsonName": "removed-groups",
+          "Description": "The backup groups removed.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "RemovedSnapshots",
+          "JsonName": "removed-snapshots",
+          "Description": "The backups removed.",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminAnswer",
+      "Fields": [
+        {
+          "Name": "Subdir",
+          "JsonName": "subdir",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "GetAdminDatastoreAnswer",
+      "Description": "Basic information about a datastore.",
+      "Fields": [
+        {
+          "Name": "BackendType",
+          "JsonName": "backend-type",
+          "Description": "Datastore backend type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "Comment.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Maintenance",
+          "JsonName": "maintenance",
+          "Description": "If the datastore is in maintenance mode, information about it",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "MountStatus",
+          "JsonName": "mount-status",
+          "Description": "Current mounting status of a datastore, useful for removable datastores.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Store",
+          "JsonName": "store",
+          "Description": "Datastore name.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreActiveOperationsAnswer",
+      "Fields": [
+        {
+          "Name": "Read",
+          "JsonName": "read",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Write",
+          "JsonName": "write",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreAnswer",
+      "Fields": [
+        {
+          "Name": "Subdir",
+          "JsonName": "subdir",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreCatalogAnswer",
+      "Fields": [
+        {
+          "Name": "Filepath",
+          "JsonName": "filepath",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Leaf",
+          "JsonName": "leaf",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Mtime",
+          "JsonName": "mtime",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Size",
+          "JsonName": "size",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Text",
+          "JsonName": "text",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreFilesAnswer",
+      "Description": "Basic information about archive files inside a backup snapshot.",
+      "Fields": [
+        {
+          "Name": "CryptMode",
+          "JsonName": "crypt-mode",
+          "Description": "Defines whether data is encrypted (using an AEAD cipher), only signed, or neither.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Filename",
+          "JsonName": "filename",
+          "Description": "Backup archive name.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Size",
+          "JsonName": "size",
+          "Description": "Archive size (from backup manifest).",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreGcAnswer",
+      "Description": "Garbage Collection general info",
+      "Fields": [
+        {
+          "Name": "CacheStats",
+          "JsonName": "cache-stats",
+          "Description": "Garbage collection cache statistics",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminDatastoreByStoreGcAnswerCacheStats"
+          }
+        },
+        {
+          "Name": "DiskBytes",
+          "JsonName": "disk-bytes",
+          "Description": "Bytes used on disk.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DiskChunks",
+          "JsonName": "disk-chunks",
+          "Description": "Chunks used on disk.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Duration",
+          "JsonName": "duration",
+          "Description": "Duration of last gc run",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "IndexDataBytes",
+          "JsonName": "index-data-bytes",
+          "Description": "Sum of bytes referred by index files.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IndexFileCount",
+          "JsonName": "index-file-count",
+          "Description": "Number of processed index files.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastRunEndtime",
+          "JsonName": "last-run-endtime",
+          "Description": "Endtime of the last gc run",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "LastRunState",
+          "JsonName": "last-run-state",
+          "Description": "State of the last gc run",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "NextRun",
+          "JsonName": "next-run",
+          "Description": "Time of the next gc run",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "PendingBytes",
+          "JsonName": "pending-bytes",
+          "Description": "Sum of pending bytes (pending removal - kept for safety).",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PendingChunks",
+          "JsonName": "pending-chunks",
+          "Description": "Number of pending chunks (pending removal - kept for safety).",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemovedBad",
+          "JsonName": "removed-bad",
+          "Description": "Number of chunks marked as .bad by verify that have been removed by GC.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemovedBytes",
+          "JsonName": "removed-bytes",
+          "Description": "Sum of removed bytes.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemovedChunks",
+          "JsonName": "removed-chunks",
+          "Description": "Number of removed chunks.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Schedule",
+          "JsonName": "schedule",
+          "Description": "Schedule of the gc job",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "StillBad",
+          "JsonName": "still-bad",
+          "Description": "Number of chunks still marked as .bad after garbage collection.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Store",
+          "JsonName": "store",
+          "Description": "Datastore",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Upid",
+          "JsonName": "upid",
+          "Description": "Unique Process/Task Identifier",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreGcAnswerCacheStats",
+      "Description": "Garbage collection cache statistics",
+      "Fields": [
+        {
+          "Name": "Hits",
+          "JsonName": "hits",
+          "Description": "Number of atime update cache hits",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Misses",
+          "JsonName": "misses",
+          "Description": "Number of atime update cache misses",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreGroupsAnswer",
+      "Description": "Basic information about a backup group.",
+      "Fields": [
+        {
+          "Name": "BackupCount",
+          "JsonName": "backup-count",
+          "Description": "Number of contained snapshots",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BackupId",
+          "JsonName": "backup-id",
+          "Description": "Backup ID.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BackupType",
+          "JsonName": "backup-type",
+          "Description": "Backup types.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "The first line from group \"notes\"",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Files",
+          "JsonName": "files",
+          "Description": "List of contained archive files.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastBackup",
+          "JsonName": "last-backup",
+          "Description": "Backup time (Unix epoch.)",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Owner",
+          "JsonName": "owner",
+          "Description": "Authentication ID",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreNamespaceAnswer",
+      "Description": "Basic information about a backup namespace.",
+      "Fields": [
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "The first line from the namespace's \"notes\"",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Ns",
+          "JsonName": "ns",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreRrdAnswer",
+      "Fields": [
+        {
+          "Name": "Available",
+          "JsonName": "available",
+          "Type": {
+            "Type": "Double"
+          }
+        },
+        {
+          "Name": "Time",
+          "JsonName": "time",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Total",
+          "JsonName": "total",
+          "Type": {
+            "Type": "Double"
+          }
+        },
+        {
+          "Name": "Used",
+          "JsonName": "used",
+          "Type": {
+            "Type": "Double"
+          }
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreSnapshotsAnswer",
+      "Description": "Basic information about backup snapshot.",
+      "Fields": [
+        {
+          "Name": "BackupId",
+          "JsonName": "backup-id",
+          "Description": "Backup ID.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BackupTime",
+          "JsonName": "backup-time",
+          "Description": "Backup time (Unix epoch.)",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BackupType",
+          "JsonName": "backup-type",
+          "Description": "Backup types.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "Comment.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Files",
+          "JsonName": "files",
+          "Description": "List of contained archive files.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "GetAdminDatastoreByStoreSnapshotsAnswerFiles"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Fingerprint",
+          "JsonName": "fingerprint",
+          "Description": "Fingerprint of encryption key",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Owner",
+          "JsonName": "owner",
+          "Description": "Authentication ID",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Protected",
+          "JsonName": "protected",
+          "Description": "Protection from prunes",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Size",
+          "JsonName": "size",
+          "Description": "Overall snapshot size (sum of all archive sizes).",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Verification",
+          "JsonName": "verification",
+          "Description": "Task properties.",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminDatastoreByStoreSnapshotsAnswerVerification"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreSnapshotsAnswerFiles",
+      "Description": "Basic information about archive files inside a backup snapshot.",
+      "Fields": [
+        {
+          "Name": "CryptMode",
+          "JsonName": "crypt-mode",
+          "Description": "Defines whether data is encrypted (using an AEAD cipher), only signed, or neither.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Filename",
+          "JsonName": "filename",
+          "Description": "Backup archive name.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Size",
+          "JsonName": "size",
+          "Description": "Archive size (from backup manifest).",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreSnapshotsAnswerVerification",
+      "Description": "Task properties.",
+      "Fields": [
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Description": "Result of a verify operation.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Upid",
+          "JsonName": "upid",
+          "Description": "Unique Process/Task Identifier",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreStatusAnswer",
+      "Description": "Overall Datastore status and useful information.",
+      "Fields": [
+        {
+          "Name": "Avail",
+          "JsonName": "avail",
+          "Description": "Available space (bytes).",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BackendType",
+          "JsonName": "backend-type",
+          "Description": "Datastore backend type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Counts",
+          "JsonName": "counts",
+          "Description": "Counts of groups/snapshots per BackupType.",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminDatastoreByStoreStatusAnswerCounts"
+          }
+        },
+        {
+          "Name": "GcStatus",
+          "JsonName": "gc-status",
+          "Description": "Garbage collection status.",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminDatastoreByStoreStatusAnswerGcStatus"
+          }
+        },
+        {
+          "Name": "S3Statistics",
+          "JsonName": "s3-statistics",
+          "Description": "Statistics specific to the S3 backend",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminDatastoreByStoreStatusAnswerS3Statistics"
+          }
+        },
+        {
+          "Name": "Total",
+          "JsonName": "total",
+          "Description": "Total space (bytes).",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Used",
+          "JsonName": "used",
+          "Description": "Used space (bytes).",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreStatusAnswerCounts",
+      "Description": "Counts of groups/snapshots per BackupType.",
+      "Fields": [
+        {
+          "Name": "Ct",
+          "JsonName": "ct",
+          "Description": "Backup Type group/snapshot counts.",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminDatastoreByStoreStatusAnswerCountsCt"
+          }
+        },
+        {
+          "Name": "Host",
+          "JsonName": "host",
+          "Description": "Backup Type group/snapshot counts.",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminDatastoreByStoreStatusAnswerCountsHost"
+          }
+        },
+        {
+          "Name": "Other",
+          "JsonName": "other",
+          "Description": "Backup Type group/snapshot counts.",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminDatastoreByStoreStatusAnswerCountsOther"
+          }
+        },
+        {
+          "Name": "Vm",
+          "JsonName": "vm",
+          "Description": "Backup Type group/snapshot counts.",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminDatastoreByStoreStatusAnswerCountsVm"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreStatusAnswerCountsCt",
+      "Description": "Backup Type group/snapshot counts.",
+      "Fields": [
+        {
+          "Name": "Groups",
+          "JsonName": "groups",
+          "Description": "The number of groups of the type.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Snapshots",
+          "JsonName": "snapshots",
+          "Description": "The number of snapshots of the type.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreStatusAnswerCountsHost",
+      "Description": "Backup Type group/snapshot counts.",
+      "Fields": [
+        {
+          "Name": "Groups",
+          "JsonName": "groups",
+          "Description": "The number of groups of the type.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Snapshots",
+          "JsonName": "snapshots",
+          "Description": "The number of snapshots of the type.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreStatusAnswerCountsOther",
+      "Description": "Backup Type group/snapshot counts.",
+      "Fields": [
+        {
+          "Name": "Groups",
+          "JsonName": "groups",
+          "Description": "The number of groups of the type.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Snapshots",
+          "JsonName": "snapshots",
+          "Description": "The number of snapshots of the type.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreStatusAnswerCountsVm",
+      "Description": "Backup Type group/snapshot counts.",
+      "Fields": [
+        {
+          "Name": "Groups",
+          "JsonName": "groups",
+          "Description": "The number of groups of the type.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Snapshots",
+          "JsonName": "snapshots",
+          "Description": "The number of snapshots of the type.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreStatusAnswerGcStatus",
+      "Description": "Garbage collection status.",
+      "Fields": [
+        {
+          "Name": "CacheStats",
+          "JsonName": "cache-stats",
+          "Description": "Garbage collection cache statistics",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminDatastoreByStoreStatusAnswerGcStatusCacheStats"
+          }
+        },
+        {
+          "Name": "DiskBytes",
+          "JsonName": "disk-bytes",
+          "Description": "Bytes used on disk.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DiskChunks",
+          "JsonName": "disk-chunks",
+          "Description": "Chunks used on disk.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IndexDataBytes",
+          "JsonName": "index-data-bytes",
+          "Description": "Sum of bytes referred by index files.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IndexFileCount",
+          "JsonName": "index-file-count",
+          "Description": "Number of processed index files.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PendingBytes",
+          "JsonName": "pending-bytes",
+          "Description": "Sum of pending bytes (pending removal - kept for safety).",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PendingChunks",
+          "JsonName": "pending-chunks",
+          "Description": "Number of pending chunks (pending removal - kept for safety).",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemovedBad",
+          "JsonName": "removed-bad",
+          "Description": "Number of chunks marked as .bad by verify that have been removed by GC.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemovedBytes",
+          "JsonName": "removed-bytes",
+          "Description": "Sum of removed bytes.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemovedChunks",
+          "JsonName": "removed-chunks",
+          "Description": "Number of removed chunks.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StillBad",
+          "JsonName": "still-bad",
+          "Description": "Number of chunks still marked as .bad after garbage collection.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Upid",
+          "JsonName": "upid",
+          "Description": "Unique Process/Task Identifier",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreStatusAnswerGcStatusCacheStats",
+      "Description": "Garbage collection cache statistics",
+      "Fields": [
+        {
+          "Name": "Hits",
+          "JsonName": "hits",
+          "Description": "Number of atime update cache hits",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Misses",
+          "JsonName": "misses",
+          "Description": "Number of atime update cache misses",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminDatastoreByStoreStatusAnswerS3Statistics",
+      "Description": "Statistics specific to the S3 backend",
+      "Fields": [
+        {
+          "Name": "Delete",
+          "JsonName": "delete",
+          "Description": "Delete requests",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Downloaded",
+          "JsonName": "downloaded",
+          "Description": "Total downloaded (bytes).",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Get",
+          "JsonName": "get",
+          "Description": "Get requests",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Head",
+          "JsonName": "head",
+          "Description": "Head requests",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Post",
+          "JsonName": "post",
+          "Description": "Post requests",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Put",
+          "JsonName": "put",
+          "Description": "Put requests",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Uploaded",
+          "JsonName": "uploaded",
+          "Description": "Total uploaded (bytes).",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminGcAnswer",
+      "Description": "Garbage Collection general info",
+      "Fields": [
+        {
+          "Name": "CacheStats",
+          "JsonName": "cache-stats",
+          "Description": "Garbage collection cache statistics",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminGcAnswerCacheStats"
+          }
+        },
+        {
+          "Name": "DiskBytes",
+          "JsonName": "disk-bytes",
+          "Description": "Bytes used on disk.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DiskChunks",
+          "JsonName": "disk-chunks",
+          "Description": "Chunks used on disk.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Duration",
+          "JsonName": "duration",
+          "Description": "Duration of last gc run",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "IndexDataBytes",
+          "JsonName": "index-data-bytes",
+          "Description": "Sum of bytes referred by index files.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IndexFileCount",
+          "JsonName": "index-file-count",
+          "Description": "Number of processed index files.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastRunEndtime",
+          "JsonName": "last-run-endtime",
+          "Description": "Endtime of the last gc run",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "LastRunState",
+          "JsonName": "last-run-state",
+          "Description": "State of the last gc run",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "NextRun",
+          "JsonName": "next-run",
+          "Description": "Time of the next gc run",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "PendingBytes",
+          "JsonName": "pending-bytes",
+          "Description": "Sum of pending bytes (pending removal - kept for safety).",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PendingChunks",
+          "JsonName": "pending-chunks",
+          "Description": "Number of pending chunks (pending removal - kept for safety).",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemovedBad",
+          "JsonName": "removed-bad",
+          "Description": "Number of chunks marked as .bad by verify that have been removed by GC.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemovedBytes",
+          "JsonName": "removed-bytes",
+          "Description": "Sum of removed bytes.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemovedChunks",
+          "JsonName": "removed-chunks",
+          "Description": "Number of removed chunks.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Schedule",
+          "JsonName": "schedule",
+          "Description": "Schedule of the gc job",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "StillBad",
+          "JsonName": "still-bad",
+          "Description": "Number of chunks still marked as .bad after garbage collection.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Store",
+          "JsonName": "store",
+          "Description": "Datastore",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Upid",
+          "JsonName": "upid",
+          "Description": "Unique Process/Task Identifier",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminGcAnswerCacheStats",
+      "Description": "Garbage collection cache statistics",
+      "Fields": [
+        {
+          "Name": "Hits",
+          "JsonName": "hits",
+          "Description": "Number of atime update cache hits",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Misses",
+          "JsonName": "misses",
+          "Description": "Number of atime update cache misses",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminGcByStoreAnswer",
+      "Description": "Garbage Collection general info",
+      "Fields": [
+        {
+          "Name": "CacheStats",
+          "JsonName": "cache-stats",
+          "Description": "Garbage collection cache statistics",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetAdminGcByStoreAnswerCacheStats"
+          }
+        },
+        {
+          "Name": "DiskBytes",
+          "JsonName": "disk-bytes",
+          "Description": "Bytes used on disk.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DiskChunks",
+          "JsonName": "disk-chunks",
+          "Description": "Chunks used on disk.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Duration",
+          "JsonName": "duration",
+          "Description": "Duration of last gc run",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "IndexDataBytes",
+          "JsonName": "index-data-bytes",
+          "Description": "Sum of bytes referred by index files.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IndexFileCount",
+          "JsonName": "index-file-count",
+          "Description": "Number of processed index files.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastRunEndtime",
+          "JsonName": "last-run-endtime",
+          "Description": "Endtime of the last gc run",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "LastRunState",
+          "JsonName": "last-run-state",
+          "Description": "State of the last gc run",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "NextRun",
+          "JsonName": "next-run",
+          "Description": "Time of the next gc run",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "PendingBytes",
+          "JsonName": "pending-bytes",
+          "Description": "Sum of pending bytes (pending removal - kept for safety).",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PendingChunks",
+          "JsonName": "pending-chunks",
+          "Description": "Number of pending chunks (pending removal - kept for safety).",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemovedBad",
+          "JsonName": "removed-bad",
+          "Description": "Number of chunks marked as .bad by verify that have been removed by GC.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemovedBytes",
+          "JsonName": "removed-bytes",
+          "Description": "Sum of removed bytes.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemovedChunks",
+          "JsonName": "removed-chunks",
+          "Description": "Number of removed chunks.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Schedule",
+          "JsonName": "schedule",
+          "Description": "Schedule of the gc job",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "StillBad",
+          "JsonName": "still-bad",
+          "Description": "Number of chunks still marked as .bad after garbage collection.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Store",
+          "JsonName": "store",
+          "Description": "Datastore",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Upid",
+          "JsonName": "upid",
+          "Description": "Unique Process/Task Identifier",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminGcByStoreAnswerCacheStats",
+      "Description": "Garbage collection cache statistics",
+      "Fields": [
+        {
+          "Name": "Hits",
+          "JsonName": "hits",
+          "Description": "Number of atime update cache hits",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Misses",
+          "JsonName": "misses",
+          "Description": "Number of atime update cache misses",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminMetricsAnswer",
+      "Description": "Basic information about a metric server that's available for all types",
+      "Fields": [
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "Comment.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Enable",
+          "JsonName": "enable",
+          "Description": "Enables or disables the metrics server",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Description": "Metrics Server ID.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Server",
+          "JsonName": "server",
+          "Description": "The target server",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Description": "Type of the metric server",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminPruneAnswer",
+      "Description": "Status of prune job",
+      "Fields": [
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "Comment.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Disable",
+          "JsonName": "disable",
+          "Description": "Disable this job.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Description": "Job ID.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "KeepDaily",
+          "JsonName": "keep-daily",
+          "Description": "Number of daily backups to keep.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "KeepHourly",
+          "JsonName": "keep-hourly",
+          "Description": "Number of hourly backups to keep.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "KeepLast",
+          "JsonName": "keep-last",
+          "Description": "Number of backups to keep.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "KeepMonthly",
+          "JsonName": "keep-monthly",
+          "Description": "Number of monthly backups to keep.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "KeepWeekly",
+          "JsonName": "keep-weekly",
+          "Description": "Number of weekly backups to keep.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "KeepYearly",
+          "JsonName": "keep-yearly",
+          "Description": "Number of yearly backups to keep.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "LastRunEndtime",
+          "JsonName": "last-run-endtime",
+          "Description": "Endtime of the last run.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "LastRunState",
+          "JsonName": "last-run-state",
+          "Description": "Result of the last run.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "LastRunUpid",
+          "JsonName": "last-run-upid",
+          "Description": "Task UPID of the last run.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "MaxDepth",
+          "JsonName": "max-depth",
+          "Description": "How many levels of namespaces should be operated on (0 == no recursion, empty == automatic full recursion, namespace depths reduce maximum allowed value)",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "KeepsNull": true
+        },
+        {
+          "Name": "NextRun",
+          "JsonName": "next-run",
+          "Description": "Estimated time of the next run (UNIX epoch).",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Ns",
+          "JsonName": "ns",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Schedule",
+          "JsonName": "schedule",
+          "Description": "Run prune job at specified schedule.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Store",
+          "JsonName": "store",
+          "Description": "Datastore name.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminPruneByIdAnswer",
+      "Fields": [
+        {
+          "Name": "Subdir",
+          "JsonName": "subdir",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "GetAdminS3ByS3EndpointIdAnswer",
+      "Fields": [
+        {
+          "Name": "Subdir",
+          "JsonName": "subdir",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "GetAdminSyncAnswer",
+      "Description": "Status of Sync Job",
+      "Fields": [
+        {
+          "Name": "ActiveEncryptionKey",
+          "JsonName": "active-encryption-key",
+          "Description": "ID to uniquely identify encryption/decription key",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "AssociatedKey",
+          "JsonName": "associated-key",
+          "Description": "List of cryptographic keys associated with sync job.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "BurstIn",
+          "JsonName": "burst-in",
+          "Description": "Byte size with optional unit (B, KB (base 10), MB, GB, ..., KiB (base 2), MiB, Gib, ...).",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "BurstOut",
+          "JsonName": "burst-out",
+          "Description": "Byte size with optional unit (B, KB (base 10), MB, GB, ..., KiB (base 2), MiB, Gib, ...).",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "Comment.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "EncryptedOnly",
+          "JsonName": "encrypted-only",
+          "Description": "Only synchronize encrypted backup snapshots, exclude others.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "GroupFilter",
+          "JsonName": "group-filter",
+          "Description": "List of group filters.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Description": "Job ID.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastRunEndtime",
+          "JsonName": "last-run-endtime",
+          "Description": "Endtime of the last run.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "LastRunState",
+          "JsonName": "last-run-state",
+          "Description": "Result of the last run.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "LastRunUpid",
+          "JsonName": "last-run-upid",
+          "Description": "Task UPID of the last run.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "MaxDepth",
+          "JsonName": "max-depth",
+          "Description": "How many levels of namespaces should be operated on (0 == no recursion, empty == automatic full recursion, namespace depths reduce maximum allowed value)",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "KeepsNull": true
+        },
+        {
+          "Name": "NextRun",
+          "JsonName": "next-run",
+          "Description": "Estimated time of the next run (UNIX epoch).",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Ns",
+          "JsonName": "ns",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Owner",
+          "JsonName": "owner",
+          "Description": "Authentication ID",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "RateIn",
+          "JsonName": "rate-in",
+          "Description": "Byte size with optional unit (B, KB (base 10), MB, GB, ..., KiB (base 2), MiB, Gib, ...).",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "RateOut",
+          "JsonName": "rate-out",
+          "Description": "Byte size with optional unit (B, KB (base 10), MB, GB, ..., KiB (base 2), MiB, Gib, ...).",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Remote",
+          "JsonName": "remote",
+          "Description": "Remote ID.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "RemoteNs",
+          "JsonName": "remote-ns",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "RemoteStore",
+          "JsonName": "remote-store",
+          "Description": "Datastore name.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemoveVanished",
+          "JsonName": "remove-vanished",
+          "Description": "Delete vanished backups. This removes the local copy if the remote backup was deleted.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ResyncCorrupt",
+          "JsonName": "resync-corrupt",
+          "Description": "If the verification failed for a local snapshot, try to pull it again.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "RunOnMount",
+          "JsonName": "run-on-mount",
+          "Description": "Run this job when a relevant datastore is mounted.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Schedule",
+          "JsonName": "schedule",
+          "Description": "Run sync job at specified schedule.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Store",
+          "JsonName": "store",
+          "Description": "Datastore name.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SyncDirection",
+          "JsonName": "sync-direction",
+          "Description": "Direction of the sync job, push or pull",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "TransferLast",
+          "JsonName": "transfer-last",
+          "Description": "Limit transfer to last N snapshots (per group), skipping others",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "UnmountOnDone",
+          "JsonName": "unmount-on-done",
+          "Description": "Unmount involved removable datastore after the sync job finishes. Requires 'run-on-mount' to be enabled.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "VerifiedOnly",
+          "JsonName": "verified-only",
+          "Description": "Only synchronize verified backup snapshots, exclude others.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "WorkerThreads",
+          "JsonName": "worker-threads",
+          "Description": "The number of worker threads to process groups in parallel.",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminSyncByIdAnswer",
+      "Fields": [
+        {
+          "Name": "Subdir",
+          "JsonName": "subdir",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "GetAdminTrafficControlAnswer",
+      "Description": "Traffic control rule config with current rates",
+      "Fields": [
+        {
+          "Name": "BurstIn",
+          "JsonName": "burst-in",
+          "Description": "Byte size with optional unit (B, KB (base 10), MB, GB, ..., KiB (base 2), MiB, Gib, ...).",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "BurstOut",
+          "JsonName": "burst-out",
+          "Description": "Byte size with optional unit (B, KB (base 10), MB, GB, ..., KiB (base 2), MiB, Gib, ...).",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "Comment.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "CurRateIn",
+          "JsonName": "cur-rate-in",
+          "Description": "Current ingress rate in bytes/second",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "CurRateOut",
+          "JsonName": "cur-rate-out",
+          "Description": "Current egress rate in bytes/second",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Description": "Rule ID.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Network",
+          "JsonName": "network",
+          "Description": "Rule applies to Source IPs within this networks",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "RateIn",
+          "JsonName": "rate-in",
+          "Description": "Byte size with optional unit (B, KB (base 10), MB, GB, ..., KiB (base 2), MiB, Gib, ...).",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "RateOut",
+          "JsonName": "rate-out",
+          "Description": "Byte size with optional unit (B, KB (base 10), MB, GB, ..., KiB (base 2), MiB, Gib, ...).",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Timeframe",
+          "JsonName": "timeframe",
+          "Description": "Enable the rule at specific times",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Users",
+          "JsonName": "users",
+          "Description": "Rule applies to authenticated API requests of any of these users (overrides IP-only rules)",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminVerifyAnswer",
+      "Description": "Status of Verification Job",
+      "Fields": [
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "Comment.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Description": "Job ID.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IgnoreVerified",
+          "JsonName": "ignore-verified",
+          "Description": "Do not verify backups that are already verified if their verification is not outdated.",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "LastRunEndtime",
+          "JsonName": "last-run-endtime",
+          "Description": "Endtime of the last run.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "LastRunState",
+          "JsonName": "last-run-state",
+          "Description": "Result of the last run.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "LastRunUpid",
+          "JsonName": "last-run-upid",
+          "Description": "Task UPID of the last run.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "MaxDepth",
+          "JsonName": "max-depth",
+          "Description": "How many levels of namespaces should be operated on (0 == no recursion)",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "KeepsNull": true
+        },
+        {
+          "Name": "NextRun",
+          "JsonName": "next-run",
+          "Description": "Estimated time of the next run (UNIX epoch).",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Ns",
+          "JsonName": "ns",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "OutdatedAfter",
+          "JsonName": "outdated-after",
+          "Description": "Days after that a verification becomes outdated. (0 is deprecated)'",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "ReadThreads",
+          "JsonName": "read-threads",
+          "Description": "The number of threads to use for reading chunks in verify job.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Schedule",
+          "JsonName": "schedule",
+          "Description": "Run verify job at specified schedule.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Store",
+          "JsonName": "store",
+          "Description": "Datastore name.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "VerifyThreads",
+          "JsonName": "verify-threads",
+          "Description": "The number of threads to use for verifying chunks in verify job.",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetAdminVerifyByIdAnswer",
+      "Fields": [
+        {
+          "Name": "Subdir",
+          "JsonName": "subdir",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "PostAdminDatastoreByStoreChangeOwnerRequest",
+      "Fields": [
+        {
+          "Name": "BackupId",
+          "JsonName": "backup-id",
+          "Description": "Backup ID.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BackupType",
+          "JsonName": "backup-type",
+          "Description": "Backup types.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NewOwner",
+          "JsonName": "new-owner",
+          "Description": "Authentication ID",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ns",
+          "JsonName": "ns",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PostAdminDatastoreByStoreMoveGroupRequest",
+      "Fields": [
+        {
+          "Name": "BackupId",
+          "JsonName": "backup-id",
+          "Description": "Backup ID.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BackupType",
+          "JsonName": "backup-type",
+          "Description": "Backup types.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MergeGroup",
+          "JsonName": "merge-group",
+          "Description": "If the group already exists in the target namespace, merge snapshots into it. Requires matching ownership and non-overlapping snapshot times.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Ns",
+          "JsonName": "ns",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "TargetNs",
+          "JsonName": "target-ns",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PostAdminDatastoreByStoreMoveNamespaceRequest",
+      "Fields": [
+        {
+          "Name": "DeleteSource",
+          "JsonName": "delete-source",
+          "Description": "Remove the source namespace after moving all contents. Defaults to true.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "MaxDepth",
+          "JsonName": "max-depth",
+          "Description": "How many levels of namespaces should be operated on (0 == no recursion)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "MergeGroups",
+          "JsonName": "merge-groups",
+          "Description": "If a group with the same name already exists in the target namespace, merge snapshots into it. Requires matching ownership and non-overlapping snapshot times.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Ns",
+          "JsonName": "ns",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TargetNs",
+          "JsonName": "target-ns",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostAdminDatastoreByStoreNamespaceRequest",
+      "Fields": [
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Description": "The name of the new namespace to add at the parent.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Parent",
+          "JsonName": "parent",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PostAdminDatastoreByStorePruneAnswer",
+      "Description": "Prune result.",
+      "Fields": [
+        {
+          "Name": "BackupId",
+          "JsonName": "backup-id",
+          "Description": "Backup ID.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BackupTime",
+          "JsonName": "backup-time",
+          "Description": "Backup time (Unix epoch.)",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BackupType",
+          "JsonName": "backup-type",
+          "Description": "Backup types.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Keep",
+          "JsonName": "keep",
+          "Description": "Keep snapshot",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostAdminDatastoreByStorePruneDatastoreRequest",
+      "Fields": [
+        {
+          "Name": "DryRun",
+          "JsonName": "dry-run",
+          "Description": "Just show what prune would do, but do not delete anything.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "KeepDaily",
+          "JsonName": "keep-daily",
+          "Description": "Number of daily backups to keep.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "KeepHourly",
+          "JsonName": "keep-hourly",
+          "Description": "Number of hourly backups to keep.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "KeepLast",
+          "JsonName": "keep-last",
+          "Description": "Number of backups to keep.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "KeepMonthly",
+          "JsonName": "keep-monthly",
+          "Description": "Number of monthly backups to keep.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "KeepWeekly",
+          "JsonName": "keep-weekly",
+          "Description": "Number of weekly backups to keep.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "KeepYearly",
+          "JsonName": "keep-yearly",
+          "Description": "Number of yearly backups to keep.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "MaxDepth",
+          "JsonName": "max-depth",
+          "Description": "How many levels of namespaces should be operated on (0 == no recursion, empty == automatic full recursion, namespace depths reduce maximum allowed value)",
+          "Type": {
+            "Type": "Integer"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Ns",
+          "JsonName": "ns",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PostAdminDatastoreByStorePruneRequest",
+      "Fields": [
+        {
+          "Name": "BackupId",
+          "JsonName": "backup-id",
+          "Description": "Backup ID.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BackupType",
+          "JsonName": "backup-type",
+          "Description": "Backup types.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DryRun",
+          "JsonName": "dry-run",
+          "Description": "Just show what prune would do, but do not delete anything.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "KeepDaily",
+          "JsonName": "keep-daily",
+          "Description": "Number of daily backups to keep.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "KeepHourly",
+          "JsonName": "keep-hourly",
+          "Description": "Number of hourly backups to keep.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "KeepLast",
+          "JsonName": "keep-last",
+          "Description": "Number of backups to keep.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "KeepMonthly",
+          "JsonName": "keep-monthly",
+          "Description": "Number of monthly backups to keep.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "KeepWeekly",
+          "JsonName": "keep-weekly",
+          "Description": "Number of weekly backups to keep.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "KeepYearly",
+          "JsonName": "keep-yearly",
+          "Description": "Number of yearly backups to keep.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Ns",
+          "JsonName": "ns",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "UseTask",
+          "JsonName": "use-task",
+          "Description": "Spins up an asynchronous task that does the work.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PostAdminDatastoreByStoreVerifyRequest",
+      "Fields": [
+        {
+          "Name": "BackupId",
+          "JsonName": "backup-id",
+          "Description": "Backup ID.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "BackupTime",
+          "JsonName": "backup-time",
+          "Description": "Backup time (Unix epoch.)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "BackupType",
+          "JsonName": "backup-type",
+          "Description": "Backup types.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "IgnoreVerified",
+          "JsonName": "ignore-verified",
+          "Description": "Do not verify backups that are already verified if their verification is not outdated.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "MaxDepth",
+          "JsonName": "max-depth",
+          "Description": "How many levels of namespaces should be operated on (0 == no recursion)",
+          "Type": {
+            "Type": "Integer"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Ns",
+          "JsonName": "ns",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "OutdatedAfter",
+          "JsonName": "outdated-after",
+          "Description": "Days after that a verification becomes outdated. (0 is deprecated)'",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "ReadThreads",
+          "JsonName": "read-threads",
+          "Description": "The number of threads to use for reading chunks in verify job.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "VerifyThreads",
+          "JsonName": "verify-threads",
+          "Description": "The number of threads to use for verifying chunks in verify job.",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PutAdminDatastoreByStoreGroupNotesRequest",
+      "Fields": [
+        {
+          "Name": "BackupId",
+          "JsonName": "backup-id",
+          "Description": "Backup ID.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BackupType",
+          "JsonName": "backup-type",
+          "Description": "Backup types.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Notes",
+          "JsonName": "notes",
+          "Description": "A multiline text.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ns",
+          "JsonName": "ns",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PutAdminDatastoreByStoreNotesRequest",
+      "Fields": [
+        {
+          "Name": "BackupId",
+          "JsonName": "backup-id",
+          "Description": "Backup ID.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BackupTime",
+          "JsonName": "backup-time",
+          "Description": "Backup time (Unix epoch.)",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BackupType",
+          "JsonName": "backup-type",
+          "Description": "Backup types.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Notes",
+          "JsonName": "notes",
+          "Description": "A multiline text.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ns",
+          "JsonName": "ns",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PutAdminDatastoreByStoreProtectedRequest",
+      "Fields": [
+        {
+          "Name": "BackupId",
+          "JsonName": "backup-id",
+          "Description": "Backup ID.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BackupTime",
+          "JsonName": "backup-time",
+          "Description": "Backup time (Unix epoch.)",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BackupType",
+          "JsonName": "backup-type",
+          "Description": "Backup types.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ns",
+          "JsonName": "ns",
+          "Description": "Namespace.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Protected",
+          "JsonName": "protected",
+          "Description": "Enable/disable protection.",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PutAdminS3ByS3EndpointIdCheckRequest",
+      "Fields": [
+        {
+          "Name": "Bucket",
+          "JsonName": "bucket",
+          "Description": "Bucket name for S3 object store.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StorePrefix",
+          "JsonName": "store-prefix",
+          "Description": "Store prefix within bucket for S3 object keys (commonly datastore name)",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PutAdminS3ByS3EndpointIdResetCountersRequest",
+      "Fields": [
+        {
+          "Name": "Bucket",
+          "JsonName": "bucket",
+          "Description": "Bucket name for S3 object store.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StorePrefix",
+          "JsonName": "store-prefix",
+          "Description": "Store prefix within bucket for S3 object keys (commonly datastore name)",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    }
+  ]
+}

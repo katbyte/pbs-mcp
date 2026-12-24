@@ -1,0 +1,14 @@
+.git
+.github
+.idea
+.tools/bin
+.tools/venv
+.tools/npm
+dist
+docs
+pbs-mcp
+*.md
+docker-compose.yml
+.env*
+testpbs
+.coverage

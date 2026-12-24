@@ -1,0 +1,2213 @@
+{
+  "Name": "Access",
+  "Tag": "access",
+  "Operations": [
+    {
+      "Name": "DeleteAccessTfaByUseridById",
+      "Method": "DELETE",
+      "Path": "/api2/json/access/tfa/{userid}/{id}",
+      "Description": "Delete a single TFA entry.",
+      "PathParameters": [
+        {
+          "Name": "userid",
+          "Argument": "userid",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "password",
+          "Field": "Password",
+          "In": "Query",
+          "Description": "Password.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "DeleteAccessTicket",
+      "Method": "DELETE",
+      "Path": "/api2/json/access/ticket",
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "DeleteAccessUsersByUserid",
+      "Method": "DELETE",
+      "Path": "/api2/json/access/users/{userid}",
+      "Description": "Remove a user from the configuration file.",
+      "PathParameters": [
+        {
+          "Name": "userid",
+          "Argument": "userid",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "digest",
+          "Field": "Digest",
+          "In": "Query",
+          "Description": "Prevent changes if current configuration file has different SHA256 digest. This can be used to prevent concurrent modifications.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "DeleteAccessUsersByUseridTokenByTokenName",
+      "Method": "DELETE",
+      "Path": "/api2/json/access/users/{userid}/token/{token-name}",
+      "Description": "Delete a user's API token",
+      "PathParameters": [
+        {
+          "Name": "userid",
+          "Argument": "userid",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "token-name",
+          "Argument": "tokenName",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "digest",
+          "Field": "Digest",
+          "In": "Query",
+          "Description": "Prevent changes if current configuration file has different SHA256 digest. This can be used to prevent concurrent modifications.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAccess",
+      "Method": "GET",
+      "Path": "/api2/json/access",
+      "Description": "Directory index.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAccessAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAccessAcl",
+      "Method": "GET",
+      "Path": "/api2/json/access/acl",
+      "Description": "Read Access Control List (ACLs).",
+      "Options": [
+        {
+          "Name": "exact",
+          "Field": "Exact",
+          "In": "Query",
+          "Description": "If set, returns only ACL for the exact path.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "path",
+          "Field": "Path",
+          "In": "Query",
+          "Description": "Access control path.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAccessAclAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAccessDomains",
+      "Method": "GET",
+      "Path": "/api2/json/access/domains",
+      "Description": "Authentication domain/realm index.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAccessDomainsAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAccessOpenid",
+      "Method": "GET",
+      "Path": "/api2/json/access/openid",
+      "Description": "Directory index.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAccessOpenidAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAccessPermissions",
+      "Method": "GET",
+      "Path": "/api2/json/access/permissions",
+      "Description": "List permissions of given or currently authenticated user / API token.",
+      "Options": [
+        {
+          "Name": "auth-id",
+          "Field": "AuthId",
+          "In": "Query",
+          "Description": "Authentication ID",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "path",
+          "Field": "Path",
+          "In": "Query",
+          "Description": "Access control path.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Boolean"
+            }
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAccessRoles",
+      "Method": "GET",
+      "Path": "/api2/json/access/roles",
+      "Description": "Role list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAccessRolesAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAccessTfa",
+      "Method": "GET",
+      "Path": "/api2/json/access/tfa",
+      "Description": "List user TFA configuration.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAccessTfaAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAccessTfaByUserid",
+      "Method": "GET",
+      "Path": "/api2/json/access/tfa/{userid}",
+      "Description": "Add a TOTP secret to the user.",
+      "PathParameters": [
+        {
+          "Name": "userid",
+          "Argument": "userid",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAccessTfaByUseridAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAccessTfaByUseridById",
+      "Method": "GET",
+      "Path": "/api2/json/access/tfa/{userid}/{id}",
+      "Description": "Get a single TFA entry.",
+      "PathParameters": [
+        {
+          "Name": "userid",
+          "Argument": "userid",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetAccessTfaByUseridByIdAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAccessUsers",
+      "Method": "GET",
+      "Path": "/api2/json/access/users",
+      "Description": "List users",
+      "Options": [
+        {
+          "Name": "include_tokens",
+          "Field": "IncludeTokens",
+          "In": "Query",
+          "Description": "Include user's API tokens in returned list.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAccessUsersAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAccessUsersByUserid",
+      "Method": "GET",
+      "Path": "/api2/json/access/users/{userid}",
+      "Description": "Read user configuration data.",
+      "PathParameters": [
+        {
+          "Name": "userid",
+          "Argument": "userid",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetAccessUsersByUseridAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAccessUsersByUseridToken",
+      "Method": "GET",
+      "Path": "/api2/json/access/users/{userid}/token",
+      "Description": "List user's API tokens",
+      "PathParameters": [
+        {
+          "Name": "userid",
+          "Argument": "userid",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetAccessUsersByUseridTokenAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAccessUsersByUseridTokenByTokenName",
+      "Method": "GET",
+      "Path": "/api2/json/access/users/{userid}/token/{token-name}",
+      "Description": "Read user's API token metadata",
+      "PathParameters": [
+        {
+          "Name": "userid",
+          "Argument": "userid",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "token-name",
+          "Argument": "tokenName",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetAccessUsersByUseridTokenByTokenNameAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAccessDomainsByRealmSync",
+      "Method": "POST",
+      "Path": "/api2/json/access/domains/{realm}/sync",
+      "Description": "Synchronize users of a given realm",
+      "PathParameters": [
+        {
+          "Name": "realm",
+          "Argument": "realm",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostAccessDomainsByRealmSyncRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAccessOpenidAuthUrl",
+      "Method": "POST",
+      "Path": "/api2/json/access/openid/auth-url",
+      "Description": "Create OpenID Redirect Session",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostAccessOpenidAuthUrlRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAccessOpenidLogin",
+      "Method": "POST",
+      "Path": "/api2/json/access/openid/login",
+      "Description": "Get a new ticket as an HttpOnly cookie. Supports tickets via cookies.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostAccessOpenidLoginRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostAccessOpenidLoginAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAccessTfaByUserid",
+      "Method": "POST",
+      "Path": "/api2/json/access/tfa/{userid}",
+      "Description": "Add a TFA entry to the user.",
+      "PathParameters": [
+        {
+          "Name": "userid",
+          "Argument": "userid",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostAccessTfaByUseridRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostAccessTfaByUseridAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAccessTicket",
+      "Method": "POST",
+      "Path": "/api2/json/access/ticket",
+      "Description": "Either create a new HttpOnly ticket or a regular ticket.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostAccessTicketRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostAccessTicketAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAccessUsers",
+      "Method": "POST",
+      "Path": "/api2/json/access/users",
+      "Description": "Create new user.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostAccessUsersRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAccessUsersByUseridTokenByTokenName",
+      "Method": "POST",
+      "Path": "/api2/json/access/users/{userid}/token/{token-name}",
+      "Description": "Generate a new API token with given metadata",
+      "PathParameters": [
+        {
+          "Name": "userid",
+          "Argument": "userid",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "token-name",
+          "Argument": "tokenName",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostAccessUsersByUseridTokenByTokenNameRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostAccessUsersByUseridTokenByTokenNameAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAccessVncticket",
+      "Method": "POST",
+      "Path": "/api2/json/access/vncticket",
+      "Description": "Verify that a VNC ticket is valid for a given Authid, path and privilege(s).",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostAccessVncticketRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PutAccessAcl",
+      "Method": "PUT",
+      "Path": "/api2/json/access/acl",
+      "Description": "Update Access Control List (ACLs).",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PutAccessAclRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PutAccessPassword",
+      "Method": "PUT",
+      "Path": "/api2/json/access/password",
+      "Description": "Change user password",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PutAccessPasswordRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PutAccessTfaByUseridById",
+      "Method": "PUT",
+      "Path": "/api2/json/access/tfa/{userid}/{id}",
+      "Description": "Update user's TFA entry description.",
+      "PathParameters": [
+        {
+          "Name": "userid",
+          "Argument": "userid",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PutAccessTfaByUseridByIdRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PutAccessUsersByUserid",
+      "Method": "PUT",
+      "Path": "/api2/json/access/users/{userid}",
+      "Description": "Update user configuration. To change a user's password use the 'PUT /access/password' endpoint.",
+      "PathParameters": [
+        {
+          "Name": "userid",
+          "Argument": "userid",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PutAccessUsersByUseridRequest"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PutAccessUsersByUseridTokenByTokenName",
+      "Method": "PUT",
+      "Path": "/api2/json/access/users/{userid}/token/{token-name}",
+      "Description": "Update user's API token metadata",
+      "PathParameters": [
+        {
+          "Name": "userid",
+          "Argument": "userid",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "token-name",
+          "Argument": "tokenName",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PutAccessUsersByUseridTokenByTokenNameRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PutAccessUsersByUseridTokenByTokenNameAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PutAccessUsersByUseridUnlockTfa",
+      "Method": "PUT",
+      "Path": "/api2/json/access/users/{userid}/unlock-tfa",
+      "Description": "Unlock a user's TFA authentication.",
+      "PathParameters": [
+        {
+          "Name": "userid",
+          "Argument": "userid",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Boolean"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GetAccessAclAnswer",
+      "Description": "ACL list entry.",
+      "Fields": [
+        {
+          "Name": "Path",
+          "JsonName": "path",
+          "Description": "Access control path.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Propagate",
+          "JsonName": "propagate",
+          "Description": "Allow to propagate (inherit) permissions.",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Roleid",
+          "JsonName": "roleid",
+          "Description": "Enum representing roles via their [PRIVILEGES] combination.\n\nSince privileges are implemented as bitflags, each unique combination of privileges maps to a\nsingle, unique `u64` value that is used in this enum definition.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ugid",
+          "JsonName": "ugid",
+          "Description": "User or Group ID.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UgidType",
+          "JsonName": "ugid_type",
+          "Description": "Type of 'ugid' property.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAccessAnswer",
+      "Fields": [
+        {
+          "Name": "Subdir",
+          "JsonName": "subdir",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "GetAccessDomainsAnswer",
+      "Description": "Basic Information about a realm",
+      "Fields": [
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "Comment.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Default",
+          "JsonName": "default",
+          "Description": "True if it is the default realm",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Realm",
+          "JsonName": "realm",
+          "Description": "Realm name.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Description": "type of the realm",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAccessOpenidAnswer",
+      "Fields": [
+        {
+          "Name": "Subdir",
+          "JsonName": "subdir",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "GetAccessRolesAnswer",
+      "Description": "Role with description and privileges.",
+      "Fields": [
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "Comment.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Privs",
+          "JsonName": "privs",
+          "Description": "List of Privileges",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Roleid",
+          "JsonName": "roleid",
+          "Description": "Enum representing roles via their [PRIVILEGES] combination.\n\nSince privileges are implemented as bitflags, each unique combination of privileges maps to a\nsingle, unique `u64` value that is used in this enum definition.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAccessTfaAnswer",
+      "Description": "Over the API we only provide the descriptions for TFA data.",
+      "Fields": [
+        {
+          "Name": "Entries",
+          "JsonName": "entries",
+          "Description": "TFA entries.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "GetAccessTfaAnswerEntries"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "TfaLockedUntil",
+          "JsonName": "tfa-locked-until",
+          "Description": "If a user's second factor is blocked, this contains the block's expiration time.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "TotpLocked",
+          "JsonName": "totp-locked",
+          "Description": "The user is locked out of TOTP authentication.",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Userid",
+          "JsonName": "userid",
+          "Description": "The user this entry belongs to.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAccessTfaAnswerEntries",
+      "Description": "A TFA entry for a user.",
+      "Fields": [
+        {
+          "Name": "Created",
+          "JsonName": "created",
+          "Description": "Creation time of this entry as unix epoch.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Description": "User chosen description for this entry.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Enable",
+          "JsonName": "enable",
+          "Description": "Whether this TFA entry is currently enabled.",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true,
+          "KeepsNull": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Description": "The id used to reference this entry.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Description": "A TFA entry type.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAccessTfaByUseridAnswer",
+      "Description": "A TFA entry for a user.",
+      "Fields": [
+        {
+          "Name": "Created",
+          "JsonName": "created",
+          "Description": "Creation time of this entry as unix epoch.",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Description": "User chosen description for this entry.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Enable",
+          "JsonName": "enable",
+          "Description": "Whether this TFA entry is currently enabled.",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true,
+          "KeepsNull": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Description": "The id used to reference this entry.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Description": "A TFA entry type.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAccessTfaByUseridByIdAnswer",
+      "Fields": [
+        {
+          "Name": "Created",
+          "JsonName": "created",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "GetAccessUsersAnswer",
+      "Description": "User properties with added list of ApiTokens",
+      "Fields": [
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "Comment.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Email",
+          "JsonName": "email",
+          "Description": "E-Mail Address.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Enable",
+          "JsonName": "enable",
+          "Description": "Enable the account (default). You can set this to '0' to disable the account.",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Expire",
+          "JsonName": "expire",
+          "Description": "Account expiration date (seconds since epoch). '0' means no expiration date.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Firstname",
+          "JsonName": "firstname",
+          "Description": "First name.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Lastname",
+          "JsonName": "lastname",
+          "Description": "Last name.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "TfaLockedUntil",
+          "JsonName": "tfa-locked-until",
+          "Description": "Contains a timestamp until when a user is locked out of 2nd factors",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Tokens",
+          "JsonName": "tokens",
+          "Description": "List of user's API tokens.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "GetAccessUsersAnswerTokens"
+            }
+          }
+        },
+        {
+          "Name": "TotpLocked",
+          "JsonName": "totp-locked",
+          "Description": "True if the user is currently locked out of TOTP factors",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Userid",
+          "JsonName": "userid",
+          "Description": "User ID",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAccessUsersAnswerTokens",
+      "Description": "ApiToken properties.",
+      "Fields": [
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "Comment.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Enable",
+          "JsonName": "enable",
+          "Description": "Enable the account (default). You can set this to '0' to disable the account.",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Expire",
+          "JsonName": "expire",
+          "Description": "Account expiration date (seconds since epoch). '0' means no expiration date.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Tokenid",
+          "JsonName": "tokenid",
+          "Description": "API Token ID",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAccessUsersByUseridAnswer",
+      "Description": "User properties.",
+      "Fields": [
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "Comment.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Email",
+          "JsonName": "email",
+          "Description": "E-Mail Address.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Enable",
+          "JsonName": "enable",
+          "Description": "Enable the account (default). You can set this to '0' to disable the account.",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Expire",
+          "JsonName": "expire",
+          "Description": "Account expiration date (seconds since epoch). '0' means no expiration date.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Firstname",
+          "JsonName": "firstname",
+          "Description": "First name.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Lastname",
+          "JsonName": "lastname",
+          "Description": "Last name.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Userid",
+          "JsonName": "userid",
+          "Description": "User ID",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAccessUsersByUseridTokenAnswer",
+      "Description": "A Token Entry that contains the token-name",
+      "Fields": [
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "Comment.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Enable",
+          "JsonName": "enable",
+          "Description": "Enable the account (default). You can set this to '0' to disable the account.",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Expire",
+          "JsonName": "expire",
+          "Description": "Account expiration date (seconds since epoch). '0' means no expiration date.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "TokenName",
+          "JsonName": "token-name",
+          "Description": "The token ID part of an API token authentication id.\n\nThis alone does NOT uniquely identify the API token - use a full `Authid` for such use cases.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Tokenid",
+          "JsonName": "tokenid",
+          "Description": "API Token ID",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetAccessUsersByUseridTokenByTokenNameAnswer",
+      "Description": "ApiToken properties.",
+      "Fields": [
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "Comment.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Enable",
+          "JsonName": "enable",
+          "Description": "Enable the account (default). You can set this to '0' to disable the account.",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Expire",
+          "JsonName": "expire",
+          "Description": "Account expiration date (seconds since epoch). '0' means no expiration date.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Tokenid",
+          "JsonName": "tokenid",
+          "Description": "API Token ID",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostAccessDomainsByRealmSyncRequest",
+      "Fields": [
+        {
+          "Name": "DryRun",
+          "JsonName": "dry-run",
+          "Description": "If set, do not create/delete anything",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "EnableNew",
+          "JsonName": "enable-new",
+          "Description": "Enable newly synced users immediately",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "RemoveVanished",
+          "JsonName": "remove-vanished",
+          "Description": "A semicolon-separated list of things to remove when they or the user vanishes during user synchronization. The following values are possible: ``entry`` removes the user when not returned from the sync; ``properties`` removes any  properties on existing user that do not appear in the source. ``acl`` removes ACLs when the user is not returned from the sync.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PostAccessOpenidAuthUrlRequest",
+      "Fields": [
+        {
+          "Name": "Realm",
+          "JsonName": "realm",
+          "Description": "Realm name.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RedirectUrl",
+          "JsonName": "redirect-url",
+          "Description": "Redirection Url. The client should set this to used server url.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostAccessOpenidLoginAnswer",
+      "Description": "An authentication ticket with additional infos.",
+      "Fields": [
+        {
+          "Name": "CSRFPreventionToken",
+          "JsonName": "CSRFPreventionToken",
+          "Description": "Cross Site Request Forgery Prevention Token.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ticket",
+          "JsonName": "ticket",
+          "Description": "Auth ticket, present if http-only was not provided or is false.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "TicketInfo",
+          "JsonName": "ticket-info",
+          "Description": "Informational ticket, can only be used to check if the ticket is expired. Present if http-only was true.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Username",
+          "JsonName": "username",
+          "Description": "User name.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostAccessOpenidLoginRequest",
+      "Fields": [
+        {
+          "Name": "Code",
+          "JsonName": "code",
+          "Description": "OpenId authorization code.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "HttpOnly",
+          "JsonName": "http-only",
+          "Description": "Whether the HttpOnly authentication flow should be used.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "RedirectUrl",
+          "JsonName": "redirect-url",
+          "Description": "Redirection Url. The client should set this to used server url.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Description": "OpenId state.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostAccessTfaByUseridAnswer",
+      "Description": "The result returned when adding TFA entries to a user.",
+      "Fields": [
+        {
+          "Name": "Challenge",
+          "JsonName": "challenge",
+          "Description": "When adding u2f entries, this contains a challenge the user must respond to in order to\nfinish the registration.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Description": "The id if a newly added TFA entry.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Recovery",
+          "JsonName": "recovery",
+          "Description": "A list of recovery codes as integers.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Integer"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostAccessTfaByUseridRequest",
+      "Fields": [
+        {
+          "Name": "Challenge",
+          "JsonName": "challenge",
+          "Description": "When responding to a u2f challenge: the original challenge string",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Description": "A description to distinguish multiple entries from one another",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Description": "Password.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Totp",
+          "JsonName": "totp",
+          "Description": "A totp URI.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Description": "A TFA entry type.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Value",
+          "JsonName": "value",
+          "Description": "The current value for the provided totp URI, or a Webauthn/U2F challenge response",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PostAccessTicketAnswer",
+      "Description": "The API response for a ticket call.",
+      "Fields": [
+        {
+          "Name": "CSRFPreventionToken",
+          "JsonName": "CSRFPreventionToken",
+          "Description": "The CSRF prevention token.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Ticket",
+          "JsonName": "ticket",
+          "Description": "The ticket as is supposed to be used in the authentication header. Not provided here if the\nendpoint uses HttpOnly cookies to supply the actual ticket.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "TicketInfo",
+          "JsonName": "ticket-info",
+          "Description": "Like a full ticket, except the signature is missing. Useful in HttpOnly-contexts\n(browsers).",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Username",
+          "JsonName": "username",
+          "Description": "User ID",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostAccessTicketRequest",
+      "Fields": [
+        {
+          "Name": "HttpOnly",
+          "JsonName": "http-only",
+          "Description": "Whether the HttpOnly authentication flow should be used.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Description": "The secret password. This can also be a valid ticket. Only optional if the ticket is\nprovided in a cookie header and only if the endpoint supports this.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Path",
+          "JsonName": "path",
+          "Description": "Verify ticket, and check if user have access 'privs' on 'path'.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Port",
+          "JsonName": "port",
+          "Description": "Port for verifying terminal tickets.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Privs",
+          "JsonName": "privs",
+          "Description": "Verify ticket, and check if user have access 'privs' on 'path'.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "TfaChallenge",
+          "JsonName": "tfa-challenge",
+          "Description": "The signed TFA challenge string the user wants to respond to.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Username",
+          "JsonName": "username",
+          "Description": "User ID",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostAccessUsersByUseridTokenByTokenNameAnswer",
+      "Description": "API token identifier + generated secret.",
+      "Fields": [
+        {
+          "Name": "Tokenid",
+          "JsonName": "tokenid",
+          "Description": "The API token identifier",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Value",
+          "JsonName": "value",
+          "Description": "The API token secret",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostAccessUsersByUseridTokenByTokenNameRequest",
+      "Fields": [
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "Comment.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Digest",
+          "JsonName": "digest",
+          "Description": "Prevent changes if current configuration file has different SHA256 digest. This can be used to prevent concurrent modifications.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Enable",
+          "JsonName": "enable",
+          "Description": "Enable the account (default). You can set this to '0' to disable the account.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Expire",
+          "JsonName": "expire",
+          "Description": "Account expiration date (seconds since epoch). '0' means no expiration date.",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PostAccessUsersRequest",
+      "Fields": [
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "Comment.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Email",
+          "JsonName": "email",
+          "Description": "E-Mail Address.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Enable",
+          "JsonName": "enable",
+          "Description": "Enable the account (default). You can set this to '0' to disable the account.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Expire",
+          "JsonName": "expire",
+          "Description": "Account expiration date (seconds since epoch). '0' means no expiration date.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Firstname",
+          "JsonName": "firstname",
+          "Description": "First name.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Lastname",
+          "JsonName": "lastname",
+          "Description": "Last name.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Description": "User Password.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Userid",
+          "JsonName": "userid",
+          "Description": "User ID",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostAccessVncticketRequest",
+      "Fields": [
+        {
+          "Name": "Authid",
+          "JsonName": "authid",
+          "Description": "Authentication ID",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Path",
+          "JsonName": "path",
+          "Description": "Verify ticket, and check if user have access 'privs' on 'path'.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Port",
+          "JsonName": "port",
+          "Description": "Port for verifying terminal tickets.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Privs",
+          "JsonName": "privs",
+          "Description": "Verify ticket, and check if user have access 'privs' on 'path'.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Vncticket",
+          "JsonName": "vncticket",
+          "Description": "The VNC ticket",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PutAccessAclRequest",
+      "Fields": [
+        {
+          "Name": "AuthId",
+          "JsonName": "auth-id",
+          "Description": "Authentication ID",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Delete",
+          "JsonName": "delete",
+          "Description": "Remove permissions (instead of adding it).",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Digest",
+          "JsonName": "digest",
+          "Description": "Prevent changes if current configuration file has different SHA256 digest. This can be used to prevent concurrent modifications.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Group",
+          "JsonName": "group",
+          "Description": "Group ID",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Path",
+          "JsonName": "path",
+          "Description": "Access control path.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Propagate",
+          "JsonName": "propagate",
+          "Description": "Allow to propagate (inherit) permissions.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Role",
+          "JsonName": "role",
+          "Description": "Enum representing roles via their [PRIVILEGES] combination.\n\nSince privileges are implemented as bitflags, each unique combination of privileges maps to a\nsingle, unique `u64` value that is used in this enum definition.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PutAccessPasswordRequest",
+      "Fields": [
+        {
+          "Name": "ConfirmationPassword",
+          "JsonName": "confirmation-password",
+          "Description": "The current password for confirmation, unless logged in as root@pam",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Description": "User Password.",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Userid",
+          "JsonName": "userid",
+          "Description": "User ID",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PutAccessTfaByUseridByIdRequest",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Description": "A description to distinguish multiple entries from one another",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Enable",
+          "JsonName": "enable",
+          "Description": "Whether this entry should currently be enabled or disabled",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Description": "Password.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PutAccessUsersByUseridRequest",
+      "Fields": [
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "Comment.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Delete",
+          "JsonName": "delete",
+          "Description": "List of properties to delete.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Digest",
+          "JsonName": "digest",
+          "Description": "Prevent changes if current configuration file has different SHA256 digest. This can be used to prevent concurrent modifications.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Email",
+          "JsonName": "email",
+          "Description": "E-Mail Address.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Enable",
+          "JsonName": "enable",
+          "Description": "Enable the account (default). You can set this to '0' to disable the account.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Expire",
+          "JsonName": "expire",
+          "Description": "Account expiration date (seconds since epoch). '0' means no expiration date.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Firstname",
+          "JsonName": "firstname",
+          "Description": "First name.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Lastname",
+          "JsonName": "lastname",
+          "Description": "Last name.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Description": "This parameter is ignored, please use 'PUT /access/password' to change a user's password",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PutAccessUsersByUseridTokenByTokenNameAnswer",
+      "Description": "Regenerated secret, if regenerate is set.",
+      "Fields": [
+        {
+          "Name": "Secret",
+          "JsonName": "secret",
+          "Description": "The new API token secret",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PutAccessUsersByUseridTokenByTokenNameRequest",
+      "Fields": [
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Description": "Comment.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Delete",
+          "JsonName": "delete",
+          "Description": "List of properties to delete.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Digest",
+          "JsonName": "digest",
+          "Description": "Prevent changes if current configuration file has different SHA256 digest. This can be used to prevent concurrent modifications.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Enable",
+          "JsonName": "enable",
+          "Description": "Enable the account (default). You can set this to '0' to disable the account.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Expire",
+          "JsonName": "expire",
+          "Description": "Account expiration date (seconds since epoch). '0' means no expiration date.",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Regenerate",
+          "JsonName": "regenerate",
+          "Description": "Regenerate token secret while keeping permissions.",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    }
+  ]
+}

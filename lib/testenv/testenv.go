@@ -167,9 +167,25 @@ func (w *World) BackupAs(ctx context.Context, token, store, ns, host string) err
 	id, secret, _ := strings.Cut(token, ":")
 	script := `set -e; d=$(mktemp -d); head -c 4096 /dev/urandom > "$d/data"; proxmox-backup-client backup "root.pxar:$d" --backup-type host --backup-id "$1" ${2:+--ns "$2"} >&2; rm -r "$d"`
 
-	cmd := exec.CommandContext(ctx, "docker", "exec", "-e", "PBS_PASSWORD", "-e", "PBS_FINGERPRINT", "-e", "PBS_REPOSITORY", w.Container, "sh", "-c", script, "backup", host, ns) //nolint:gosec // G204: docker, run with the arguments this package wrote
-	cmd.Env = append(os.Environ(), "PBS_PASSWORD="+secret, "PBS_FINGERPRINT="+w.Fingerprint, "PBS_REPOSITORY="+id+"@localhost:"+store)
-	if out, err := cmd.CombinedOutput(); err != nil {
+	// a backup is timed to the second, and one no later than its group's last is refused: on a fast machine the next can follow within the second
+	var out []byte
+	var err error
+	for try := range 3 {
+		if try > 0 {
+			select {
+			case <-ctx.Done():
+				return fmt.Errorf("taking a backup of host/%s in %s: %w", host, store, ctx.Err())
+			case <-time.After(time.Second):
+			}
+		}
+
+		cmd := exec.CommandContext(ctx, "docker", "exec", "-e", "PBS_PASSWORD", "-e", "PBS_FINGERPRINT", "-e", "PBS_REPOSITORY", w.Container, "sh", "-c", script, "backup", host, ns) //nolint:gosec // G204: docker, run with the arguments this package wrote
+		cmd.Env = append(os.Environ(), "PBS_PASSWORD="+secret, "PBS_FINGERPRINT="+w.Fingerprint, "PBS_REPOSITORY="+id+"@localhost:"+store)
+		if out, err = cmd.CombinedOutput(); err == nil || !strings.Contains(string(out), "older than last backup") {
+			break
+		}
+	}
+	if err != nil {
 		return fmt.Errorf("taking a backup of host/%s in %s: %w: %s", host, store, err, out)
 	}
 

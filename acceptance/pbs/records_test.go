@@ -669,9 +669,18 @@ func TestRecordsTheTestServerCannotMake(t *testing.T) {
 	refused(t, "signing in through a provider that is not there", errOf(c.PostAccessOpenidAuthUrl(ctx, pbs.PostAccessOpenidAuthUrlRequest{Realm: "openid-lab", RedirectUrl: "https://pbs.example.net:8007"})), "Request failed")
 	refused(t, "a sign-in the provider never began", errOf(c.PostAccessOpenidLogin(ctx, pbs.PostAccessOpenidLoginRequest{Code: "made-up-code", State: "made-up-state", RedirectUrl: "https://pbs.example.net:8007"})), "the sign-in was refused")
 
-	// an S3 endpoint that is not there is not checked, nor its counters reset
-	refused(t, "checking an S3 endpoint that is not there", errOf(c.PutAdminS3ByS3EndpointIdCheck(ctx, "s3-lab", pbs.PutAdminS3ByS3EndpointIdCheckRequest{Bucket: "sdk-bucket"})), "client creation failed")
-	refused(t, "resetting the counters of an S3 endpoint that is not there", errOf(c.PutAdminS3ByS3EndpointIdResetCounters(ctx, "s3-lab", pbs.PutAdminS3ByS3EndpointIdResetCountersRequest{Bucket: "sdk-bucket"})), "Cannot find s3 counters file")
+	// an S3 endpoint that is not there is not checked. The check makes its client first, and with it the counters a reset clears; a server emulated on
+	// an Arm machine cannot make the client, so has no counters to reset
+	checked := errOf(c.PutAdminS3ByS3EndpointIdCheck(ctx, "s3-lab", pbs.PutAdminS3ByS3EndpointIdCheckRequest{Bucket: "sdk-bucket"}))
+	reset := errOf(c.PutAdminS3ByS3EndpointIdResetCounters(ctx, "s3-lab", pbs.PutAdminS3ByS3EndpointIdResetCountersRequest{Bucket: "sdk-bucket"}))
+	switch {
+	case checked != nil && strings.Contains(checked.Error(), "client creation failed"):
+		refused(t, "resetting the counters of an S3 endpoint whose client was never made", reset, "Cannot find s3 counters file")
+	case checked == nil || !strings.Contains(checked.Error(), "head object failed"):
+		t.Errorf("checking an S3 endpoint that is not there = %v, want a refusal saying %q", checked, "head object failed")
+	case reset != nil:
+		t.Errorf("resetting the counters of an S3 endpoint once checked = %v", reset)
+	}
 
 	// a notification target that is not there gets no test
 	refused(t, "testing a Gotify server that is not there", errOf(c.PostConfigNotificationsTargetsByNameTest(ctx, "gotify-ops")), "could not test target")

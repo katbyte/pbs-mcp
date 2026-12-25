@@ -28,6 +28,7 @@ github.com/katbyte/go-kt/outside
 github.com/katbyte/go-kt/pointer
 github.com/katbyte/go-kt/test/env
 github.com/katbyte/go-kt/test/replayproxy
+github.com/katbyte/go-kt/text
 github.com/katbyte/go-kt/version
 # github.com/katbyte/pandorest v0.20.2
 ## explicit; go 1.27.0

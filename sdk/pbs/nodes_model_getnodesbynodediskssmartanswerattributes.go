@@ -10,7 +10,7 @@ type GetNodesByNodeDisksSmartAnswerAttributes struct {
 	Flags string `json:"flags,omitempty"`
 
 	// ATA Attribute ID
-	Id int `json:"id,omitempty"`
+	Id int64 `json:"id,omitempty"`
 
 	// Attribute name
 	Name string `json:"name"`
@@ -35,4 +35,4 @@ type GetNodesByNodeDisksSmartAnswerAttributes struct {
 func (m GetNodesByNodeDisksSmartAnswerAttributes) GetName() string { return m.Name }
 
 // GetId is the record's Id, for code that handles records of several types alike.
-func (m GetNodesByNodeDisksSmartAnswerAttributes) GetId() int { return m.Id }
+func (m GetNodesByNodeDisksSmartAnswerAttributes) GetId() int64 { return m.Id }

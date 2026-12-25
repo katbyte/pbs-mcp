@@ -16,10 +16,10 @@ type GetAdminTrafficControlAnswer struct {
 	Comment string `json:"comment,omitempty"`
 
 	// Current ingress rate in bytes/second
-	CurRateIn int `json:"cur-rate-in"`
+	CurRateIn int64 `json:"cur-rate-in"`
 
 	// Current egress rate in bytes/second
-	CurRateOut int `json:"cur-rate-out"`
+	CurRateOut int64 `json:"cur-rate-out"`
 
 	// Rule ID.
 	Name string `json:"name"`

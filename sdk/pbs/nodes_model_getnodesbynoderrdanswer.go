@@ -13,7 +13,7 @@ type GetNodesByNodeRrdAnswer struct {
 	Netout    float64 `json:"netout,omitempty"`
 	Swaptotal float64 `json:"swaptotal,omitempty"`
 	Swapused  float64 `json:"swapused,omitempty"`
-	Time      int     `json:"time"`
+	Time      int64   `json:"time"`
 	Total     float64 `json:"total,omitempty"`
 	Used      float64 `json:"used,omitempty"`
 }

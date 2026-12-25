@@ -3487,7 +3487,7 @@
           "JsonName": "port",
           "Description": "AD server Port",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -3615,7 +3615,7 @@
           "JsonName": "port",
           "Description": "AD server Port",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -3758,7 +3758,7 @@
           "JsonName": "port",
           "Description": "Port",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -3896,7 +3896,7 @@
           "JsonName": "port",
           "Description": "Port",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4597,7 +4597,7 @@
           "JsonName": "validation-delay",
           "Description": "Extra delay in seconds to wait before requesting validation.\n\nAllows to cope with long TTL of DNS records.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -4653,7 +4653,7 @@
           "JsonName": "validation-delay",
           "Description": "Extra delay in seconds to wait before requesting validation.\n\nAllows to cope with long TTL of DNS records.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -4809,7 +4809,7 @@
           "JsonName": "keep-daily",
           "Description": "Number of daily backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4817,7 +4817,7 @@
           "JsonName": "keep-hourly",
           "Description": "Number of hourly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4825,7 +4825,7 @@
           "JsonName": "keep-last",
           "Description": "Number of backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4833,7 +4833,7 @@
           "JsonName": "keep-monthly",
           "Description": "Number of monthly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4841,7 +4841,7 @@
           "JsonName": "keep-weekly",
           "Description": "Number of weekly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4849,7 +4849,7 @@
           "JsonName": "keep-yearly",
           "Description": "Number of yearly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -5001,7 +5001,7 @@
           "JsonName": "keep-daily",
           "Description": "Number of daily backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -5009,7 +5009,7 @@
           "JsonName": "keep-hourly",
           "Description": "Number of hourly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -5017,7 +5017,7 @@
           "JsonName": "keep-last",
           "Description": "Number of backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -5025,7 +5025,7 @@
           "JsonName": "keep-monthly",
           "Description": "Number of monthly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -5033,7 +5033,7 @@
           "JsonName": "keep-weekly",
           "Description": "Number of weekly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -5041,7 +5041,7 @@
           "JsonName": "keep-yearly",
           "Description": "Number of yearly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -5153,7 +5153,7 @@
           "JsonName": "changer-drivenum",
           "Description": "Associated changer drive number (requires option changer)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -5193,7 +5193,7 @@
           "JsonName": "changer-drivenum",
           "Description": "Associated changer drive number (requires option changer)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -5225,7 +5225,7 @@
           "JsonName": "archived-at",
           "Description": "Timestamp when key was archived (not set if key is active).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -5233,7 +5233,7 @@
           "JsonName": "created",
           "Description": "Key creation time",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -5276,7 +5276,7 @@
           "JsonName": "modified",
           "Description": "Key modification time",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -5448,7 +5448,7 @@
           "JsonName": "max-body-size",
           "Description": "The (optional) maximum body size",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -5530,7 +5530,7 @@
           "JsonName": "max-body-size",
           "Description": "The (optional) maximum body size",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -5613,7 +5613,7 @@
           "JsonName": "mtu",
           "Description": "The MTU",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -5662,7 +5662,7 @@
           "JsonName": "mtu",
           "Description": "The MTU",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -6075,7 +6075,7 @@
           "JsonName": "port",
           "Description": "The port to connect to.\nIf not set, the used port defaults to 25 (insecure), 465 (tls)\nor 587 (starttls), depending on the value of mode",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -6186,7 +6186,7 @@
           "JsonName": "port",
           "Description": "The port to connect to.\nIf not set, the used port defaults to 25 (insecure), 465 (tls)\nor 587 (starttls), depending on the value of mode",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -6740,7 +6740,7 @@
           "JsonName": "keep-daily",
           "Description": "Number of daily backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -6748,7 +6748,7 @@
           "JsonName": "keep-hourly",
           "Description": "Number of hourly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -6756,7 +6756,7 @@
           "JsonName": "keep-last",
           "Description": "Number of backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -6764,7 +6764,7 @@
           "JsonName": "keep-monthly",
           "Description": "Number of monthly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -6772,7 +6772,7 @@
           "JsonName": "keep-weekly",
           "Description": "Number of weekly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -6780,7 +6780,7 @@
           "JsonName": "keep-yearly",
           "Description": "Number of yearly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -6788,7 +6788,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion, empty == automatic full recursion, namespace depths reduce maximum allowed value)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -6853,7 +6853,7 @@
           "JsonName": "keep-daily",
           "Description": "Number of daily backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -6861,7 +6861,7 @@
           "JsonName": "keep-hourly",
           "Description": "Number of hourly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -6869,7 +6869,7 @@
           "JsonName": "keep-last",
           "Description": "Number of backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -6877,7 +6877,7 @@
           "JsonName": "keep-monthly",
           "Description": "Number of monthly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -6885,7 +6885,7 @@
           "JsonName": "keep-weekly",
           "Description": "Number of weekly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -6893,7 +6893,7 @@
           "JsonName": "keep-yearly",
           "Description": "Number of yearly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -6901,7 +6901,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion, empty == automatic full recursion, namespace depths reduce maximum allowed value)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -6984,7 +6984,7 @@
           "JsonName": "port",
           "Description": "The (optional) port",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -7049,7 +7049,7 @@
           "JsonName": "port",
           "Description": "The (optional) port",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -7134,7 +7134,7 @@
           "JsonName": "backup-count",
           "Description": "Number of contained snapshots",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -7181,7 +7181,7 @@
           "JsonName": "last-backup",
           "Description": "Backup time (Unix epoch.)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -7278,7 +7278,7 @@
           "JsonName": "limit-active-requests",
           "Description": "Combined rate limit for PUT, POST and DELETE requests given as #request/s.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -7286,7 +7286,7 @@
           "JsonName": "limit-passive-requests",
           "Description": "Combined rate limit for GET and HEAD requests given as #request/s.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -7302,7 +7302,7 @@
           "JsonName": "port",
           "Description": "Port to access S3 object store.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -7321,7 +7321,7 @@
           "JsonName": "put-rate-limit",
           "Description": "Rate limit for put requests given as #request/s (deprecated: use limit-active-requests instead).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -7418,7 +7418,7 @@
           "JsonName": "limit-active-requests",
           "Description": "Combined rate limit for PUT, POST and DELETE requests given as #request/s.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -7426,7 +7426,7 @@
           "JsonName": "limit-passive-requests",
           "Description": "Combined rate limit for GET and HEAD requests given as #request/s.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -7442,7 +7442,7 @@
           "JsonName": "port",
           "Description": "Port to access S3 object store.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -7461,7 +7461,7 @@
           "JsonName": "put-rate-limit",
           "Description": "Rate limit for put requests given as #request/s (deprecated: use limit-active-requests instead).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -7578,7 +7578,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion, empty == automatic full recursion, namespace depths reduce maximum allowed value)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -7692,7 +7692,7 @@
           "JsonName": "transfer-last",
           "Description": "Limit transfer to last N snapshots (per group), skipping others",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -7716,7 +7716,7 @@
           "JsonName": "worker-threads",
           "Description": "The number of worker threads to process groups in parallel.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -7801,7 +7801,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion, empty == automatic full recursion, namespace depths reduce maximum allowed value)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -7915,7 +7915,7 @@
           "JsonName": "transfer-last",
           "Description": "Limit transfer to last N snapshots (per group), skipping others",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -7939,7 +7939,7 @@
           "JsonName": "worker-threads",
           "Description": "The number of worker threads to process groups in parallel.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -8014,7 +8014,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -8072,7 +8072,7 @@
           "JsonName": "worker-threads",
           "Description": "The number of threads to use for the tape backup job.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -8147,7 +8147,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -8205,7 +8205,7 @@
           "JsonName": "worker-threads",
           "Description": "The number of threads to use for the tape backup job.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -8219,7 +8219,7 @@
           "JsonName": "created",
           "Description": "Key creation time",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -8253,7 +8253,7 @@
           "JsonName": "modified",
           "Description": "Key modification time",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -8276,7 +8276,7 @@
           "JsonName": "created",
           "Description": "Key creation time",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -8310,7 +8310,7 @@
           "JsonName": "modified",
           "Description": "Key modification time",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -8537,7 +8537,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -8553,7 +8553,7 @@
           "JsonName": "outdated-after",
           "Description": "Days after that a verification becomes outdated. (0 is deprecated)'",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -8561,7 +8561,7 @@
           "JsonName": "read-threads",
           "Description": "The number of threads to use for reading chunks in verify job.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -8586,7 +8586,7 @@
           "JsonName": "verify-threads",
           "Description": "The number of threads to use for verifying chunks in verify job.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -8626,7 +8626,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -8642,7 +8642,7 @@
           "JsonName": "outdated-after",
           "Description": "Days after that a verification becomes outdated. (0 is deprecated)'",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -8650,7 +8650,7 @@
           "JsonName": "read-threads",
           "Description": "The number of threads to use for reading chunks in verify job.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -8675,7 +8675,7 @@
           "JsonName": "verify-threads",
           "Description": "The number of threads to use for verifying chunks in verify job.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -8752,7 +8752,7 @@
           "JsonName": "port",
           "Description": "AD server Port",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -8888,7 +8888,7 @@
           "JsonName": "port",
           "Description": "Port",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -9170,7 +9170,7 @@
           "JsonName": "validation-delay",
           "Description": "Extra delay in seconds to wait before requesting validation.\n\nAllows to cope with long TTL of DNS records.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -9270,7 +9270,7 @@
           "JsonName": "keep-daily",
           "Description": "Number of daily backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -9278,7 +9278,7 @@
           "JsonName": "keep-hourly",
           "Description": "Number of hourly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -9286,7 +9286,7 @@
           "JsonName": "keep-last",
           "Description": "Number of backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -9294,7 +9294,7 @@
           "JsonName": "keep-monthly",
           "Description": "Number of monthly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -9302,7 +9302,7 @@
           "JsonName": "keep-weekly",
           "Description": "Number of weekly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -9310,7 +9310,7 @@
           "JsonName": "keep-yearly",
           "Description": "Number of yearly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -9437,7 +9437,7 @@
           "JsonName": "changer-drivenum",
           "Description": "Associated changer drive number (requires option changer)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -9581,7 +9581,7 @@
           "JsonName": "max-body-size",
           "Description": "The (optional) maximum body size",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -9661,7 +9661,7 @@
           "JsonName": "mtu",
           "Description": "The MTU",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -9919,7 +9919,7 @@
           "JsonName": "port",
           "Description": "The port to connect to.\nIf not set, the used port defaults to 25 (insecure), 465 (tls)\nor 587 (starttls), depending on the value of mode",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -10166,7 +10166,7 @@
           "JsonName": "keep-daily",
           "Description": "Number of daily backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -10174,7 +10174,7 @@
           "JsonName": "keep-hourly",
           "Description": "Number of hourly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -10182,7 +10182,7 @@
           "JsonName": "keep-last",
           "Description": "Number of backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -10190,7 +10190,7 @@
           "JsonName": "keep-monthly",
           "Description": "Number of monthly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -10198,7 +10198,7 @@
           "JsonName": "keep-weekly",
           "Description": "Number of weekly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -10206,7 +10206,7 @@
           "JsonName": "keep-yearly",
           "Description": "Number of yearly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -10214,7 +10214,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion, empty == automatic full recursion, namespace depths reduce maximum allowed value)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -10305,7 +10305,7 @@
           "JsonName": "port",
           "Description": "The (optional) port",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -10377,7 +10377,7 @@
           "JsonName": "limit-active-requests",
           "Description": "Combined rate limit for PUT, POST and DELETE requests given as #request/s.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -10385,7 +10385,7 @@
           "JsonName": "limit-passive-requests",
           "Description": "Combined rate limit for GET and HEAD requests given as #request/s.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -10401,7 +10401,7 @@
           "JsonName": "port",
           "Description": "Port to access S3 object store.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -10420,7 +10420,7 @@
           "JsonName": "put-rate-limit",
           "Description": "Rate limit for put requests given as #request/s (deprecated: use limit-active-requests instead).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -10545,7 +10545,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion, empty == automatic full recursion, namespace depths reduce maximum allowed value)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -10659,7 +10659,7 @@
           "JsonName": "transfer-last",
           "Description": "Limit transfer to last N snapshots (per group), skipping others",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -10683,7 +10683,7 @@
           "JsonName": "worker-threads",
           "Description": "The number of worker threads to process groups in parallel.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -10757,7 +10757,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -10815,7 +10815,7 @@
           "JsonName": "worker-threads",
           "Description": "The number of threads to use for the tape backup job.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -10979,7 +10979,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -10995,7 +10995,7 @@
           "JsonName": "outdated-after",
           "Description": "Days after that a verification becomes outdated. (0 is deprecated)'",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -11003,7 +11003,7 @@
           "JsonName": "read-threads",
           "Description": "The number of threads to use for reading chunks in verify job.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -11028,7 +11028,7 @@
           "JsonName": "verify-threads",
           "Description": "The number of threads to use for verifying chunks in verify job.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -11098,7 +11098,7 @@
           "JsonName": "port",
           "Description": "AD server Port",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -11252,7 +11252,7 @@
           "JsonName": "port",
           "Description": "AD server Port",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -11371,7 +11371,7 @@
           "JsonName": "port",
           "Description": "Port",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -11534,7 +11534,7 @@
           "JsonName": "port",
           "Description": "Port",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -12084,7 +12084,7 @@
           "JsonName": "validation-delay",
           "Description": "Extra delay in seconds to wait before requesting validation.\n\nAllows to cope with long TTL of DNS records.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -12196,7 +12196,7 @@
           "JsonName": "keep-daily",
           "Description": "Number of daily backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -12204,7 +12204,7 @@
           "JsonName": "keep-hourly",
           "Description": "Number of hourly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -12212,7 +12212,7 @@
           "JsonName": "keep-last",
           "Description": "Number of backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -12220,7 +12220,7 @@
           "JsonName": "keep-monthly",
           "Description": "Number of monthly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -12228,7 +12228,7 @@
           "JsonName": "keep-weekly",
           "Description": "Number of weekly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -12236,7 +12236,7 @@
           "JsonName": "keep-yearly",
           "Description": "Number of yearly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -12329,7 +12329,7 @@
           "JsonName": "changer-drivenum",
           "Description": "Associated changer drive number (requires option changer)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -12468,7 +12468,7 @@
           "JsonName": "max-body-size",
           "Description": "The (optional) maximum body size",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -12556,7 +12556,7 @@
           "JsonName": "mtu",
           "Description": "The MTU",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -12792,7 +12792,7 @@
           "JsonName": "port",
           "Description": "The port to connect to.\nIf not set, the used port defaults to 25 (insecure), 465 (tls)\nor 587 (starttls), depending on the value of mode",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -13050,7 +13050,7 @@
           "JsonName": "keep-daily",
           "Description": "Number of daily backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -13058,7 +13058,7 @@
           "JsonName": "keep-hourly",
           "Description": "Number of hourly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -13066,7 +13066,7 @@
           "JsonName": "keep-last",
           "Description": "Number of backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -13074,7 +13074,7 @@
           "JsonName": "keep-monthly",
           "Description": "Number of monthly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -13082,7 +13082,7 @@
           "JsonName": "keep-weekly",
           "Description": "Number of weekly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -13090,7 +13090,7 @@
           "JsonName": "keep-yearly",
           "Description": "Number of yearly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -13098,7 +13098,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion, empty == automatic full recursion, namespace depths reduce maximum allowed value)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -13194,7 +13194,7 @@
           "JsonName": "port",
           "Description": "The (optional) port",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -13274,7 +13274,7 @@
           "JsonName": "limit-active-requests",
           "Description": "Combined rate limit for PUT, POST and DELETE requests given as #request/s.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -13282,7 +13282,7 @@
           "JsonName": "limit-passive-requests",
           "Description": "Combined rate limit for GET and HEAD requests given as #request/s.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -13298,7 +13298,7 @@
           "JsonName": "port",
           "Description": "Port to access S3 object store.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -13317,7 +13317,7 @@
           "JsonName": "put-rate-limit",
           "Description": "Rate limit for put requests given as #request/s (deprecated: use limit-active-requests instead).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -13451,7 +13451,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion, empty == automatic full recursion, namespace depths reduce maximum allowed value)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -13563,7 +13563,7 @@
           "JsonName": "transfer-last",
           "Description": "Limit transfer to last N snapshots (per group), skipping others",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -13587,7 +13587,7 @@
           "JsonName": "worker-threads",
           "Description": "The number of worker threads to process groups in parallel.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -13670,7 +13670,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -13726,7 +13726,7 @@
           "JsonName": "worker-threads",
           "Description": "The number of threads to use for the tape backup job.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -13926,7 +13926,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -13942,7 +13942,7 @@
           "JsonName": "outdated-after",
           "Description": "Days after that a verification becomes outdated. (0 is deprecated)'",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -13950,7 +13950,7 @@
           "JsonName": "read-threads",
           "Description": "The number of threads to use for reading chunks in verify job.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -13974,7 +13974,7 @@
           "JsonName": "verify-threads",
           "Description": "The number of threads to use for verifying chunks in verify job.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]

@@ -7,76 +7,76 @@ package pbs
 // Volume statistics from SCSI log page 17h
 type GetTapeDriveByDriveVolumeStatisticsAnswer struct {
 	// Beginning of medium passes
-	BeginningOfMediumPasses int `json:"beginning-of-medium-passes"`
+	BeginningOfMediumPasses int64 `json:"beginning-of-medium-passes"`
 
 	// Last load read compression ratio
-	LastLoadReadCompressionRatio int `json:"last-load-read-compression-ratio"`
+	LastLoadReadCompressionRatio int64 `json:"last-load-read-compression-ratio"`
 
 	// Last load write compression ratio
-	LastLoadWriteCompressionRatio int `json:"last-load-write-compression-ratio"`
+	LastLoadWriteCompressionRatio int64 `json:"last-load-write-compression-ratio"`
 
 	// Last mount bytes read
-	LastMountBytesRead int `json:"last-mount-bytes-read"`
+	LastMountBytesRead int64 `json:"last-mount-bytes-read"`
 
 	// Last mount bytes written
-	LastMountBytesWritten int `json:"last-mount-bytes-written"`
+	LastMountBytesWritten int64 `json:"last-mount-bytes-written"`
 
 	// Last mount unrecovered read errors
-	LastMountUnrecoveredReadErrors int `json:"last-mount-unrecovered-read-errors"`
+	LastMountUnrecoveredReadErrors int64 `json:"last-mount-unrecovered-read-errors"`
 
 	// Last mount unrecovered write errors
-	LastMountUnrecoveredWriteErrors int `json:"last-mount-unrecovered-write-errors"`
+	LastMountUnrecoveredWriteErrors int64 `json:"last-mount-unrecovered-write-errors"`
 
 	// Lifetime bytes read
-	LifetimeBytesRead int `json:"lifetime-bytes-read"`
+	LifetimeBytesRead int64 `json:"lifetime-bytes-read"`
 
 	// Lifetime bytes written
-	LifetimeBytesWritten int `json:"lifetime-bytes-written"`
+	LifetimeBytesWritten int64 `json:"lifetime-bytes-written"`
 
 	// Medium mount time
-	MediumMountTime int `json:"medium-mount-time"`
+	MediumMountTime int64 `json:"medium-mount-time"`
 
 	// Medium ready time
-	MediumReadyTime int `json:"medium-ready-time"`
+	MediumReadyTime int64 `json:"medium-ready-time"`
 
 	// Middle of medium passes
-	MiddleOfTapePasses int `json:"middle-of-tape-passes"`
+	MiddleOfTapePasses int64 `json:"middle-of-tape-passes"`
 
 	// Volume serial number
 	Serial string `json:"serial"`
 
 	// Total native capacity
-	TotalNativeCapacity int `json:"total-native-capacity"`
+	TotalNativeCapacity int64 `json:"total-native-capacity"`
 
 	// Total used native capacity
-	TotalUsedNativeCapacity int `json:"total-used-native-capacity"`
+	TotalUsedNativeCapacity int64 `json:"total-used-native-capacity"`
 
 	// Total datasets read
-	VolumeDatasetsRead int `json:"volume-datasets-read"`
+	VolumeDatasetsRead int64 `json:"volume-datasets-read"`
 
 	// Total data sets written
-	VolumeDatasetsWritten int `json:"volume-datasets-written"`
+	VolumeDatasetsWritten int64 `json:"volume-datasets-written"`
 
 	// Volume mounts (thread count)
-	VolumeMounts int `json:"volume-mounts"`
+	VolumeMounts int64 `json:"volume-mounts"`
 
 	// Total read retries
-	VolumeRecoveredReadErrors int `json:"volume-recovered-read-errors"`
+	VolumeRecoveredReadErrors int64 `json:"volume-recovered-read-errors"`
 
 	// Write retries
-	VolumeRecoveredWriteDataErrors int `json:"volume-recovered-write-data-errors"`
+	VolumeRecoveredWriteDataErrors int64 `json:"volume-recovered-write-data-errors"`
 
 	// Total unrecovered read errors
-	VolumeUnrecoveredReadErrors int `json:"volume-unrecovered-read-errors"`
+	VolumeUnrecoveredReadErrors int64 `json:"volume-unrecovered-read-errors"`
 
 	// Total unrecovered write errors
-	VolumeUnrecoveredWriteDataErrors int `json:"volume-unrecovered-write-data-errors"`
+	VolumeUnrecoveredWriteDataErrors int64 `json:"volume-unrecovered-write-data-errors"`
 
 	// Total fatal suspended writes
-	VolumeUnrecoveredWriteServoErrors int `json:"volume-unrecovered-write-servo-errors"`
+	VolumeUnrecoveredWriteServoErrors int64 `json:"volume-unrecovered-write-servo-errors"`
 
 	// Total suspended writes
-	VolumeWriteServoErrors int `json:"volume-write-servo-errors"`
+	VolumeWriteServoErrors int64 `json:"volume-write-servo-errors"`
 
 	// Volume is WORM
 	Worm bool `json:"worm"`

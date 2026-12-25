@@ -17,7 +17,7 @@ type PutAccessUsersByUseridTokenByTokenNameRequest struct {
 	Enable *bool `json:"enable,omitempty"`
 
 	// Account expiration date (seconds since epoch). '0' means no expiration date.
-	Expire int `json:"expire,omitempty"`
+	Expire int64 `json:"expire,omitempty"`
 
 	// Regenerate token secret while keeping permissions.
 	Regenerate *bool `json:"regenerate,omitempty"`

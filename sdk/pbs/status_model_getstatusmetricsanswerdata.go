@@ -6,7 +6,7 @@ package pbs
 type GetStatusMetricsAnswerData struct {
 	Id        string  `json:"id"`
 	Metric    string  `json:"metric"`
-	Timestamp int     `json:"timestamp"`
+	Timestamp int64   `json:"timestamp"`
 	Type      string  `json:"type"`
 	Value     float64 `json:"value"`
 }

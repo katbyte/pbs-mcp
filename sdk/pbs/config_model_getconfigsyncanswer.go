@@ -31,7 +31,7 @@ type GetConfigSyncAnswer struct {
 	Id string `json:"id"`
 
 	// How many levels of namespaces should be operated on (0 == no recursion, empty == automatic full recursion, namespace depths reduce maximum allowed value)
-	MaxDepth int `json:"max-depth,omitempty"`
+	MaxDepth int64 `json:"max-depth,omitempty"`
 
 	// Namespace.
 	Ns string `json:"ns,omitempty"`
@@ -73,7 +73,7 @@ type GetConfigSyncAnswer struct {
 	SyncDirection string `json:"sync-direction,omitempty"`
 
 	// Limit transfer to last N snapshots (per group), skipping others
-	TransferLast int `json:"transfer-last,omitempty"`
+	TransferLast int64 `json:"transfer-last,omitempty"`
 
 	// Unmount involved removable datastore after the sync job finishes. Requires 'run-on-mount' to be enabled.
 	UnmountOnDone bool `json:"unmount-on-done"`
@@ -82,5 +82,5 @@ type GetConfigSyncAnswer struct {
 	VerifiedOnly bool `json:"verified-only"`
 
 	// The number of worker threads to process groups in parallel.
-	WorkerThreads int `json:"worker-threads,omitempty"`
+	WorkerThreads int64 `json:"worker-threads,omitempty"`
 }

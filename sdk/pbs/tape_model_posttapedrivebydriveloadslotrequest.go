@@ -5,5 +5,5 @@ package pbs
 // PostTapeDriveByDriveLoadSlotRequest is an object the document declares inline.
 type PostTapeDriveByDriveLoadSlotRequest struct {
 	// Source slot number.
-	SourceSlot int `json:"source-slot"`
+	SourceSlot int64 `json:"source-slot"`
 }

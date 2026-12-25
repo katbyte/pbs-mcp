@@ -195,7 +195,7 @@ func registerDatastoreChanges(r *registry) {
 			if groups, err = r.pbs.GetAdminDatastoreByStoreGroups(ctx, store.Name); err != nil {
 				return nil, datastoreDeleteOut{}, fmt.Errorf("counting the backups in %s: %w", store.Name, err)
 			}
-			backups := 0
+			backups := int64(0)
 			for _, g := range groups.Answer {
 				backups += g.BackupCount
 			}
@@ -270,8 +270,8 @@ func registerDatastoreChanges(r *registry) {
 	}
 	type namespaceDeleteOut struct {
 		removal
-		RemovedBackups int `json:"removed_backups,omitempty" jsonschema:"how many backups went with it"`
-		KeptProtected  int `json:"kept_protected,omitempty"  jsonschema:"how many protected backups were left, which keep their namespace"`
+		RemovedBackups int64 `json:"removed_backups,omitempty" jsonschema:"how many backups went with it"`
+		KeptProtected  int64 `json:"kept_protected,omitempty"  jsonschema:"how many protected backups were left, which keep their namespace"`
 	}
 	add(r, deleteTool, &mcp.Tool{
 		Name:        "namespace_delete",
@@ -290,7 +290,7 @@ func registerDatastoreChanges(r *registry) {
 		}
 
 		out := namespaceDeleteOut{}
-		backups := 0
+		backups := int64(0)
 		for _, under := range have {
 			if under != ns && !strings.HasPrefix(under, ns+"/") {
 				continue

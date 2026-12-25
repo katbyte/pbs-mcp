@@ -15,7 +15,7 @@ func TestOperationGetAdminDatastoreByStoreProtected(t *testing.T) {
 	c, s := newOperationServer(t, 200, "application/json", "true")
 	result, err := c.GetAdminDatastoreByStoreProtected(t.Context(), "p/store", GetAdminDatastoreByStoreProtectedOptions{
 		BackupId:   "v-BackupId",
-		BackupTime: new(7),
+		BackupTime: new(int64(7)),
 		BackupType: "v-BackupType",
 		Ns:         "v-Ns",
 	})
@@ -40,7 +40,7 @@ func TestOperationGetAdminDatastoreByStoreProtected(t *testing.T) {
 	c, _ = newOperationServer(t, 200, "application/json", "<html>")
 	result, err = c.GetAdminDatastoreByStoreProtected(t.Context(), "p/store", GetAdminDatastoreByStoreProtectedOptions{
 		BackupId:   "v-BackupId",
-		BackupTime: new(7),
+		BackupTime: new(int64(7)),
 		BackupType: "v-BackupType",
 		Ns:         "v-Ns",
 	})
@@ -52,7 +52,7 @@ func TestOperationGetAdminDatastoreByStoreProtected(t *testing.T) {
 	c, _ = newOperationServer(t, 418, "text/plain", "no")
 	result, err = c.GetAdminDatastoreByStoreProtected(t.Context(), "p/store", GetAdminDatastoreByStoreProtectedOptions{
 		BackupId:   "v-BackupId",
-		BackupTime: new(7),
+		BackupTime: new(int64(7)),
 		BackupType: "v-BackupType",
 		Ns:         "v-Ns",
 	})

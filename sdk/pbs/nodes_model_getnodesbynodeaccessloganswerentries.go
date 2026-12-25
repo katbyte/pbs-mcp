@@ -30,15 +30,15 @@ type GetNodesByNodeAccessLogAnswerEntries struct {
 	// The size of the response body in bytes. pve-http-server logs none for responses without a
 	// body and for streamed ones. proxmox-rest-server logs 0 or no size for compressed and
 	// streamed responses. Also missing when the outcome is ambiguous.
-	Size int `json:"size,omitempty"`
+	Size int64 `json:"size,omitempty"`
 
 	// The HTTP status code of the response, missing when the log line leaves the outcome
 	// ambiguous.
-	Status int `json:"status,omitempty"`
+	Status int64 `json:"status,omitempty"`
 
 	// When the server logged the request, in seconds since the epoch. Servers log a request
 	// around the time they answer it, not when it arrives.
-	Time int `json:"time"`
+	Time int64 `json:"time"`
 
 	// The request target as logged, normally percent-encoded, as sent by the client before
 	// pve-http-server 6.0.6. proxmox-rest-server logs only its path and query, which are empty
@@ -50,5 +50,5 @@ type GetNodesByNodeAccessLogAnswerEntries struct {
 	UserAgent string `json:"user-agent,omitempty"`
 
 	// The offset of the server's local time to UTC at the time of logging, in seconds.
-	UtcOffset int `json:"utc-offset"`
+	UtcOffset int64 `json:"utc-offset"`
 }

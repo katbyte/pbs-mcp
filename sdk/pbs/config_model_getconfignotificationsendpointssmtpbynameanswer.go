@@ -40,7 +40,7 @@ type GetConfigNotificationsEndpointsSmtpByNameAnswer struct {
 	// The port to connect to.
 	// If not set, the used port defaults to 25 (insecure), 465 (tls)
 	// or 587 (starttls), depending on the value of mode
-	Port int `json:"port,omitempty"`
+	Port int64 `json:"port,omitempty"`
 
 	// Host name or IP of the SMTP relay.
 	Server string `json:"server"`

@@ -1092,7 +1092,7 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "Integer"
+          "Type": "Integer64"
         }
       },
       "ExpectedStatusCodes": [
@@ -1208,7 +1208,7 @@
           "JsonName": "last-run-endtime",
           "Description": "Endtime of the last run.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1240,7 +1240,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1256,7 +1256,7 @@
           "JsonName": "next-run",
           "Description": "Estimated time of the next run (UNIX epoch).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1314,7 +1314,7 @@
           "JsonName": "worker-threads",
           "Description": "The number of threads to use for the tape backup job.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -1392,7 +1392,7 @@
           "JsonName": "entry-id",
           "Description": "The ID of the slot or drive",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1418,7 +1418,7 @@
           "JsonName": "loaded-slot",
           "Description": "The slot the drive was loaded from",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1456,7 +1456,7 @@
           "JsonName": "changer-drivenum",
           "Description": "Associated changer drive number (requires option changer)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1534,7 +1534,7 @@
           "JsonName": "id",
           "Description": "Attribute id",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1590,7 +1590,7 @@
           "JsonName": "ctime",
           "Description": "Creation time stamp",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1616,7 +1616,7 @@
           "JsonName": "media-set-ctime",
           "Description": "MediaSet Creation time stamp",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1640,7 +1640,7 @@
           "JsonName": "seq-nr",
           "Description": "MediaSet media sequence number",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1671,7 +1671,7 @@
           "JsonName": "block-number",
           "Description": "Current block number",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1679,7 +1679,7 @@
           "JsonName": "blocksize",
           "Description": "Block size (0 is variable size)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1688,7 +1688,7 @@
           "JsonName": "buffer-mode",
           "Description": "Drive buffer mode",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1697,7 +1697,7 @@
           "JsonName": "bytes-read",
           "Description": "Total Bytes Read in Medium Life",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1705,7 +1705,7 @@
           "JsonName": "bytes-written",
           "Description": "Total Bytes Written in Medium Life",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1738,7 +1738,7 @@
           "JsonName": "file-number",
           "Description": "Current file number",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1746,7 +1746,7 @@
           "JsonName": "manufactured",
           "Description": "Medium Manufacture Date (epoch)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1754,7 +1754,7 @@
           "JsonName": "medium-passes",
           "Description": "Count of the total number of times the medium has passed over\nthe head.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1797,7 +1797,7 @@
           "JsonName": "volume-mounts",
           "Description": "Number of mounts for the current volume (i.e., Thread Count)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1819,7 +1819,7 @@
           "JsonName": "beginning-of-medium-passes",
           "Description": "Beginning of medium passes",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1828,7 +1828,7 @@
           "JsonName": "last-load-read-compression-ratio",
           "Description": "Last load read compression ratio",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1837,7 +1837,7 @@
           "JsonName": "last-load-write-compression-ratio",
           "Description": "Last load write compression ratio",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1846,7 +1846,7 @@
           "JsonName": "last-mount-bytes-read",
           "Description": "Last mount bytes read",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1855,7 +1855,7 @@
           "JsonName": "last-mount-bytes-written",
           "Description": "Last mount bytes written",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1864,7 +1864,7 @@
           "JsonName": "last-mount-unrecovered-read-errors",
           "Description": "Last mount unrecovered read errors",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1873,7 +1873,7 @@
           "JsonName": "last-mount-unrecovered-write-errors",
           "Description": "Last mount unrecovered write errors",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1882,7 +1882,7 @@
           "JsonName": "lifetime-bytes-read",
           "Description": "Lifetime bytes read",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1891,7 +1891,7 @@
           "JsonName": "lifetime-bytes-written",
           "Description": "Lifetime bytes written",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1900,7 +1900,7 @@
           "JsonName": "medium-mount-time",
           "Description": "Medium mount time",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1909,7 +1909,7 @@
           "JsonName": "medium-ready-time",
           "Description": "Medium ready time",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1918,7 +1918,7 @@
           "JsonName": "middle-of-tape-passes",
           "Description": "Middle of medium passes",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1936,7 +1936,7 @@
           "JsonName": "total-native-capacity",
           "Description": "Total native capacity",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1945,7 +1945,7 @@
           "JsonName": "total-used-native-capacity",
           "Description": "Total used native capacity",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1954,7 +1954,7 @@
           "JsonName": "volume-datasets-read",
           "Description": "Total datasets read",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1963,7 +1963,7 @@
           "JsonName": "volume-datasets-written",
           "Description": "Total data sets written",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1972,7 +1972,7 @@
           "JsonName": "volume-mounts",
           "Description": "Volume mounts (thread count)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1981,7 +1981,7 @@
           "JsonName": "volume-recovered-read-errors",
           "Description": "Total read retries",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1990,7 +1990,7 @@
           "JsonName": "volume-recovered-write-data-errors",
           "Description": "Write retries",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1999,7 +1999,7 @@
           "JsonName": "volume-unrecovered-read-errors",
           "Description": "Total unrecovered read errors",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2008,7 +2008,7 @@
           "JsonName": "volume-unrecovered-write-data-errors",
           "Description": "Total unrecovered write errors",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2017,7 +2017,7 @@
           "JsonName": "volume-unrecovered-write-servo-errors",
           "Description": "Total fatal suspended writes",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2026,7 +2026,7 @@
           "JsonName": "volume-write-servo-errors",
           "Description": "Total suspended writes",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2073,7 +2073,7 @@
           "JsonName": "backup-time",
           "Description": "Snapshot creation time (epoch)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2091,7 +2091,7 @@
           "JsonName": "media-set-ctime",
           "Description": "MediaSet Creation time stamp",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2127,7 +2127,7 @@
           "JsonName": "seq-nr",
           "Description": "Media set seq_nr",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2169,7 +2169,7 @@
           "JsonName": "bytes-used",
           "Description": "Bytes currently used",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -2186,7 +2186,7 @@
           "JsonName": "ctime",
           "Description": "Creation time stamp",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2222,7 +2222,7 @@
           "JsonName": "media-set-ctime",
           "Description": "MediaSet creation time stamp",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -2254,7 +2254,7 @@
           "JsonName": "seq-nr",
           "Description": "Media set seq_nr",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -2300,7 +2300,7 @@
           "JsonName": "media-set-ctime",
           "Description": "MediaSet creation time stamp",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2351,7 +2351,7 @@
           "JsonName": "major",
           "Description": "Device major number",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2360,7 +2360,7 @@
           "JsonName": "minor",
           "Description": "Device minor number",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2420,7 +2420,7 @@
           "JsonName": "major",
           "Description": "Device major number",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2429,7 +2429,7 @@
           "JsonName": "minor",
           "Description": "Device minor number",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2531,7 +2531,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "KeepsNull": true
         },
@@ -2582,7 +2582,7 @@
           "JsonName": "worker-threads",
           "Description": "The number of threads to use for the tape backup job.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -2595,7 +2595,7 @@
           "JsonName": "from",
           "Description": "Source slot number",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2604,7 +2604,7 @@
           "JsonName": "to",
           "Description": "Destination slot number",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         }
@@ -2725,7 +2725,7 @@
           "JsonName": "source-slot",
           "Description": "Source slot number.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         }
@@ -2753,7 +2753,7 @@
           "JsonName": "target-slot",
           "Description": "Target slot number. If omitted, defaults to the slot that the drive was loaded from.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]

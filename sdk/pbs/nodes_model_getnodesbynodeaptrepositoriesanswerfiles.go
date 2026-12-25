@@ -10,7 +10,7 @@ type GetNodesByNodeAptRepositoriesAnswerFiles struct {
 	Content string `json:"content,omitempty"`
 
 	// The SHA-256 of the file, its 32 bytes each as a number.
-	Digest []int `json:"digest,omitzero"`
+	Digest []int64 `json:"digest,omitzero"`
 
 	// The type of format used for an APT repository.
 	FileType string `json:"file-type"`

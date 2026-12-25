@@ -31,7 +31,7 @@ func TestSnapshotFilesAreRecords(t *testing.T) {
 	if len(got.Answer) != 1 {
 		t.Fatalf("host/laptop has %d backups, and furnish.sh made one", len(got.Answer))
 	}
-	files := map[string]int{}
+	files := map[string]int64{}
 	for _, f := range got.Answer[0].Files {
 		if f.CryptMode != "none" {
 			t.Errorf("%s is %q, and furnish.sh encrypts nothing", f.Filename, f.CryptMode)
@@ -64,7 +64,7 @@ func TestTaskLogLines(t *testing.T) {
 		t.Fatalf("the whole log read as %d lines of %d", len(whole.Lines), whole.Total)
 	}
 	for i, line := range whole.Lines {
-		if line.N != i+1 {
+		if line.N != int64(i+1) {
 			t.Errorf("line %d is numbered %d", i+1, line.N)
 		}
 	}
@@ -254,7 +254,7 @@ func TestJobDepth(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	depth := map[string]*int{}
+	depth := map[string]*int64{}
 	for _, j := range jobs.Answer {
 		depth[j.Id] = j.MaxDepth
 	}

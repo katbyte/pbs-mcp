@@ -15,7 +15,7 @@ func TestOperationGetBackup(t *testing.T) {
 	c, s := newOperationServer(t, 200, "application/json", "{}")
 	result, err := c.GetBackup(t.Context(), GetBackupOptions{
 		BackupId:   "v-BackupId",
-		BackupTime: new(7),
+		BackupTime: new(int64(7)),
 		BackupType: "v-BackupType",
 		Benchmark:  new(true),
 		Debug:      new(true),
@@ -48,7 +48,7 @@ func TestOperationGetBackup(t *testing.T) {
 	c, _ = newOperationServer(t, 200, "application/json", "<html>")
 	result, err = c.GetBackup(t.Context(), GetBackupOptions{
 		BackupId:   "v-BackupId",
-		BackupTime: new(7),
+		BackupTime: new(int64(7)),
 		BackupType: "v-BackupType",
 		Benchmark:  new(true),
 		Debug:      new(true),
@@ -64,7 +64,7 @@ func TestOperationGetBackup(t *testing.T) {
 	c, _ = newOperationServer(t, 418, "text/plain", "no")
 	result, err = c.GetBackup(t.Context(), GetBackupOptions{
 		BackupId:   "v-BackupId",
-		BackupTime: new(7),
+		BackupTime: new(int64(7)),
 		BackupType: "v-BackupType",
 		Benchmark:  new(true),
 		Debug:      new(true),

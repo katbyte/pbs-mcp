@@ -7,7 +7,7 @@ package pbs
 // Additional information for a repository.
 type GetNodesByNodeAptRepositoriesAnswerInfos struct {
 	// Index of the associated repository within the file (starting from 0).
-	Index int `json:"index"`
+	Index int64 `json:"index"`
 
 	// Info kind (e.g. "warning")
 	Kind string `json:"kind"`

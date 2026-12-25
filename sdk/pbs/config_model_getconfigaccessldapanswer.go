@@ -35,7 +35,7 @@ type GetConfigAccessLdapAnswer struct {
 	Mode string `json:"mode,omitempty"`
 
 	// Port
-	Port int `json:"port,omitempty"`
+	Port int64 `json:"port,omitempty"`
 
 	// Realm name.
 	Realm string `json:"realm"`

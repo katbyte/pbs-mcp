@@ -154,9 +154,9 @@ func TestReadSweep(t *testing.T) {
 				"drive": testenv.TapeDrive, "uuid": tapes.Answer[0].Uuid,
 			},
 			Options: map[string]string{
-				"backup-type": "vm", "backup-id": "100", "backup-time": strconv.Itoa(backupTime),
+				"backup-type": "vm", "backup-id": "100", "backup-time": strconv.FormatInt(backupTime, 10),
 				"file-name": "index.json.blob", "cf": "AVERAGE", "timeframe": "hour", "name": "proxmox-backup-server",
-				"filepath": base64Path("/root.pxar.didx"), "start-time": strconv.Itoa(history.Answer[0].StartTime),
+				"filepath": base64Path("/root.pxar.didx"), "start-time": strconv.FormatInt(history.Answer[0].StartTime, 10),
 			},
 		},
 		Cases: map[string]sweep.Case{

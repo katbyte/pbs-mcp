@@ -26,7 +26,7 @@ type PostConfigTapeBackupJobRequest struct {
 	LatestOnly *bool `json:"latest-only,omitempty"`
 
 	// How many levels of namespaces should be operated on (0 == no recursion)
-	MaxDepth int `json:"max-depth,omitempty"`
+	MaxDepth int64 `json:"max-depth,omitempty"`
 
 	// Configure how notifications for this datastore should be sent.
 	// `legacy-sendmail` sends email notifications to the user configured
@@ -51,5 +51,5 @@ type PostConfigTapeBackupJobRequest struct {
 	Store string `json:"store"`
 
 	// The number of threads to use for the tape backup job.
-	WorkerThreads int `json:"worker-threads,omitempty"`
+	WorkerThreads int64 `json:"worker-threads,omitempty"`
 }

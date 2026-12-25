@@ -15,14 +15,14 @@ func TestOperationGetNodesByNodeTasks(t *testing.T) {
 	c, s := newOperationServer(t, 200, "application/json", "[{}]")
 	result, err := c.GetNodesByNodeTasks(t.Context(), "p/node", GetNodesByNodeTasksOptions{
 		Errors:       new(true),
-		Limit:        new(7),
+		Limit:        new(int64(7)),
 		Running:      new(true),
-		Since:        new(7),
-		Start:        new(7),
+		Since:        new(int64(7)),
+		Start:        new(int64(7)),
 		Statusfilter: []string{"a", "b"},
 		Store:        "v-Store",
 		Typefilter:   "v-Typefilter",
-		Until:        new(7),
+		Until:        new(int64(7)),
 		Userfilter:   "v-Userfilter",
 	})
 	if err != nil {
@@ -52,14 +52,14 @@ func TestOperationGetNodesByNodeTasks(t *testing.T) {
 	c, _ = newOperationServer(t, 200, "application/json", "<html>")
 	result, err = c.GetNodesByNodeTasks(t.Context(), "p/node", GetNodesByNodeTasksOptions{
 		Errors:       new(true),
-		Limit:        new(7),
+		Limit:        new(int64(7)),
 		Running:      new(true),
-		Since:        new(7),
-		Start:        new(7),
+		Since:        new(int64(7)),
+		Start:        new(int64(7)),
 		Statusfilter: []string{"a", "b"},
 		Store:        "v-Store",
 		Typefilter:   "v-Typefilter",
-		Until:        new(7),
+		Until:        new(int64(7)),
 		Userfilter:   "v-Userfilter",
 	})
 	if err == nil || client.StatusCode(err) != 0 || result.HttpResponse == nil {
@@ -70,14 +70,14 @@ func TestOperationGetNodesByNodeTasks(t *testing.T) {
 	c, _ = newOperationServer(t, 418, "text/plain", "no")
 	result, err = c.GetNodesByNodeTasks(t.Context(), "p/node", GetNodesByNodeTasksOptions{
 		Errors:       new(true),
-		Limit:        new(7),
+		Limit:        new(int64(7)),
 		Running:      new(true),
-		Since:        new(7),
-		Start:        new(7),
+		Since:        new(int64(7)),
+		Start:        new(int64(7)),
 		Statusfilter: []string{"a", "b"},
 		Store:        "v-Store",
 		Typefilter:   "v-Typefilter",
-		Until:        new(7),
+		Until:        new(int64(7)),
 		Userfilter:   "v-Userfilter",
 	})
 	if client.StatusCode(err) != 418 || result.HttpResponse == nil {

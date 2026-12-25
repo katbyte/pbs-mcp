@@ -17,7 +17,7 @@ type GetNodesByNodeAptHistoryAnswer struct {
 	Comment string `json:"comment,omitempty"`
 
 	// End time as Unix epoch, missing if the transaction is still running or got interrupted.
-	EndTime int `json:"end-time,omitempty"`
+	EndTime int64 `json:"end-time,omitempty"`
 
 	// Error reported for the transaction.
 	Error string `json:"error,omitempty"`
@@ -29,7 +29,7 @@ type GetNodesByNodeAptHistoryAnswer struct {
 	RequestedBy string `json:"requested-by,omitempty"`
 
 	// UID of the user who requested the transaction.
-	RequestedByUid int `json:"requested-by-uid,omitempty"`
+	RequestedByUid int64 `json:"requested-by-uid,omitempty"`
 
 	// Whether a transaction without end time is still running, or else got interrupted. As APT
 	// runs one transaction at a time, only the newest one can still be running. Missing if that
@@ -41,8 +41,8 @@ type GetNodesByNodeAptHistoryAnswer struct {
 	// Together with the start time, this identifies the transaction, for example to look up its
 	// terminal output. This can fail for transactions starting in the same second in different
 	// files, i.e. around a log rotation, or if a transaction is missing in one of the logs.
-	StartIndex int `json:"start-index,omitempty"`
+	StartIndex int64 `json:"start-index,omitempty"`
 
 	// Start time as Unix epoch.
-	StartTime int `json:"start-time"`
+	StartTime int64 `json:"start-time"`
 }

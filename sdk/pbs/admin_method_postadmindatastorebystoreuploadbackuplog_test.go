@@ -16,7 +16,7 @@ func TestOperationPostAdminDatastoreByStoreUploadBackupLog(t *testing.T) {
 	c, s := newOperationServer(t, 200, "", "")
 	result, err := c.PostAdminDatastoreByStoreUploadBackupLog(t.Context(), "p/store", strings.NewReader("raw bytes"), "application/octet-stream", PostAdminDatastoreByStoreUploadBackupLogOptions{
 		BackupId:   "v-BackupId",
-		BackupTime: new(7),
+		BackupTime: new(int64(7)),
 		BackupType: "v-BackupType",
 		Ns:         "v-Ns",
 	})
@@ -43,7 +43,7 @@ func TestOperationPostAdminDatastoreByStoreUploadBackupLog(t *testing.T) {
 	c, _ = newOperationServer(t, 418, "text/plain", "no")
 	result, err = c.PostAdminDatastoreByStoreUploadBackupLog(t.Context(), "p/store", strings.NewReader("raw bytes"), "application/octet-stream", PostAdminDatastoreByStoreUploadBackupLogOptions{
 		BackupId:   "v-BackupId",
-		BackupTime: new(7),
+		BackupTime: new(int64(7)),
 		BackupType: "v-BackupType",
 		Ns:         "v-Ns",
 	})

@@ -28,22 +28,22 @@ func when(t time.Time) string {
 }
 
 // unix is a time as the server gives one, seconds since 1970, as an answer gives one: "" for none, which the server writes as 0 or leaves out.
-func unix(seconds int) string {
+func unix(seconds int64) string {
 	if seconds <= 0 {
 		return ""
 	}
 
-	return when(time.Unix(int64(seconds), 0))
+	return when(time.Unix(seconds, 0))
 }
 
 // parseTime reads a time as a caller gives one, RFC 3339 or seconds since 1970, into seconds since 1970 as the server takes it.
-func parseTime(name, value string) (int, error) {
+func parseTime(name, value string) (int64, error) {
 	if t, err := time.Parse(time.RFC3339, value); err == nil {
-		return int(t.Unix()), nil
+		return t.Unix(), nil
 	}
 
-	var seconds int
-	if _, err := fmt.Sscanf(value, "%d", &seconds); err == nil && strconv.Itoa(seconds) == value {
+	var seconds int64
+	if _, err := fmt.Sscanf(value, "%d", &seconds); err == nil && strconv.FormatInt(seconds, 10) == value {
 		return seconds, nil
 	}
 
@@ -63,12 +63,12 @@ func orNothing(text, otherwise string) string {
 }
 
 // percent is how much of a whole a part is, in hundredths, rounded down: 0 for a whole of nothing.
-func percent(part, whole int) int {
+func percent(part, whole int64) int {
 	if whole <= 0 {
 		return 0
 	}
 
-	return int(int64(part) * 100 / int64(whole))
+	return int(part * 100 / whole)
 }
 
 // maintenance is a datastore's maintenance as the server writes it, "read-only,message=moving disks" or "offline", as its type and its message.

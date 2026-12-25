@@ -13,7 +13,7 @@ type GetAccessUsersByUseridTokenByTokenNameAnswer struct {
 	Enable *bool `json:"enable,omitempty"`
 
 	// Account expiration date (seconds since epoch). '0' means no expiration date.
-	Expire int `json:"expire,omitempty"`
+	Expire int64 `json:"expire,omitempty"`
 
 	// API Token ID
 	Tokenid string `json:"tokenid"`

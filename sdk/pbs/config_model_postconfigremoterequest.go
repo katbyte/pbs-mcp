@@ -23,7 +23,7 @@ type PostConfigRemoteRequest struct {
 	Password string `json:"password"`
 
 	// The (optional) port
-	Port int `json:"port,omitempty"`
+	Port int64 `json:"port,omitempty"`
 
 	// Use the http proxy configuration of the node for remote connections.
 	UseNodeProxy *bool `json:"use-node-proxy,omitempty"`

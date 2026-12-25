@@ -7,8 +7,8 @@ package pbs
 // Backup Type group/snapshot counts.
 type GetAdminDatastoreByStoreStatusAnswerCountsCt struct {
 	// The number of groups of the type.
-	Groups int `json:"groups"`
+	Groups int64 `json:"groups"`
 
 	// The number of snapshots of the type.
-	Snapshots int `json:"snapshots"`
+	Snapshots int64 `json:"snapshots"`
 }

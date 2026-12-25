@@ -20,9 +20,9 @@ type datastore struct {
 	MountStatus        string `json:"mount_status,omitempty"        jsonschema:"for a datastore on a removable disk: mounted, notmounted; nonremovable otherwise"`
 	Maintenance        string `json:"maintenance,omitempty"         jsonschema:"read-only or offline while it is in maintenance, when backups to it fail and, offline, nothing can be read either; absent when it is in use"`
 	MaintenanceMessage string `json:"maintenance_message,omitempty" jsonschema:"why, as whoever put it in maintenance wrote"`
-	TotalBytes         int    `json:"total_bytes"                   jsonschema:"the size of the disk it is on, in bytes"`
-	UsedBytes          int    `json:"used_bytes"                    jsonschema:"how much of that is in use, in bytes"`
-	AvailableBytes     int    `json:"available_bytes"               jsonschema:"how much is left, in bytes"`
+	TotalBytes         int64  `json:"total_bytes"                   jsonschema:"the size of the disk it is on, in bytes"`
+	UsedBytes          int64  `json:"used_bytes"                    jsonschema:"how much of that is in use, in bytes"`
+	AvailableBytes     int64  `json:"available_bytes"               jsonschema:"how much is left, in bytes"`
 	UsedPercent        int    `json:"used_percent"                  jsonschema:"how much of the disk is in use, in hundredths"`
 	EstimatedFull      string `json:"estimated_full,omitempty"      jsonschema:"when it will be full at the rate it has been filling, in RFC 3339; absent when it is not filling"`
 	Error              string `json:"error,omitempty"               jsonschema:"why its space could not be read, as the server says: it is not mounted, or offline"`
@@ -55,7 +55,7 @@ func (r *registry) datastores(ctx context.Context) ([]datastore, error) {
 				d.TotalBytes, d.UsedBytes, d.AvailableBytes, d.UsedPercent = u.Total, u.Used, u.Avail, percent(u.Used, u.Total)
 			}
 			// a date that has passed is the server's way of saying it is not filling
-			if full := time.Unix(int64(u.EstimatedFullDate), 0); u.EstimatedFullDate > 0 && full.After(now) {
+			if full := time.Unix(u.EstimatedFullDate, 0); u.EstimatedFullDate > 0 && full.After(now) {
 				d.EstimatedFull = when(full)
 			}
 		}

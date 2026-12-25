@@ -20,5 +20,5 @@ type PutConfigMetricsInfluxdbUdpByNameRequest struct {
 	Host string `json:"host,omitempty"`
 
 	// The MTU
-	Mtu int `json:"mtu,omitempty"`
+	Mtu int64 `json:"mtu,omitempty"`
 }

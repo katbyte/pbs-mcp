@@ -23,13 +23,13 @@ func registerServerTools(r *registry) {
 		Fingerprint     string              `json:"fingerprint,omitempty"       jsonschema:"the SHA-256 fingerprint of its certificate, which a Proxmox VE storage and this server's --fingerprint take"`
 		Kernel          string              `json:"kernel,omitempty"            jsonschema:"the kernel it runs"`
 		CPU             string              `json:"cpu,omitempty"               jsonschema:"the processor's model"`
-		CPUs            int                 `json:"cpus,omitempty"              jsonschema:"how many processor threads it has"`
-		MemoryBytes     int                 `json:"memory_bytes,omitempty"      jsonschema:"how much memory it has, in bytes"`
-		MemoryUsedBytes int                 `json:"memory_used_bytes,omitempty" jsonschema:"how much of that is in use"`
-		RootBytes       int                 `json:"root_bytes,omitempty"        jsonschema:"the size of the disk the server itself runs from, not its datastores"`
-		RootUsedBytes   int                 `json:"root_used_bytes,omitempty"   jsonschema:"how much of that is in use"`
+		CPUs            int64               `json:"cpus,omitempty"              jsonschema:"how many processor threads it has"`
+		MemoryBytes     int64               `json:"memory_bytes,omitempty"      jsonschema:"how much memory it has, in bytes"`
+		MemoryUsedBytes int64               `json:"memory_used_bytes,omitempty" jsonschema:"how much of that is in use"`
+		RootBytes       int64               `json:"root_bytes,omitempty"        jsonschema:"the size of the disk the server itself runs from, not its datastores"`
+		RootUsedBytes   int64               `json:"root_used_bytes,omitempty"   jsonschema:"how much of that is in use"`
 		Booted          string              `json:"booted,omitempty"            jsonschema:"when the server last started, in RFC 3339"`
-		UptimeSeconds   int                 `json:"uptime_seconds,omitempty"    jsonschema:"how long it has been running since, in seconds"`
+		UptimeSeconds   int64               `json:"uptime_seconds,omitempty"    jsonschema:"how long it has been running since, in seconds"`
 		Subscription    string              `json:"subscription,omitempty"      jsonschema:"the state of its Proxmox subscription: active, notfound for none, expired, invalid"`
 		Privileges      map[string][]string `json:"privileges"                  jsonschema:"what the API token may do, by path: Datastore.Audit to see backups, Datastore.Modify, Prune and Verify to change them, Sys.Audit to see the server's own state, Remote.Audit to see copies from other servers"`
 		Note            string              `json:"note,omitempty"              jsonschema:"what a caller should know before going further, when there is something"`

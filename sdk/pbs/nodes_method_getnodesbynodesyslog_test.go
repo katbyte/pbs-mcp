@@ -14,10 +14,10 @@ func TestOperationGetNodesByNodeSyslog(t *testing.T) {
 
 	c, s := newOperationServer(t, 200, "application/json", "[{}]")
 	result, err := c.GetNodesByNodeSyslog(t.Context(), "p/node", GetNodesByNodeSyslogOptions{
-		Limit:   new(7),
+		Limit:   new(int64(7)),
 		Service: "v-Service",
 		Since:   "v-Since",
-		Start:   new(7),
+		Start:   new(int64(7)),
 		Until:   "v-Until",
 	})
 	if err != nil {
@@ -41,10 +41,10 @@ func TestOperationGetNodesByNodeSyslog(t *testing.T) {
 	// an answer that does not decode is an error, with the response
 	c, _ = newOperationServer(t, 200, "application/json", "<html>")
 	result, err = c.GetNodesByNodeSyslog(t.Context(), "p/node", GetNodesByNodeSyslogOptions{
-		Limit:   new(7),
+		Limit:   new(int64(7)),
 		Service: "v-Service",
 		Since:   "v-Since",
-		Start:   new(7),
+		Start:   new(int64(7)),
 		Until:   "v-Until",
 	})
 	if err == nil || client.StatusCode(err) != 0 || result.HttpResponse == nil {
@@ -54,10 +54,10 @@ func TestOperationGetNodesByNodeSyslog(t *testing.T) {
 	// a status the operation does not document is an error, with the response
 	c, _ = newOperationServer(t, 418, "text/plain", "no")
 	result, err = c.GetNodesByNodeSyslog(t.Context(), "p/node", GetNodesByNodeSyslogOptions{
-		Limit:   new(7),
+		Limit:   new(int64(7)),
 		Service: "v-Service",
 		Since:   "v-Since",
-		Start:   new(7),
+		Start:   new(int64(7)),
 		Until:   "v-Until",
 	})
 	if client.StatusCode(err) != 418 || result.HttpResponse == nil {

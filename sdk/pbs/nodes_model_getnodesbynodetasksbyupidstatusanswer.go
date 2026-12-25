@@ -7,7 +7,7 @@ package pbs
 // Task status information.
 type GetNodesByNodeTasksByUpidStatusAnswer struct {
 	// The task end time (Epoch)
-	Endtime int `json:"endtime,omitempty"`
+	Endtime int64 `json:"endtime,omitempty"`
 
 	// 'OK', 'Error: <msg>', or 'unknown'.
 	Exitstatus string `json:"exitstatus,omitempty"`
@@ -19,13 +19,13 @@ type GetNodesByNodeTasksByUpidStatusAnswer struct {
 	Node string `json:"node"`
 
 	// The Unix PID.
-	Pid int `json:"pid"`
+	Pid int64 `json:"pid"`
 
 	// The Unix process start time from `/proc/pid/stat`
-	Pstart int `json:"pstart"`
+	Pstart int64 `json:"pstart"`
 
 	// The task start time (Epoch)
-	Starttime int `json:"starttime"`
+	Starttime int64 `json:"starttime"`
 
 	// 'running' or 'stopped'
 	Status string `json:"status"`

@@ -7,20 +7,20 @@ package pbs
 // The requests sharing one value, like a client address.
 type GetNodesByNodeAccessLogStatsAnswerPathGroupsRows struct {
 	// The number of requests with a known client-error status.
-	ClientErrors int `json:"client-errors"`
+	ClientErrors int64 `json:"client-errors"`
 
 	// The value, missing for requests without one, like those without a user or a known status.
 	Key string `json:"key,omitempty"`
 
 	// When the newest of the requests got logged, in seconds since the epoch.
-	Last int `json:"last"`
+	Last int64 `json:"last"`
 
 	// The number of requests.
-	Requests int `json:"requests"`
+	Requests int64 `json:"requests"`
 
 	// The number of requests with a known server-error status.
-	ServerErrors int `json:"server-errors"`
+	ServerErrors int64 `json:"server-errors"`
 
 	// The number of requests without an authenticated user.
-	Unauthenticated int `json:"unauthenticated"`
+	Unauthenticated int64 `json:"unauthenticated"`
 }

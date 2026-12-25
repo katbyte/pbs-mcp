@@ -7,7 +7,7 @@ package pbs
 // Encryption Key Information
 type GetConfigTapeEncryptionKeysAnswer struct {
 	// Key creation time
-	Created int `json:"created"`
+	Created int64 `json:"created"`
 
 	// X509 certificate fingerprint (sha256).
 	Fingerprint string `json:"fingerprint,omitempty"`
@@ -19,7 +19,7 @@ type GetConfigTapeEncryptionKeysAnswer struct {
 	Kdf string `json:"kdf"`
 
 	// Key modification time
-	Modified int `json:"modified"`
+	Modified int64 `json:"modified"`
 
 	// Path to key (if stored in a file)
 	Path string `json:"path,omitempty"`

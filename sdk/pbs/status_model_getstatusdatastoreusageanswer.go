@@ -7,7 +7,7 @@ package pbs
 // Status of a Datastore
 type GetStatusDatastoreUsageAnswer struct {
 	// The available bytes of the underlying storage. (-1 on error)
-	Avail int `json:"avail,omitempty"`
+	Avail int64 `json:"avail,omitempty"`
 
 	// Datastore backend type
 	BackendType string `json:"backend-type"`
@@ -19,7 +19,7 @@ type GetStatusDatastoreUsageAnswer struct {
 	// It's calculated via a simple Linear Regression (Least Squares) over the RRD data of the
 	// last Month. Missing if not enough data points are available yet. An estimate in the past
 	// means that usage is declining or not changing.
-	EstimatedFullDate int `json:"estimated-full-date,omitempty"`
+	EstimatedFullDate int64 `json:"estimated-full-date,omitempty"`
 
 	// Garbage collection status.
 	GcStatus *GetStatusDatastoreUsageAnswerGcStatus `json:"gc-status,omitempty"`
@@ -28,10 +28,10 @@ type GetStatusDatastoreUsageAnswer struct {
 	History []float64 `json:"history,omitzero"`
 
 	// History resolution (seconds)
-	HistoryDelta int `json:"history-delta,omitempty"`
+	HistoryDelta int64 `json:"history-delta,omitempty"`
 
 	// History start time (epoch)
-	HistoryStart int `json:"history-start,omitempty"`
+	HistoryStart int64 `json:"history-start,omitempty"`
 
 	// Current mounting status of a datastore, useful for removable datastores.
 	MountStatus string `json:"mount-status"`
@@ -40,8 +40,8 @@ type GetStatusDatastoreUsageAnswer struct {
 	Store string `json:"store"`
 
 	// The Size of the underlying storage in bytes.
-	Total int `json:"total,omitempty"`
+	Total int64 `json:"total,omitempty"`
 
 	// The used bytes of the underlying storage.
-	Used int `json:"used,omitempty"`
+	Used int64 `json:"used,omitempty"`
 }

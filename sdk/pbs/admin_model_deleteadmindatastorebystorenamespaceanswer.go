@@ -7,11 +7,11 @@ package pbs
 // What removing the namespace removed with it.
 type DeleteAdminDatastoreByStoreNamespaceAnswer struct {
 	// The protected backups left in place, which keep the namespace.
-	ProtectedSnapshots int `json:"protected-snapshots,omitempty"`
+	ProtectedSnapshots int64 `json:"protected-snapshots,omitempty"`
 
 	// The backup groups removed.
-	RemovedGroups int `json:"removed-groups,omitempty"`
+	RemovedGroups int64 `json:"removed-groups,omitempty"`
 
 	// The backups removed.
-	RemovedSnapshots int `json:"removed-snapshots,omitempty"`
+	RemovedSnapshots int64 `json:"removed-snapshots,omitempty"`
 }

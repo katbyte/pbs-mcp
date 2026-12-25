@@ -4,6 +4,6 @@ package pbs
 
 // GetAdminDatastoreByStoreActiveOperationsAnswer is what a real server was seen to answer, which the document does not say.
 type GetAdminDatastoreByStoreActiveOperationsAnswer struct {
-	Read  int `json:"read"`
-	Write int `json:"write"`
+	Read  int64 `json:"read"`
+	Write int64 `json:"write"`
 }

@@ -7,11 +7,11 @@ package pbs
 // Node memory usage counters
 type GetNodesByNodeStatusAnswerMemory struct {
 	// Free memory
-	Free int `json:"free"`
+	Free int64 `json:"free"`
 
 	// Total memory
-	Total int `json:"total"`
+	Total int64 `json:"total"`
 
 	// Used memory
-	Used int `json:"used"`
+	Used int64 `json:"used"`
 }

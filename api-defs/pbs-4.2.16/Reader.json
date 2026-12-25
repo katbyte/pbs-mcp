@@ -25,7 +25,7 @@
           "Description": "Backup time (Unix epoch.)",
           "Required": true,
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {

@@ -25,7 +25,7 @@ func (r GetAdminDatastoreByStoreNamespaceResponse) Answered() bool { return r.An
 // GetAdminDatastoreByStoreNamespaceOptions holds the query and header parameters of GetAdminDatastoreByStoreNamespace.
 type GetAdminDatastoreByStoreNamespaceOptions struct {
 	// How many levels of namespaces should be operated on (0 == no recursion)
-	MaxDepth *int
+	MaxDepth *int64
 
 	// Namespace.
 	Parent string
@@ -40,7 +40,7 @@ func (o GetAdminDatastoreByStoreNamespaceOptions) ToHeaders() *client.Headers {
 func (o GetAdminDatastoreByStoreNamespaceOptions) ToQuery() *client.QueryParams {
 	out := client.QueryParams{}
 	if o.MaxDepth != nil {
-		out.Append("max-depth", strconv.Itoa(*o.MaxDepth))
+		out.Append("max-depth", strconv.FormatInt(*o.MaxDepth, 10))
 	}
 	if o.Parent != "" {
 		out.Append("parent", o.Parent)

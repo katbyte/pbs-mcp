@@ -50,7 +50,7 @@ type PostNodesByNodeNetworkRequest struct {
 	Method6 string `json:"method6,omitempty"`
 
 	// Maximum Transmission Unit.
-	Mtu int `json:"mtu,omitempty"`
+	Mtu int64 `json:"mtu,omitempty"`
 
 	// A list of network devices, comma separated.
 	Slaves string `json:"slaves,omitempty"`
@@ -59,7 +59,7 @@ type PostNodesByNodeNetworkRequest struct {
 	Type string `json:"type,omitempty"`
 
 	// VLAN ID.
-	VlanId int `json:"vlan-id,omitempty"`
+	VlanId int64 `json:"vlan-id,omitempty"`
 
 	// Network interface name.
 	VlanRawDevice string `json:"vlan-raw-device,omitempty"`

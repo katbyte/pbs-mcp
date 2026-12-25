@@ -16,7 +16,7 @@ type GetConfigMetricsInfluxdbUdpAnswer struct {
 	Host string `json:"host"`
 
 	// The MTU
-	Mtu int `json:"mtu,omitempty"`
+	Mtu int64 `json:"mtu,omitempty"`
 
 	// Metrics Server ID.
 	Name string `json:"name"`

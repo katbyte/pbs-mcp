@@ -7,7 +7,7 @@ package pbs
 // Basic information about a backup group.
 type GetConfigRemoteByNameScanByStoreGroupsAnswer struct {
 	// Number of contained snapshots
-	BackupCount int `json:"backup-count"`
+	BackupCount int64 `json:"backup-count"`
 
 	// Backup ID.
 	BackupId string `json:"backup-id"`
@@ -22,7 +22,7 @@ type GetConfigRemoteByNameScanByStoreGroupsAnswer struct {
 	Files []string `json:"files"`
 
 	// Backup time (Unix epoch.)
-	LastBackup int `json:"last-backup"`
+	LastBackup int64 `json:"last-backup"`
 
 	// Authentication ID
 	Owner string `json:"owner,omitempty"`

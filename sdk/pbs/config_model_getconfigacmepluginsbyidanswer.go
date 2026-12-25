@@ -24,5 +24,5 @@ type GetConfigAcmePluginsByIdAnswer struct {
 	// Extra delay in seconds to wait before requesting validation.
 	//
 	// Allows to cope with long TTL of DNS records.
-	ValidationDelay int `json:"validation-delay,omitempty"`
+	ValidationDelay int64 `json:"validation-delay,omitempty"`
 }

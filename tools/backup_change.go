@@ -19,7 +19,7 @@ type snapshotIn struct {
 }
 
 // checked is when the backup was taken, as the server takes it, refused with the reason when a part of its name is missing or wrong.
-func (in snapshotIn) checked() (int, error) {
+func (in snapshotIn) checked() (int64, error) {
 	var missing []error
 	for _, part := range []struct{ name, value string }{{"backup_type", in.BackupType}, {"backup_id", in.BackupID}, {"backup_time", in.BackupTime}} {
 		if part.value == "" {
@@ -42,7 +42,7 @@ func (in snapshotIn) String() string {
 var errNoSnapshot = errors.New("there is no such backup")
 
 // snapshotThere is the backup in, and every backup of its group, refused when the server has no such backup.
-func (r *registry) snapshotThere(ctx context.Context, in snapshotIn, taken int) (backup snapshot, backups []snapshot, err error) {
+func (r *registry) snapshotThere(ctx context.Context, in snapshotIn, taken int64) (backup snapshot, backups []snapshot, err error) {
 	backups, err = r.snapshots(ctx, in.whereIn, groupIn{BackupType: in.BackupType, BackupID: in.BackupID})
 	if err != nil {
 		return snapshot{}, nil, err

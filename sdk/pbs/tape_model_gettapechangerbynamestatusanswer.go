@@ -7,7 +7,7 @@ package pbs
 // Mtx Status Entry
 type GetTapeChangerByNameStatusAnswer struct {
 	// The ID of the slot or drive
-	EntryId int `json:"entry-id"`
+	EntryId int64 `json:"entry-id"`
 
 	// Mtx Entry Kind
 	EntryKind string `json:"entry-kind"`
@@ -16,7 +16,7 @@ type GetTapeChangerByNameStatusAnswer struct {
 	LabelText string `json:"label-text,omitempty"`
 
 	// The slot the drive was loaded from
-	LoadedSlot int `json:"loaded-slot,omitempty"`
+	LoadedSlot int64 `json:"loaded-slot,omitempty"`
 
 	// The current state of the drive
 	State string `json:"state,omitempty"`

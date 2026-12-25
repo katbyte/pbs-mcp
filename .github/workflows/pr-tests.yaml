@@ -45,3 +45,16 @@ jobs:
         with:
           go-version: '1.27.0' # keep in sync with the go directive in go.mod
       - run: GOTOOLCHAIN=local make test
+
+  # the releases include 32-bit builds, where a plain whole number cannot hold a datastore's size; the race detector does not run on 32-bit
+  unit-32-bit:
+    name: unit (32-bit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: ./.go-version
+      - run: GOARCH=386 go test ./...

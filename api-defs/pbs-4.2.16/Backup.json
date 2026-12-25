@@ -25,7 +25,7 @@
           "Description": "Backup time (Unix epoch.)",
           "Required": true,
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -324,7 +324,7 @@
           "JsonName": "encoded-size",
           "Description": "Encoded blob size.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -356,7 +356,7 @@
           "JsonName": "encoded-size",
           "Description": "Encoded chunk size.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -365,7 +365,7 @@
           "JsonName": "size",
           "Description": "Chunk size.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -374,7 +374,7 @@
           "JsonName": "wid",
           "Description": "Dynamic writer ID.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         }
@@ -388,7 +388,7 @@
           "JsonName": "chunk-count",
           "Description": "Chunk count. This is used to verify that the server got all chunks.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -406,7 +406,7 @@
           "JsonName": "size",
           "Description": "File size. This is used to verify that the server got all data.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -415,7 +415,7 @@
           "JsonName": "wid",
           "Description": "Dynamic writer ID.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         }
@@ -452,7 +452,7 @@
           "JsonName": "encoded-size",
           "Description": "Encoded chunk size.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -461,7 +461,7 @@
           "JsonName": "size",
           "Description": "Chunk size.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -470,7 +470,7 @@
           "JsonName": "wid",
           "Description": "Fixed writer ID.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         }
@@ -484,7 +484,7 @@
           "JsonName": "chunk-count",
           "Description": "Number of new and re-indexed chunks. Used to verify that the server got all chunk digests.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -502,7 +502,7 @@
           "JsonName": "size",
           "Description": "File size. This is used to verify that the server got all data. Ignored for incremental backups.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -511,7 +511,7 @@
           "JsonName": "wid",
           "Description": "Fixed writer ID.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         }
@@ -542,7 +542,7 @@
           "JsonName": "size",
           "Description": "File size.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -569,7 +569,7 @@
           "Type": {
             "Type": "List",
             "NestedItem": {
-              "Type": "Integer"
+              "Type": "Integer64"
             }
           },
           "Required": true
@@ -579,7 +579,7 @@
           "JsonName": "wid",
           "Description": "Dynamic writer ID.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         }
@@ -607,7 +607,7 @@
           "Type": {
             "Type": "List",
             "NestedItem": {
-              "Type": "Integer"
+              "Type": "Integer64"
             }
           },
           "Required": true
@@ -617,7 +617,7 @@
           "JsonName": "wid",
           "Description": "Fixed writer ID.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         }

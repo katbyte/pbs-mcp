@@ -7,11 +7,11 @@ package pbs
 // Storage space usage information.
 type GetNodesByNodeStatusAnswerRoot struct {
 	// Available space (bytes).
-	Avail int `json:"avail"`
+	Avail int64 `json:"avail"`
 
 	// Total space (bytes).
-	Total int `json:"total"`
+	Total int64 `json:"total"`
 
 	// Used space (bytes).
-	Used int `json:"used"`
+	Used int64 `json:"used"`
 }

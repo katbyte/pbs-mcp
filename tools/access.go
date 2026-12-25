@@ -142,7 +142,7 @@ func onUnlessSet(v *bool) bool {
 }
 
 // expires is when an account or token stops signing in, or nothing when it never does.
-func expires(at int) string {
+func expires(at int64) string {
 	if at == 0 {
 		return ""
 	}
@@ -776,7 +776,7 @@ func registerAccessTools(r *registry) {
 		}
 
 		out := changed{Changes: []string{}, DryRun: in.DryRun}
-		if u := res.Answer[i]; !u.TotpLocked && u.TfaLockedUntil <= int(time.Now().Unix()) {
+		if u := res.Answer[i]; !u.TotpLocked && u.TfaLockedUntil <= time.Now().Unix() {
 			out.noted("%s is not locked out", in.User)
 
 			return nil, out, nil
@@ -794,7 +794,7 @@ func registerAccessTools(r *registry) {
 }
 
 // expiry reads when something stops signing in: RFC 3339, seconds since 1970, or 0 for never. Nothing given is 0 too.
-func expiry(value string) (int, error) {
+func expiry(value string) (int64, error) {
 	if value == "" || value == "0" {
 		return 0, nil
 	}

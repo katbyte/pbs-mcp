@@ -28,16 +28,16 @@ type GetNodesByNodeTasksOptions struct {
 	Errors *bool
 
 	// Only list this amount of tasks. (0 means no limit)
-	Limit *int
+	Limit *int64
 
 	// Only list running tasks.
 	Running *bool
 
 	// Only list tasks since this UNIX epoch.
-	Since *int
+	Since *int64
 
 	// List tasks beginning from this offset.
-	Start *int
+	Start *int64
 
 	// Only list tasks which have any one of the listed status.
 	Statusfilter []string
@@ -49,7 +49,7 @@ type GetNodesByNodeTasksOptions struct {
 	Typefilter string
 
 	// Only list tasks until this UNIX epoch.
-	Until *int
+	Until *int64
 
 	// Only list tasks from this user.
 	Userfilter string
@@ -67,16 +67,16 @@ func (o GetNodesByNodeTasksOptions) ToQuery() *client.QueryParams {
 		out.Append("errors", strconv.FormatBool(*o.Errors))
 	}
 	if o.Limit != nil {
-		out.Append("limit", strconv.Itoa(*o.Limit))
+		out.Append("limit", strconv.FormatInt(*o.Limit, 10))
 	}
 	if o.Running != nil {
 		out.Append("running", strconv.FormatBool(*o.Running))
 	}
 	if o.Since != nil {
-		out.Append("since", strconv.Itoa(*o.Since))
+		out.Append("since", strconv.FormatInt(*o.Since, 10))
 	}
 	if o.Start != nil {
-		out.Append("start", strconv.Itoa(*o.Start))
+		out.Append("start", strconv.FormatInt(*o.Start, 10))
 	}
 	for _, v := range o.Statusfilter {
 		out.Append("statusfilter", v)
@@ -88,7 +88,7 @@ func (o GetNodesByNodeTasksOptions) ToQuery() *client.QueryParams {
 		out.Append("typefilter", o.Typefilter)
 	}
 	if o.Until != nil {
-		out.Append("until", strconv.Itoa(*o.Until))
+		out.Append("until", strconv.FormatInt(*o.Until, 10))
 	}
 	if o.Userfilter != "" {
 		out.Append("userfilter", o.Userfilter)

@@ -7,11 +7,11 @@ package pbs
 // Node swap usage counters
 type GetNodesByNodeStatusAnswerSwap struct {
 	// Free swap
-	Free int `json:"free"`
+	Free int64 `json:"free"`
 
 	// Total swap
-	Total int `json:"total"`
+	Total int64 `json:"total"`
 
 	// Used swap
-	Used int `json:"used"`
+	Used int64 `json:"used"`
 }

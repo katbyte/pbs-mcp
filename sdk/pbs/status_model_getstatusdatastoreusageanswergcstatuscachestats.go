@@ -7,8 +7,8 @@ package pbs
 // Garbage collection cache statistics
 type GetStatusDatastoreUsageAnswerGcStatusCacheStats struct {
 	// Number of atime update cache hits
-	Hits int `json:"hits"`
+	Hits int64 `json:"hits"`
 
 	// Number of atime update cache misses
-	Misses int `json:"misses"`
+	Misses int64 `json:"misses"`
 }

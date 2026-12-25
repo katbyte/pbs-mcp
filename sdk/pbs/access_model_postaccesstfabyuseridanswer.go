@@ -14,5 +14,5 @@ type PostAccessTfaByUseridAnswer struct {
 	Id string `json:"id,omitempty"`
 
 	// A list of recovery codes as integers.
-	Recovery []int `json:"recovery"`
+	Recovery []int64 `json:"recovery"`
 }

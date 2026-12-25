@@ -54,5 +54,5 @@ type PutNodesByNodeConfigRequest struct {
 	Location string `json:"location,omitempty"`
 
 	// Maximum days to keep Task logs
-	TaskLogMaxDays int `json:"task-log-max-days,omitempty"`
+	TaskLogMaxDays int64 `json:"task-log-max-days,omitempty"`
 }

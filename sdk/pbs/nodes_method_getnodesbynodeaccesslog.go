@@ -60,16 +60,16 @@ type GetNodesByNodeAccessLogOptions struct {
 	Cursor string
 
 	// The maximum number of entries to return.
-	Limit *int
+	Limit *int64
 
 	// Only responses with a known status code of at most this value.
-	MaxStatus *int
+	MaxStatus *int64
 
 	// Only requests with this method, compared case-insensitively.
 	Method string
 
 	// Only responses with a known status code of at least this value.
-	MinStatus *int
+	MinStatus *int64
 
 	// Only requests whose path contains this text. Repeated slashes count as one, as the servers
 	// route requests that way, and both are also compared percent-decoded.
@@ -83,10 +83,10 @@ type GetNodesByNodeAccessLogOptions struct {
 	Search string
 
 	// Only entries logged at or after this time, in seconds since the epoch.
-	Since *int
+	Since *int64
 
 	// Only entries logged at or before this time, in seconds since the epoch.
-	Until *int
+	Until *int64
 
 	// Only requests with this user agent, as logged. Only proxmox-rest-server logs these.
 	UserAgent string
@@ -116,16 +116,16 @@ func (o GetNodesByNodeAccessLogOptions) ToQuery() *client.QueryParams {
 		out.Append("cursor", o.Cursor)
 	}
 	if o.Limit != nil {
-		out.Append("limit", strconv.Itoa(*o.Limit))
+		out.Append("limit", strconv.FormatInt(*o.Limit, 10))
 	}
 	if o.MaxStatus != nil {
-		out.Append("max-status", strconv.Itoa(*o.MaxStatus))
+		out.Append("max-status", strconv.FormatInt(*o.MaxStatus, 10))
 	}
 	if o.Method != "" {
 		out.Append("method", o.Method)
 	}
 	if o.MinStatus != nil {
-		out.Append("min-status", strconv.Itoa(*o.MinStatus))
+		out.Append("min-status", strconv.FormatInt(*o.MinStatus, 10))
 	}
 	if o.Path != "" {
 		out.Append("path", o.Path)
@@ -137,10 +137,10 @@ func (o GetNodesByNodeAccessLogOptions) ToQuery() *client.QueryParams {
 		out.Append("search", o.Search)
 	}
 	if o.Since != nil {
-		out.Append("since", strconv.Itoa(*o.Since))
+		out.Append("since", strconv.FormatInt(*o.Since, 10))
 	}
 	if o.Until != nil {
-		out.Append("until", strconv.Itoa(*o.Until))
+		out.Append("until", strconv.FormatInt(*o.Until, 10))
 	}
 	if o.UserAgent != "" {
 		out.Append("user-agent", o.UserAgent)

@@ -13,19 +13,19 @@ type GetTapeDriveByDriveStatusAnswer struct {
 	AlertFlags string `json:"alert-flags,omitempty"`
 
 	// Current block number
-	BlockNumber int `json:"block-number,omitempty"`
+	BlockNumber int64 `json:"block-number,omitempty"`
 
 	// Block size (0 is variable size)
-	Blocksize int `json:"blocksize"`
+	Blocksize int64 `json:"blocksize"`
 
 	// Drive buffer mode
-	BufferMode int `json:"buffer-mode"`
+	BufferMode int64 `json:"buffer-mode"`
 
 	// Total Bytes Read in Medium Life
-	BytesRead int `json:"bytes-read,omitempty"`
+	BytesRead int64 `json:"bytes-read,omitempty"`
 
 	// Total Bytes Written in Medium Life
-	BytesWritten int `json:"bytes-written,omitempty"`
+	BytesWritten int64 `json:"bytes-written,omitempty"`
 
 	// Compression enabled
 	Compression bool `json:"compression"`
@@ -37,14 +37,14 @@ type GetTapeDriveByDriveStatusAnswer struct {
 	DriveActivity string `json:"drive-activity,omitempty"`
 
 	// Current file number
-	FileNumber int `json:"file-number,omitempty"`
+	FileNumber int64 `json:"file-number,omitempty"`
 
 	// Medium Manufacture Date (epoch)
-	Manufactured int `json:"manufactured,omitempty"`
+	Manufactured int64 `json:"manufactured,omitempty"`
 
 	// Count of the total number of times the medium has passed over
 	// the head.
-	MediumPasses int `json:"medium-passes,omitempty"`
+	MediumPasses int64 `json:"medium-passes,omitempty"`
 
 	// Estimated tape wearout factor (assuming max. 16000 end-to-end passes)
 	MediumWearout float64 `json:"medium-wearout,omitempty"`
@@ -59,7 +59,7 @@ type GetTapeDriveByDriveStatusAnswer struct {
 	Vendor string `json:"vendor"`
 
 	// Number of mounts for the current volume (i.e., Thread Count)
-	VolumeMounts int `json:"volume-mounts,omitempty"`
+	VolumeMounts int64 `json:"volume-mounts,omitempty"`
 
 	// Media is write protected
 	WriteProtect bool `json:"write-protect"`

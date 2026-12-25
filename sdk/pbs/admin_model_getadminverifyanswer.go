@@ -16,7 +16,7 @@ type GetAdminVerifyAnswer struct {
 	IgnoreVerified *bool `json:"ignore-verified,omitempty"`
 
 	// Endtime of the last run.
-	LastRunEndtime int `json:"last-run-endtime,omitempty"`
+	LastRunEndtime int64 `json:"last-run-endtime,omitempty"`
 
 	// Result of the last run.
 	LastRunState string `json:"last-run-state,omitempty"`
@@ -25,19 +25,19 @@ type GetAdminVerifyAnswer struct {
 	LastRunUpid string `json:"last-run-upid,omitempty"`
 
 	// How many levels of namespaces should be operated on (0 == no recursion)
-	MaxDepth *int `json:"max-depth,omitempty"`
+	MaxDepth *int64 `json:"max-depth,omitempty"`
 
 	// Estimated time of the next run (UNIX epoch).
-	NextRun int `json:"next-run,omitempty"`
+	NextRun int64 `json:"next-run,omitempty"`
 
 	// Namespace.
 	Ns string `json:"ns,omitempty"`
 
 	// Days after that a verification becomes outdated. (0 is deprecated)'
-	OutdatedAfter int `json:"outdated-after,omitempty"`
+	OutdatedAfter int64 `json:"outdated-after,omitempty"`
 
 	// The number of threads to use for reading chunks in verify job.
-	ReadThreads int `json:"read-threads,omitempty"`
+	ReadThreads int64 `json:"read-threads,omitempty"`
 
 	// Run verify job at specified schedule.
 	Schedule string `json:"schedule,omitempty"`
@@ -46,5 +46,5 @@ type GetAdminVerifyAnswer struct {
 	Store string `json:"store"`
 
 	// The number of threads to use for verifying chunks in verify job.
-	VerifyThreads int `json:"verify-threads,omitempty"`
+	VerifyThreads int64 `json:"verify-threads,omitempty"`
 }

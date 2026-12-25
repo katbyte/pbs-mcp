@@ -24,12 +24,12 @@ type GetNodesByNodeAccessLogAnswer struct {
 	HeadCursor string `json:"head-cursor,omitempty"`
 
 	// The number of lines this page looked at that failed to parse.
-	InvalidLines int `json:"invalid-lines"`
+	InvalidLines int64 `json:"invalid-lines"`
 
 	// Where the next page continues, missing if no older entries are left to look at.
 	NextCursor string `json:"next-cursor,omitempty"`
 
 	// The time of the oldest entry this page looked at, matching or not. As entries are not
 	// strictly ordered, older entries can still follow.
-	SearchedBackTo int `json:"searched-back-to,omitempty"`
+	SearchedBackTo int64 `json:"searched-back-to,omitempty"`
 }

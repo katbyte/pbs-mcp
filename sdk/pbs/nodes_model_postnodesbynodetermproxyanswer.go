@@ -7,7 +7,7 @@ package pbs
 // Ticket used for authenticating a VNC websocket upgrade request.
 type PostNodesByNodeTermproxyAnswer struct {
 	// port used to bind termproxy to
-	Port int `json:"port"`
+	Port int64 `json:"port"`
 
 	// ticket used to verifiy websocket connection
 	Ticket string `json:"ticket"`

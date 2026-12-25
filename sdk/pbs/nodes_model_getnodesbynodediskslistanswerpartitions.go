@@ -22,7 +22,7 @@ type GetNodesByNodeDisksListAnswerPartitions struct {
 	Name string `json:"name"`
 
 	// Size in bytes
-	Size int `json:"size,omitempty"`
+	Size int64 `json:"size,omitempty"`
 
 	// What a block device partition is used for.
 	Used string `json:"used"`

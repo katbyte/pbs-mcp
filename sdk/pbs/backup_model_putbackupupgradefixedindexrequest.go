@@ -8,8 +8,8 @@ type PutBackupUpgradeFixedIndexRequest struct {
 	DigestList []string `json:"digest-list"`
 
 	// Chunk offset list.
-	OffsetList []int `json:"offset-list"`
+	OffsetList []int64 `json:"offset-list"`
 
 	// Fixed writer ID.
-	Wid int `json:"wid"`
+	Wid int64 `json:"wid"`
 }

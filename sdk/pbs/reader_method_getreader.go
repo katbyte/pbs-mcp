@@ -27,7 +27,7 @@ type GetReaderOptions struct {
 	BackupId string
 
 	// Backup time (Unix epoch.)
-	BackupTime *int
+	BackupTime *int64
 
 	// Backup type.
 	BackupType string
@@ -54,7 +54,7 @@ func (o GetReaderOptions) ToQuery() *client.QueryParams {
 		out.Append("backup-id", o.BackupId)
 	}
 	if o.BackupTime != nil {
-		out.Append("backup-time", strconv.Itoa(*o.BackupTime))
+		out.Append("backup-time", strconv.FormatInt(*o.BackupTime, 10))
 	}
 	if o.BackupType != "" {
 		out.Append("backup-type", o.BackupType)

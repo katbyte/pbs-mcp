@@ -17,15 +17,15 @@ func TestOperationGetNodesByNodeJournal(t *testing.T) {
 		Endcursor:   "v-Endcursor",
 		Identifiers: new(true),
 		Kernel:      new(true),
-		Lastentries: new(7),
+		Lastentries: new(int64(7)),
 		Priority:    "v-Priority",
 		Service:     "v-Service",
-		Since:       new(7),
+		Since:       new(int64(7)),
 		Startcursor: "v-Startcursor",
 		Structured:  new(true),
 		Unit:        "v-Unit",
 		Units:       new(true),
-		Until:       new(7),
+		Until:       new(int64(7)),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -58,15 +58,15 @@ func TestOperationGetNodesByNodeJournal(t *testing.T) {
 		Endcursor:   "v-Endcursor",
 		Identifiers: new(true),
 		Kernel:      new(true),
-		Lastentries: new(7),
+		Lastentries: new(int64(7)),
 		Priority:    "v-Priority",
 		Service:     "v-Service",
-		Since:       new(7),
+		Since:       new(int64(7)),
 		Startcursor: "v-Startcursor",
 		Structured:  new(true),
 		Unit:        "v-Unit",
 		Units:       new(true),
-		Until:       new(7),
+		Until:       new(int64(7)),
 	})
 	if err == nil || client.StatusCode(err) != 0 || result.HttpResponse == nil {
 		t.Errorf("an answer that does not decode = %v", err)
@@ -78,15 +78,15 @@ func TestOperationGetNodesByNodeJournal(t *testing.T) {
 		Endcursor:   "v-Endcursor",
 		Identifiers: new(true),
 		Kernel:      new(true),
-		Lastentries: new(7),
+		Lastentries: new(int64(7)),
 		Priority:    "v-Priority",
 		Service:     "v-Service",
-		Since:       new(7),
+		Since:       new(int64(7)),
 		Startcursor: "v-Startcursor",
 		Structured:  new(true),
 		Unit:        "v-Unit",
 		Units:       new(true),
-		Until:       new(7),
+		Until:       new(int64(7)),
 	})
 	if client.StatusCode(err) != 418 || result.HttpResponse == nil {
 		t.Errorf("an undocumented status = %v, %+v", err, result.HttpResponse)

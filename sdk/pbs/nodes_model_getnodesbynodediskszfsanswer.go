@@ -7,16 +7,16 @@ package pbs
 // zpool list item
 type GetNodesByNodeDisksZfsAnswer struct {
 	// Used size
-	Alloc int `json:"alloc"`
+	Alloc int64 `json:"alloc"`
 
 	// ZFS deduplication ratio
 	Dedup float64 `json:"dedup"`
 
 	// ZFS fragnentation level
-	Frag int `json:"frag"`
+	Frag int64 `json:"frag"`
 
 	// Free space
-	Free int `json:"free"`
+	Free int64 `json:"free"`
 
 	// Health
 	Health string `json:"health"`
@@ -25,5 +25,5 @@ type GetNodesByNodeDisksZfsAnswer struct {
 	Name string `json:"name"`
 
 	// Total size
-	Size int `json:"size"`
+	Size int64 `json:"size"`
 }

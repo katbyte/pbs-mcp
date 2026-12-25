@@ -6,8 +6,8 @@ package pbs
 type GetAdminDatastoreByStoreCatalogAnswer struct {
 	Filepath string `json:"filepath"`
 	Leaf     bool   `json:"leaf"`
-	Mtime    int    `json:"mtime,omitempty"`
-	Size     int    `json:"size,omitempty"`
+	Mtime    int64  `json:"mtime,omitempty"`
+	Size     int64  `json:"size,omitempty"`
 	Text     string `json:"text"`
 	Type     string `json:"type"`
 }

@@ -14,7 +14,7 @@ func TestOperationGetAdminDatastoreByStoreNamespace(t *testing.T) {
 
 	c, s := newOperationServer(t, 200, "application/json", "[{}]")
 	result, err := c.GetAdminDatastoreByStoreNamespace(t.Context(), "p/store", GetAdminDatastoreByStoreNamespaceOptions{
-		MaxDepth: new(7),
+		MaxDepth: new(int64(7)),
 		Parent:   "v-Parent",
 	})
 	if err != nil {
@@ -35,7 +35,7 @@ func TestOperationGetAdminDatastoreByStoreNamespace(t *testing.T) {
 	// an answer that does not decode is an error, with the response
 	c, _ = newOperationServer(t, 200, "application/json", "<html>")
 	result, err = c.GetAdminDatastoreByStoreNamespace(t.Context(), "p/store", GetAdminDatastoreByStoreNamespaceOptions{
-		MaxDepth: new(7),
+		MaxDepth: new(int64(7)),
 		Parent:   "v-Parent",
 	})
 	if err == nil || client.StatusCode(err) != 0 || result.HttpResponse == nil {
@@ -45,7 +45,7 @@ func TestOperationGetAdminDatastoreByStoreNamespace(t *testing.T) {
 	// a status the operation does not document is an error, with the response
 	c, _ = newOperationServer(t, 418, "text/plain", "no")
 	result, err = c.GetAdminDatastoreByStoreNamespace(t.Context(), "p/store", GetAdminDatastoreByStoreNamespaceOptions{
-		MaxDepth: new(7),
+		MaxDepth: new(int64(7)),
 		Parent:   "v-Parent",
 	})
 	if client.StatusCode(err) != 418 || result.HttpResponse == nil {

@@ -4,7 +4,7 @@ package pbs
 
 // GetAccessTfaByUseridByIdAnswer is what a real server was seen to answer, which the document does not say.
 type GetAccessTfaByUseridByIdAnswer struct {
-	Created int    `json:"created"`
+	Created int64  `json:"created"`
 	Id      string `json:"id"`
 	Type    string `json:"type"`
 }

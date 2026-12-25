@@ -7,7 +7,7 @@ package pbs
 // Media Set list entry
 type GetTapeMediaMediaSetsAnswer struct {
 	// MediaSet creation time stamp
-	MediaSetCtime int `json:"media-set-ctime"`
+	MediaSetCtime int64 `json:"media-set-ctime"`
 
 	// Media set name
 	MediaSetName string `json:"media-set-name"`

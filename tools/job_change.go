@@ -239,7 +239,7 @@ func (k keep) String() string {
 	var rules []string
 	for _, rule := range []struct {
 		name string
-		n    int
+		n    int64
 	}{{"last", k.Last}, {"hourly", k.Hourly}, {"daily", k.Daily}, {"weekly", k.Weekly}, {"monthly", k.Monthly}, {"yearly", k.Yearly}} {
 		if rule.n > 0 {
 			rules = append(rules, fmt.Sprintf("%s %d", rule.name, rule.n))

@@ -36,7 +36,7 @@ func registerSystemTools(r *registry) {
 		Description: "Read the server's system log: what its services and the machine said, line by line, oldest first. task_log reads one task's log, and server_access_log who asked the API for what.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in logIn) (*mcp.CallToolResult, logOut, error) {
 		page := mcpregistry.PageIn{Limit: cmp.Or(in.Limit, 500), Offset: in.Offset}
-		res, err := r.pbs.GetNodesByNodeSyslog(ctx, node, pbs.GetNodesByNodeSyslogOptions{Since: in.Since, Until: in.Until, Service: in.Service, Start: new(page.Offset), Limit: new(page.Limit)})
+		res, err := r.pbs.GetNodesByNodeSyslog(ctx, node, pbs.GetNodesByNodeSyslogOptions{Since: in.Since, Until: in.Until, Service: in.Service, Start: new(int64(page.Offset)), Limit: new(int64(page.Limit))})
 		if err != nil {
 			return nil, logOut{}, fmt.Errorf("reading the system log: %w", err)
 		}
@@ -61,8 +61,8 @@ func registerSystemTools(r *registry) {
 		Who       string `json:"who,omitempty"        jsonschema:"only those of a user or token whose name has this in it; a user's take in its tokens"`
 		Path      string `json:"path,omitempty"       jsonschema:"only those whose path has this in it: /admin/datastore, say"`
 		Client    string `json:"client,omitempty"     jsonschema:"only those from this address"`
-		MinStatus int    `json:"min_status,omitempty" jsonschema:"only those answered with this status or higher: 400 for every refusal"`
-		Limit     int    `json:"limit,omitempty"      jsonschema:"how many, newest first: 100 unless given"`
+		MinStatus int64  `json:"min_status,omitempty" jsonschema:"only those answered with this status or higher: 400 for every refusal"`
+		Limit     int64  `json:"limit,omitempty"      jsonschema:"how many, newest first: 100 unless given"`
 		Before    string `json:"before,omitempty"     jsonschema:"the next page: those before the cursor an earlier answer gave as next"`
 	}
 	type request struct {
@@ -71,7 +71,7 @@ func registerSystemTools(r *registry) {
 		Client string `json:"client"          jsonschema:"the address it came from"`
 		Method string `json:"method"`
 		Path   string `json:"path"            jsonschema:"what it asked for, with the values of its query hidden"`
-		Status int    `json:"status"          jsonschema:"how the server answered: 200 done, 401 not signed in, 403 refused"`
+		Status int64  `json:"status"          jsonschema:"how the server answered: 200 done, 401 not signed in, 403 refused"`
 		Agent  string `json:"agent,omitempty" jsonschema:"what it said it was"`
 	}
 	type accessOut struct {
@@ -88,7 +88,7 @@ func registerSystemTools(r *registry) {
 		}
 		for name, at := range map[string]struct {
 			value string
-			to    **int
+			to    **int64
 		}{"since": {in.Since, &opts.Since}, "until": {in.Until, &opts.Until}} {
 			if at.value == "" {
 				continue
@@ -196,7 +196,7 @@ func registerSystemTools(r *registry) {
 		Gateway   string   `json:"gateway,omitempty"`
 		Address6  string   `json:"address6,omitempty" jsonschema:"its IPv6 address, with its prefix"`
 		Gateway6  string   `json:"gateway6,omitempty"`
-		MTU       int      `json:"mtu,omitempty"`
+		MTU       int64    `json:"mtu,omitempty"`
 		Ports     []string `json:"ports,omitempty"    jsonschema:"for a bridge or a bond, the interfaces in it"`
 		Comment   string   `json:"comment,omitempty"`
 	}
@@ -229,7 +229,7 @@ func registerSystemTools(r *registry) {
 		Kind      string  `json:"kind,omitempty"      jsonschema:"hdd, ssd or nvme"`
 		Model     string  `json:"model,omitempty"`
 		Serial    string  `json:"serial,omitempty"`
-		SizeBytes int     `json:"size_bytes"`
+		SizeBytes int64   `json:"size_bytes"`
 		UsedFor   string  `json:"used_for,omitempty"  jsonschema:"what is on it: unused, partitions, filesystem, zfs, lvm, mounted"`
 		Health    string  `json:"health,omitempty"    jsonschema:"what its own checks say: passed, failed or unknown"`
 		WearLeft  float64 `json:"wear_left,omitempty" jsonschema:"for an SSD, how much of its life is left, in percent"`
@@ -397,7 +397,7 @@ func registerSystemTools(r *registry) {
 
 	type repo struct {
 		File    string   `json:"file"              jsonschema:"the file it is in, which apt_repository_set takes"`
-		Index   int      `json:"index"             jsonschema:"where in the file it is, from 0, which apt_repository_set takes"`
+		Index   int64    `json:"index"             jsonschema:"where in the file it is, from 0, which apt_repository_set takes"`
 		Enabled bool     `json:"enabled"`
 		Types   []string `json:"types"             jsonschema:"deb, deb-src"`
 		URIs    []string `json:"uris"`
@@ -431,7 +431,7 @@ func registerSystemTools(r *registry) {
 		}
 		for _, f := range res.Answer.Files {
 			for i, rp := range f.Repositories {
-				out.Repositories = append(out.Repositories, repo{File: f.Path, Index: i, Enabled: rp.Enabled, Types: rp.Types, URIs: rp.URIs, Suites: rp.Suites, Parts: rp.Components, Comment: strings.TrimSpace(rp.Comment)})
+				out.Repositories = append(out.Repositories, repo{File: f.Path, Index: int64(i), Enabled: rp.Enabled, Types: rp.Types, URIs: rp.URIs, Suites: rp.Suites, Parts: rp.Components, Comment: strings.TrimSpace(rp.Comment)})
 			}
 		}
 		for _, s := range res.Answer.StandardRepos {
@@ -490,7 +490,7 @@ func registerSystemTools(r *registry) {
 
 	type repoSetIn struct {
 		File    string `json:"file"              jsonschema:"the file it is in, as apt_repository_list gives it"`
-		Index   int    `json:"index"             jsonschema:"where in the file it is, as apt_repository_list gives it"`
+		Index   int64  `json:"index"             jsonschema:"where in the file it is, as apt_repository_list gives it"`
 		Enabled bool   `json:"enabled"           jsonschema:"true to fetch packages from it, false to leave it be"`
 		DryRun  bool   `json:"dry_run,omitempty" jsonschema:"say what would change, and change nothing"`
 	}
@@ -504,7 +504,7 @@ func registerSystemTools(r *registry) {
 		}
 		var was *pbs.GetNodesByNodeAptRepositoriesAnswerFilesRepositories
 		for _, f := range res.Answer.Files {
-			if f.Path == in.File && in.Index >= 0 && in.Index < len(f.Repositories) {
+			if f.Path == in.File && in.Index >= 0 && in.Index < int64(len(f.Repositories)) {
 				was = &f.Repositories[in.Index]
 			}
 		}

@@ -7,13 +7,13 @@ package pbs
 // Media list entry
 type GetTapeMediaListAnswer struct {
 	// Bytes currently used
-	BytesUsed int `json:"bytes-used,omitempty"`
+	BytesUsed int64 `json:"bytes-used,omitempty"`
 
 	// Catalog status OK
 	Catalog bool `json:"catalog"`
 
 	// Creation time stamp
-	Ctime int `json:"ctime"`
+	Ctime int64 `json:"ctime"`
 
 	// Expired flag
 	Expired bool `json:"expired"`
@@ -25,7 +25,7 @@ type GetTapeMediaListAnswer struct {
 	Location string `json:"location"`
 
 	// MediaSet creation time stamp
-	MediaSetCtime int `json:"media-set-ctime,omitempty"`
+	MediaSetCtime int64 `json:"media-set-ctime,omitempty"`
 
 	// Media set name
 	MediaSetName string `json:"media-set-name,omitempty"`
@@ -37,7 +37,7 @@ type GetTapeMediaListAnswer struct {
 	Pool string `json:"pool,omitempty"`
 
 	// Media set seq_nr
-	SeqNr int `json:"seq-nr,omitempty"`
+	SeqNr int64 `json:"seq-nr,omitempty"`
 
 	// Media status
 	// Media Status

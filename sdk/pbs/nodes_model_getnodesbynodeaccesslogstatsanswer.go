@@ -27,7 +27,7 @@ type GetNodesByNodeAccessLogStatsAnswer struct {
 
 	// The number of lines that failed to parse, of the ones parsed completely. Lines whose first
 	// fields already rule them out do not get parsed further.
-	InvalidLines int `json:"invalid-lines"`
+	InvalidLines int64 `json:"invalid-lines"`
 
 	// The values with the most requests.
 	PathGroups *GetNodesByNodeAccessLogStatsAnswerPathGroups `json:"path-groups"`
@@ -35,10 +35,10 @@ type GetNodesByNodeAccessLogStatsAnswer struct {
 	// The time of the oldest request looked at, matching or not, in seconds since the epoch, as
 	// the first fields of its line tell. Requests are not strictly ordered in the log, so this
 	// does not bound the covered time.
-	SearchedBackTo int `json:"searched-back-to,omitempty"`
+	SearchedBackTo int64 `json:"searched-back-to,omitempty"`
 
 	// The start of the time range, in seconds since the epoch.
-	Since int `json:"since"`
+	Since int64 `json:"since"`
 
 	// The values with the most requests.
 	Statuses *GetNodesByNodeAccessLogStatsAnswerStatuses `json:"statuses"`
@@ -50,7 +50,7 @@ type GetNodesByNodeAccessLogStatsAnswer struct {
 	Total *GetNodesByNodeAccessLogStatsAnswerTotal `json:"total"`
 
 	// The end of the time range, in seconds since the epoch.
-	Until int `json:"until"`
+	Until int64 `json:"until"`
 
 	// The values with the most requests.
 	UserAgents *GetNodesByNodeAccessLogStatsAnswerUserAgents `json:"user-agents,omitempty"`

@@ -7,7 +7,7 @@ package pbs
 // Syslog line with line number.
 type GetNodesByNodeSyslogAnswer struct {
 	// Line number.
-	N int `json:"n"`
+	N int64 `json:"n"`
 
 	// Line text.
 	T string `json:"t"`

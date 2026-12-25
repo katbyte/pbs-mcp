@@ -89,7 +89,7 @@ func TestATapeIsWrittenAndReadBack(t *testing.T) {
 	task("labelling by barcode", barcodes.Answer, err)
 
 	// written to by a backup and by a job
-	backup, err := c.PostTapeBackup(ctx, pbs.PostTapeBackupRequest{Store: testenv.Backups, Pool: pool, Drive: drive, Ns: testenv.Lab, MaxDepth: new(0)})
+	backup, err := c.PostTapeBackup(ctx, pbs.PostTapeBackupRequest{Store: testenv.Backups, Pool: pool, Drive: drive, Ns: testenv.Lab, MaxDepth: new(int64(0))})
 	task("a backup to tape", backup.Answer, err)
 	if _, err := c.PostConfigTapeBackupJob(ctx, pbs.PostConfigTapeBackupJobRequest{Id: job, Store: testenv.Backups, Pool: pool, Drive: drive, Ns: testenv.Lab, Comment: madeBy}); err != nil {
 		t.Fatal(err)

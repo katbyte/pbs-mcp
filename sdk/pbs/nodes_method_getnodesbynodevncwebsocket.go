@@ -25,7 +25,7 @@ func (r GetNodesByNodeVncwebsocketResponse) Answered() bool { return r.Answer !=
 // GetNodesByNodeVncwebsocketOptions holds the query and header parameters of GetNodesByNodeVncwebsocket.
 type GetNodesByNodeVncwebsocketOptions struct {
 	// Terminal port
-	Port *int
+	Port *int64
 
 	// Terminal ticket
 	Vncticket string
@@ -40,7 +40,7 @@ func (o GetNodesByNodeVncwebsocketOptions) ToHeaders() *client.Headers {
 func (o GetNodesByNodeVncwebsocketOptions) ToQuery() *client.QueryParams {
 	out := client.QueryParams{}
 	if o.Port != nil {
-		out.Append("port", strconv.Itoa(*o.Port))
+		out.Append("port", strconv.FormatInt(*o.Port, 10))
 	}
 	if o.Vncticket != "" {
 		out.Append("vncticket", o.Vncticket)

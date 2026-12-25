@@ -5,7 +5,7 @@ package pbs
 // GetAdminDatastoreByStoreRrdAnswer is what a real server was seen to answer, which the document does not say.
 type GetAdminDatastoreByStoreRrdAnswer struct {
 	Available float64 `json:"available,omitempty"`
-	Time      int     `json:"time"`
+	Time      int64   `json:"time"`
 	Total     float64 `json:"total,omitempty"`
 	Used      float64 `json:"used,omitempty"`
 }

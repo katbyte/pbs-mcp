@@ -15,8 +15,8 @@ func TestOperationGetNodesByNodeTasksByUpidLog(t *testing.T) {
 	c, s := newOperationServer(t, 200, "application/json", "[{}]")
 	result, err := c.GetNodesByNodeTasksByUpidLog(t.Context(), "p/node", "p/upid", GetNodesByNodeTasksByUpidLogOptions{
 		Download:   new(true),
-		Limit:      new(7),
-		Start:      new(7),
+		Limit:      new(int64(7)),
+		Start:      new(int64(7)),
 		TestStatus: new(true),
 	})
 	if err != nil {
@@ -40,8 +40,8 @@ func TestOperationGetNodesByNodeTasksByUpidLog(t *testing.T) {
 	c, _ = newOperationServer(t, 200, "application/json", "<html>")
 	result, err = c.GetNodesByNodeTasksByUpidLog(t.Context(), "p/node", "p/upid", GetNodesByNodeTasksByUpidLogOptions{
 		Download:   new(true),
-		Limit:      new(7),
-		Start:      new(7),
+		Limit:      new(int64(7)),
+		Start:      new(int64(7)),
 		TestStatus: new(true),
 	})
 	if err == nil || client.StatusCode(err) != 0 || result.HttpResponse == nil {
@@ -52,8 +52,8 @@ func TestOperationGetNodesByNodeTasksByUpidLog(t *testing.T) {
 	c, _ = newOperationServer(t, 418, "text/plain", "no")
 	result, err = c.GetNodesByNodeTasksByUpidLog(t.Context(), "p/node", "p/upid", GetNodesByNodeTasksByUpidLogOptions{
 		Download:   new(true),
-		Limit:      new(7),
-		Start:      new(7),
+		Limit:      new(int64(7)),
+		Start:      new(int64(7)),
 		TestStatus: new(true),
 	})
 	if client.StatusCode(err) != 418 || result.HttpResponse == nil {

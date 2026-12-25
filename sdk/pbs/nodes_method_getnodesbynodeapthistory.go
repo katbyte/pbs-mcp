@@ -25,16 +25,16 @@ func (r GetNodesByNodeAptHistoryResponse) Answered() bool { return r.Answer != n
 // GetNodesByNodeAptHistoryOptions holds the query and header parameters of GetNodesByNodeAptHistory.
 type GetNodesByNodeAptHistoryOptions struct {
 	// List at most this many entries.
-	Limit *int
+	Limit *int64
 
 	// Only list entries that changed the package with this name.
 	Package string
 
 	// Only list entries that started at or after this Unix epoch.
-	Since *int
+	Since *int64
 
 	// Only list entries that started at or before this Unix epoch.
-	Until *int
+	Until *int64
 }
 
 // ToHeaders returns the header parameters the options set.
@@ -46,16 +46,16 @@ func (o GetNodesByNodeAptHistoryOptions) ToHeaders() *client.Headers {
 func (o GetNodesByNodeAptHistoryOptions) ToQuery() *client.QueryParams {
 	out := client.QueryParams{}
 	if o.Limit != nil {
-		out.Append("limit", strconv.Itoa(*o.Limit))
+		out.Append("limit", strconv.FormatInt(*o.Limit, 10))
 	}
 	if o.Package != "" {
 		out.Append("package", o.Package)
 	}
 	if o.Since != nil {
-		out.Append("since", strconv.Itoa(*o.Since))
+		out.Append("since", strconv.FormatInt(*o.Since, 10))
 	}
 	if o.Until != nil {
-		out.Append("until", strconv.Itoa(*o.Until))
+		out.Append("until", strconv.FormatInt(*o.Until, 10))
 	}
 	return &out
 }

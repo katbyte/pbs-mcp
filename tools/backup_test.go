@@ -92,6 +92,22 @@ func TestBackupSnapshotListSaysWhatEachBackupIs(t *testing.T) {
 	}
 }
 
+// A backup the server gives no size for answers none, rather than a size of nothing.
+func TestABackupWithNoSizeSaysNone(t *testing.T) {
+	t.Parallel()
+
+	srv := pbstest.New(t)
+	srv.Answer(snapshotsCall, `[{"backup-type":"vm","backup-id":"100","backup-time":1797720242,"protected":false,"size":4194304,"files":[]},{"backup-type":"vm","backup-id":"100","backup-time":1797000000,"protected":false,"files":[]}]`)
+	rows := acctest.Rows(t, session(t, srv, Options{}).Call(t, "backup_snapshot_list", map[string]any{"datastore": "backups"})["backups"], "backups")
+
+	if len(rows) != 2 || acctest.Num(t, rows[0]["size_bytes"], "size_bytes") != 4194304 {
+		t.Fatalf("backups = %v", rows)
+	}
+	if size, said := rows[1]["size_bytes"]; said {
+		t.Errorf("a backup with no size says %v", size)
+	}
+}
+
 // backup_snapshot_protect sends the backup by its name and the server's time, reads it back, and changes nothing on a dry run or when it is already
 // as asked.
 func TestBackupSnapshotProtectProtectsOneBackup(t *testing.T) {

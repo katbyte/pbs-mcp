@@ -13,5 +13,5 @@ type GetAdminDatastoreByStoreSnapshotsAnswerFiles struct {
 	Filename string `json:"filename"`
 
 	// Archive size (from backup manifest).
-	Size int `json:"size,omitempty"`
+	Size int64 `json:"size,omitempty"`
 }

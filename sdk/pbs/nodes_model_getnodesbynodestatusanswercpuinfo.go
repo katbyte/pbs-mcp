@@ -7,11 +7,11 @@ package pbs
 // Information about the CPU
 type GetNodesByNodeStatusAnswerCpuinfo struct {
 	// The number of CPU cores (incl. threads)
-	Cpus int `json:"cpus"`
+	Cpus int64 `json:"cpus"`
 
 	// The CPU model
 	Model string `json:"model"`
 
 	// The number of CPU sockets
-	Sockets int `json:"sockets"`
+	Sockets int64 `json:"sockets"`
 }

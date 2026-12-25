@@ -15,7 +15,7 @@ func TestOperationDeleteAdminDatastoreByStoreSnapshots(t *testing.T) {
 	c, s := newOperationServer(t, 200, "", "")
 	result, err := c.DeleteAdminDatastoreByStoreSnapshots(t.Context(), "p/store", DeleteAdminDatastoreByStoreSnapshotsOptions{
 		BackupId:   "v-BackupId",
-		BackupTime: new(7),
+		BackupTime: new(int64(7)),
 		BackupType: "v-BackupType",
 		Ns:         "v-Ns",
 	})
@@ -37,7 +37,7 @@ func TestOperationDeleteAdminDatastoreByStoreSnapshots(t *testing.T) {
 	c, _ = newOperationServer(t, 418, "text/plain", "no")
 	result, err = c.DeleteAdminDatastoreByStoreSnapshots(t.Context(), "p/store", DeleteAdminDatastoreByStoreSnapshotsOptions{
 		BackupId:   "v-BackupId",
-		BackupTime: new(7),
+		BackupTime: new(int64(7)),
 		BackupType: "v-BackupType",
 		Ns:         "v-Ns",
 	})

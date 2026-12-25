@@ -10,34 +10,34 @@ type GetStatusDatastoreUsageAnswerGcStatus struct {
 	CacheStats *GetStatusDatastoreUsageAnswerGcStatusCacheStats `json:"cache-stats,omitempty"`
 
 	// Bytes used on disk.
-	DiskBytes int `json:"disk-bytes"`
+	DiskBytes int64 `json:"disk-bytes"`
 
 	// Chunks used on disk.
-	DiskChunks int `json:"disk-chunks"`
+	DiskChunks int64 `json:"disk-chunks"`
 
 	// Sum of bytes referred by index files.
-	IndexDataBytes int `json:"index-data-bytes"`
+	IndexDataBytes int64 `json:"index-data-bytes"`
 
 	// Number of processed index files.
-	IndexFileCount int `json:"index-file-count"`
+	IndexFileCount int64 `json:"index-file-count"`
 
 	// Sum of pending bytes (pending removal - kept for safety).
-	PendingBytes int `json:"pending-bytes"`
+	PendingBytes int64 `json:"pending-bytes"`
 
 	// Number of pending chunks (pending removal - kept for safety).
-	PendingChunks int `json:"pending-chunks"`
+	PendingChunks int64 `json:"pending-chunks"`
 
 	// Number of chunks marked as .bad by verify that have been removed by GC.
-	RemovedBad int `json:"removed-bad"`
+	RemovedBad int64 `json:"removed-bad"`
 
 	// Sum of removed bytes.
-	RemovedBytes int `json:"removed-bytes"`
+	RemovedBytes int64 `json:"removed-bytes"`
 
 	// Number of removed chunks.
-	RemovedChunks int `json:"removed-chunks"`
+	RemovedChunks int64 `json:"removed-chunks"`
 
 	// Number of chunks still marked as .bad after garbage collection.
-	StillBad int `json:"still-bad"`
+	StillBad int64 `json:"still-bad"`
 
 	// Unique Process/Task Identifier
 	Upid string `json:"upid,omitempty"`

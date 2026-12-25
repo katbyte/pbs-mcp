@@ -11,7 +11,7 @@ type PostNodesByNodeAptRepositoriesRequest struct {
 	Enabled *bool `json:"enabled,omitempty"`
 
 	// Index within the file (starting from 0).
-	Index int `json:"index"`
+	Index int64 `json:"index"`
 
 	// Path to the containing file.
 	Path string `json:"path"`

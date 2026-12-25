@@ -7,11 +7,11 @@ package pbs
 // A part of a log file that statistics counted all lines of.
 type GetNodesByNodeAccessLogStatsAnswerCovered struct {
 	// Where the part ends, as offset in the uncompressed data.
-	End int `json:"end"`
+	End int64 `json:"end"`
 
 	// The name of the file.
 	File string `json:"file"`
 
 	// Where the part starts, as offset in the uncompressed data.
-	Start int `json:"start"`
+	Start int64 `json:"start"`
 }

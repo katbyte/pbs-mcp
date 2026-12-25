@@ -7,7 +7,7 @@ package pbs
 // A TFA entry for a user.
 type GetAccessTfaByUseridAnswer struct {
 	// Creation time of this entry as unix epoch.
-	Created int `json:"created"`
+	Created int64 `json:"created"`
 
 	// User chosen description for this entry.
 	Description string `json:"description"`

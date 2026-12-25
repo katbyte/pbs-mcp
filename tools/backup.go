@@ -53,7 +53,7 @@ type snapshot struct {
 	BackupType string   `json:"backup_type"`
 	BackupID   string   `json:"backup_id"`
 	BackupTime string   `json:"backup_time"           jsonschema:"when it was taken, in RFC 3339: with its group, what names it"`
-	SizeBytes  int      `json:"size_bytes"            jsonschema:"how much it holds, in bytes, before what it shares with other backups is counted once"`
+	SizeBytes  int64    `json:"size_bytes,omitempty"  jsonschema:"how much it holds, in bytes, before what it shares with other backups is counted once; absent when the server does not say, as for a backup still being taken"`
 	Protected  bool     `json:"protected"             jsonschema:"kept from every prune, and from being removed until it is unprotected"`
 	Verified   string   `json:"verified,omitempty"    jsonschema:"ok or failed, as the last verify found it; absent when none has"`
 	VerifyUPID string   `json:"verify_upid,omitempty" jsonschema:"the task that last verified it"`
@@ -101,7 +101,7 @@ type backupGroup struct {
 	Namespace  string   `json:"namespace,omitempty"`
 	BackupType string   `json:"backup_type"`
 	BackupID   string   `json:"backup_id"`
-	Backups    int      `json:"backups"             jsonschema:"how many backups it holds"`
+	Backups    int64    `json:"backups"             jsonschema:"how many backups it holds"`
 	LastBackup string   `json:"last_backup"         jsonschema:"when its newest was taken, in RFC 3339"`
 	Owner      string   `json:"owner,omitempty"     jsonschema:"the user or token that made it, which alone may add to it"`
 	Comment    string   `json:"comment,omitempty"   jsonschema:"its note, as whoever wrote it wrote: often what the guest is"`

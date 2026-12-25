@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Breaking
+
+- **The SDK's whole numbers are `int64`.** Code holding one in an `int` needs changing.
+
+### Fixed
+
+- **The 386 and arm builds read big numbers.** A datastore, disk or memory over 2 GB no longer fails.
+- **A backup with no size no longer says it holds nothing.** `backup_snapshot_list` leaves the size out when the server gives none.
+
 ## 0.1.0 (2026-12-24)
 
 ### Added

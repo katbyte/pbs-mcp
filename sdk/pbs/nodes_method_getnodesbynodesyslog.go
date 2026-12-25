@@ -25,7 +25,7 @@ func (r GetNodesByNodeSyslogResponse) Answered() bool { return r.Answer != nil }
 // GetNodesByNodeSyslogOptions holds the query and header parameters of GetNodesByNodeSyslog.
 type GetNodesByNodeSyslogOptions struct {
 	// Max. number of lines.
-	Limit *int
+	Limit *int64
 
 	// Service ID.
 	Service string
@@ -34,7 +34,7 @@ type GetNodesByNodeSyslogOptions struct {
 	Since string
 
 	// Start line number.
-	Start *int
+	Start *int64
 
 	// Display all log until this date-time string.
 	Until string
@@ -49,7 +49,7 @@ func (o GetNodesByNodeSyslogOptions) ToHeaders() *client.Headers {
 func (o GetNodesByNodeSyslogOptions) ToQuery() *client.QueryParams {
 	out := client.QueryParams{}
 	if o.Limit != nil {
-		out.Append("limit", strconv.Itoa(*o.Limit))
+		out.Append("limit", strconv.FormatInt(*o.Limit, 10))
 	}
 	if o.Service != "" {
 		out.Append("service", o.Service)
@@ -58,7 +58,7 @@ func (o GetNodesByNodeSyslogOptions) ToQuery() *client.QueryParams {
 		out.Append("since", o.Since)
 	}
 	if o.Start != nil {
-		out.Append("start", strconv.Itoa(*o.Start))
+		out.Append("start", strconv.FormatInt(*o.Start, 10))
 	}
 	if o.Until != "" {
 		out.Append("until", o.Until)

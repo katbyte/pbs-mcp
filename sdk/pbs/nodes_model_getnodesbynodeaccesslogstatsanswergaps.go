@@ -7,7 +7,7 @@ package pbs
 // A part of a log file a query skipped.
 type GetNodesByNodeAccessLogStatsAnswerGaps struct {
 	// Where the skipped part ends, missing if at the end of a compressed copy of unknown size.
-	End int `json:"end,omitempty"`
+	End int64 `json:"end,omitempty"`
 
 	// The name of the file.
 	File string `json:"file"`
@@ -16,5 +16,5 @@ type GetNodesByNodeAccessLogStatsAnswerGaps struct {
 	Reason string `json:"reason"`
 
 	// Where the skipped part starts, as offset in the uncompressed data.
-	Start int `json:"start"`
+	Start int64 `json:"start"`
 }

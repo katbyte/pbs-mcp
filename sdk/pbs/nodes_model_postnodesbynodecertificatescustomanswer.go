@@ -16,16 +16,16 @@ type PostNodesByNodeCertificatesCustomAnswer struct {
 	Issuer string `json:"issuer"`
 
 	// Certificate's notAfter timestamp (UNIX epoch).
-	Notafter int `json:"notafter,omitempty"`
+	Notafter int64 `json:"notafter,omitempty"`
 
 	// Certificate's notBefore timestamp (UNIX epoch).
-	Notbefore int `json:"notbefore,omitempty"`
+	Notbefore int64 `json:"notbefore,omitempty"`
 
 	// Certificate in PEM format.
 	Pem string `json:"pem,omitempty"`
 
 	// Certificate's public key size if available.
-	PublicKeyBits int `json:"public-key-bits,omitempty"`
+	PublicKeyBits int64 `json:"public-key-bits,omitempty"`
 
 	// Certificate's public key algorithm.
 	PublicKeyType string `json:"public-key-type"`

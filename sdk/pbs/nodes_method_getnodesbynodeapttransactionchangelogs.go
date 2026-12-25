@@ -24,10 +24,10 @@ func (r GetNodesByNodeAptTransactionChangelogsResponse) Answered() bool { return
 // GetNodesByNodeAptTransactionChangelogsOptions holds the query and header parameters of GetNodesByNodeAptTransactionChangelogs.
 type GetNodesByNodeAptTransactionChangelogsOptions struct {
 	// Start index of the transaction, as listed in the APT history.
-	StartIndex *int
+	StartIndex *int64
 
 	// Start time of the transaction, as listed in the APT history.
-	StartTime *int
+	StartTime *int64
 }
 
 // ToHeaders returns the header parameters the options set.
@@ -39,10 +39,10 @@ func (o GetNodesByNodeAptTransactionChangelogsOptions) ToHeaders() *client.Heade
 func (o GetNodesByNodeAptTransactionChangelogsOptions) ToQuery() *client.QueryParams {
 	out := client.QueryParams{}
 	if o.StartIndex != nil {
-		out.Append("start-index", strconv.Itoa(*o.StartIndex))
+		out.Append("start-index", strconv.FormatInt(*o.StartIndex, 10))
 	}
 	if o.StartTime != nil {
-		out.Append("start-time", strconv.Itoa(*o.StartTime))
+		out.Append("start-time", strconv.FormatInt(*o.StartTime, 10))
 	}
 	return &out
 }

@@ -16,7 +16,7 @@ func TestOperationGetAdminDatastoreByStoreCatalog(t *testing.T) {
 	result, err := c.GetAdminDatastoreByStoreCatalog(t.Context(), "p/store", GetAdminDatastoreByStoreCatalogOptions{
 		ArchiveName: "v-ArchiveName",
 		BackupId:    "v-BackupId",
-		BackupTime:  new(7),
+		BackupTime:  new(int64(7)),
 		BackupType:  "v-BackupType",
 		Filepath:    "v-Filepath",
 		Ns:          "v-Ns",
@@ -45,7 +45,7 @@ func TestOperationGetAdminDatastoreByStoreCatalog(t *testing.T) {
 	result, err = c.GetAdminDatastoreByStoreCatalog(t.Context(), "p/store", GetAdminDatastoreByStoreCatalogOptions{
 		ArchiveName: "v-ArchiveName",
 		BackupId:    "v-BackupId",
-		BackupTime:  new(7),
+		BackupTime:  new(int64(7)),
 		BackupType:  "v-BackupType",
 		Filepath:    "v-Filepath",
 		Ns:          "v-Ns",
@@ -59,7 +59,7 @@ func TestOperationGetAdminDatastoreByStoreCatalog(t *testing.T) {
 	result, err = c.GetAdminDatastoreByStoreCatalog(t.Context(), "p/store", GetAdminDatastoreByStoreCatalogOptions{
 		ArchiveName: "v-ArchiveName",
 		BackupId:    "v-BackupId",
-		BackupTime:  new(7),
+		BackupTime:  new(int64(7)),
 		BackupType:  "v-BackupType",
 		Filepath:    "v-Filepath",
 		Ns:          "v-Ns",

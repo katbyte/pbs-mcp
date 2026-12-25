@@ -104,7 +104,7 @@ func (c Client) ReadTaskLog(ctx context.Context, upid string, from, limit int) (
 	}
 
 	// the server reads a start of 0 as the first line, numbered 1
-	res, err := c.GetNodesByNodeTasksByUpidLog(client.KeepAnswers(ctx), Node, upid, GetNodesByNodeTasksByUpidLogOptions{Start: &from, Limit: &limit})
+	res, err := c.GetNodesByNodeTasksByUpidLog(client.KeepAnswers(ctx), Node, upid, GetNodesByNodeTasksByUpidLogOptions{Start: new(int64(from)), Limit: new(int64(limit))})
 	if err != nil {
 		return TaskLog{}, err
 	}

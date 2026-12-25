@@ -7,23 +7,23 @@ package pbs
 // Statistics specific to the S3 backend
 type GetAdminDatastoreByStoreStatusAnswerS3Statistics struct {
 	// Delete requests
-	Delete int `json:"delete"`
+	Delete int64 `json:"delete"`
 
 	// Total downloaded (bytes).
-	Downloaded int `json:"downloaded"`
+	Downloaded int64 `json:"downloaded"`
 
 	// Get requests
-	Get int `json:"get"`
+	Get int64 `json:"get"`
 
 	// Head requests
-	Head int `json:"head"`
+	Head int64 `json:"head"`
 
 	// Post requests
-	Post int `json:"post"`
+	Post int64 `json:"post"`
 
 	// Put requests
-	Put int `json:"put"`
+	Put int64 `json:"put"`
 
 	// Total uploaded (bytes).
-	Uploaded int `json:"uploaded"`
+	Uploaded int64 `json:"uploaded"`
 }

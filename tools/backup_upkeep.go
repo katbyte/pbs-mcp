@@ -56,12 +56,12 @@ func (r *registry) groupThere(ctx context.Context, in groupNamed) (backupGroup, 
 
 // keepRules are how many backups a prune keeps, of each kind; a backup any rule keeps is kept.
 type keepRules struct {
-	KeepLast    int `json:"keep_last,omitempty"    jsonschema:"keep this many of the newest"`
-	KeepHourly  int `json:"keep_hourly,omitempty"  jsonschema:"keep the newest of each of this many hours"`
-	KeepDaily   int `json:"keep_daily,omitempty"   jsonschema:"keep the newest of each of this many days"`
-	KeepWeekly  int `json:"keep_weekly,omitempty"  jsonschema:"keep the newest of each of this many weeks"`
-	KeepMonthly int `json:"keep_monthly,omitempty" jsonschema:"keep the newest of each of this many months"`
-	KeepYearly  int `json:"keep_yearly,omitempty"  jsonschema:"keep the newest of each of this many years"`
+	KeepLast    int64 `json:"keep_last,omitempty"    jsonschema:"keep this many of the newest"`
+	KeepHourly  int64 `json:"keep_hourly,omitempty"  jsonschema:"keep the newest of each of this many hours"`
+	KeepDaily   int64 `json:"keep_daily,omitempty"   jsonschema:"keep the newest of each of this many days"`
+	KeepWeekly  int64 `json:"keep_weekly,omitempty"  jsonschema:"keep the newest of each of this many weeks"`
+	KeepMonthly int64 `json:"keep_monthly,omitempty" jsonschema:"keep the newest of each of this many months"`
+	KeepYearly  int64 `json:"keep_yearly,omitempty"  jsonschema:"keep the newest of each of this many years"`
 }
 
 // checked refuses a prune with no rule, which would keep every backup and so do nothing.
@@ -77,7 +77,7 @@ func (k keepRules) checked() error {
 func (k keepRules) String() string {
 	var out []string
 	for _, rule := range []struct {
-		n    int
+		n    int64
 		what string
 	}{{k.KeepLast, "the last %d"}, {k.KeepHourly, "%d hourly"}, {k.KeepDaily, "%d daily"}, {k.KeepWeekly, "%d weekly"}, {k.KeepMonthly, "%d monthly"}, {k.KeepYearly, "%d yearly"}} {
 		if rule.n > 0 {
@@ -179,8 +179,8 @@ func registerBackupUpkeep(r *registry) {
 	}
 	type backupGroupDeleteOut struct {
 		removal
-		RemovedBackups int `json:"removed_backups,omitempty" jsonschema:"how many backups went"`
-		KeptProtected  int `json:"kept_protected,omitempty"  jsonschema:"how many protected backups were left, which keep the group"`
+		RemovedBackups int64 `json:"removed_backups,omitempty" jsonschema:"how many backups went"`
+		KeptProtected  int64 `json:"kept_protected,omitempty"  jsonschema:"how many protected backups were left, which keep the group"`
 	}
 	add(r, deleteTool, &mcp.Tool{
 		Name:        "backup_group_delete",
@@ -230,7 +230,7 @@ func registerBackupUpkeep(r *registry) {
 		groupNamed
 		BackupTime string `json:"backup_time,omitempty" jsonschema:"when the backup was taken, in RFC 3339, as backup_snapshot_list gives it: that backup's notes; the group's without it"`
 	}
-	notesOf := func(in notesIn) (string, *int, error) {
+	notesOf := func(in notesIn) (string, *int64, error) {
 		if err := in.checked(); err != nil {
 			return "", nil, err
 		}
@@ -244,7 +244,7 @@ func registerBackupUpkeep(r *registry) {
 
 		return snapshotIn{whereIn: in.whereIn, BackupType: in.BackupType, BackupID: in.BackupID, BackupTime: in.BackupTime}.String(), &taken, nil
 	}
-	readNotes := func(ctx context.Context, in notesIn, taken *int) (string, error) {
+	readNotes := func(ctx context.Context, in notesIn, taken *int64) (string, error) {
 		if taken == nil {
 			res, err := r.pbs.GetAdminDatastoreByStoreGroupNotes(ctx, in.Datastore, pbs.GetAdminDatastoreByStoreGroupNotesOptions{Ns: in.Namespace, BackupType: in.BackupType, BackupId: in.BackupID})
 			if err != nil || res.Answer == nil {
@@ -337,7 +337,7 @@ func registerBackupUpkeep(r *registry) {
 	}
 	type snapshotFile struct {
 		Name      string `json:"name"       jsonschema:"its name"`
-		SizeBytes int    `json:"size_bytes" jsonschema:"its size, in bytes, as stored"`
+		SizeBytes int64  `json:"size_bytes" jsonschema:"its size, in bytes, as stored"`
 		CryptMode string `json:"crypt_mode" jsonschema:"none; encrypt, when it cannot be read without the client's key; or sign-only"`
 	}
 	type catalogEntry struct {
@@ -401,9 +401,9 @@ func registerBackupUpkeep(r *registry) {
 		whereIn
 		groupIn
 		keepRules
-		MaxDepth *int `json:"max_depth,omitempty" jsonschema:"for a whole datastore or namespace, how many levels of namespaces under it to prune too: 0 for none; every level unless given"`
-		Confirm  bool `json:"confirm,omitempty"   jsonschema:"remove the backups the rules do not keep: without this nothing is removed, and the answer says what would go"`
-		Wait     int  `json:"wait,omitempty"      jsonschema:"for a whole datastore or namespace, seconds to wait for it to finish, 120 unless given and 600 at most; less than 0 answers once it has started"`
+		MaxDepth *int64 `json:"max_depth,omitempty" jsonschema:"for a whole datastore or namespace, how many levels of namespaces under it to prune too: 0 for none; every level unless given"`
+		Confirm  bool   `json:"confirm,omitempty"   jsonschema:"remove the backups the rules do not keep: without this nothing is removed, and the answer says what would go"`
+		Wait     int    `json:"wait,omitempty"      jsonschema:"for a whole datastore or namespace, seconds to wait for it to finish, 120 unless given and 600 at most; less than 0 answers once it has started"`
 	}
 	type pruned struct {
 		BackupType string `json:"backup_type"`
@@ -486,8 +486,8 @@ func registerBackupUpkeep(r *registry) {
 		groupIn
 		BackupTime        string `json:"backup_time,omitempty"         jsonschema:"one backup of the group alone, by when it was taken, in RFC 3339"`
 		SkipVerified      bool   `json:"skip_verified,omitempty"       jsonschema:"leave out backups a verify found sound, unless outdated_after_days has passed since"`
-		OutdatedAfterDays int    `json:"outdated_after_days,omitempty" jsonschema:"with skip_verified, verify again a backup last verified this many days ago or more"`
-		MaxDepth          *int   `json:"max_depth,omitempty"           jsonschema:"for a whole datastore or namespace, how many levels of namespaces under it to verify too: 0 for none; every level unless given"`
+		OutdatedAfterDays int64  `json:"outdated_after_days,omitempty" jsonschema:"with skip_verified, verify again a backup last verified this many days ago or more"`
+		MaxDepth          *int64 `json:"max_depth,omitempty"           jsonschema:"for a whole datastore or namespace, how many levels of namespaces under it to verify too: 0 for none; every level unless given"`
 		Wait              int    `json:"wait,omitempty"                jsonschema:"seconds to wait for it to finish, 120 unless given and 600 at most; less than 0 answers once it has started"`
 	}
 	add(r, writeTool, &mcp.Tool{
@@ -549,8 +549,8 @@ func registerBackupUpkeep(r *registry) {
 		RemoteNamespace string   `json:"remote_namespace,omitempty" jsonschema:"the namespace in it; its top level unless given"`
 		Groups          []string `json:"groups,omitempty"           jsonschema:"which groups alone to copy: type:vm, group:vm/100, or regex: and a pattern; every group without it"`
 		RemoveVanished  bool     `json:"remove_vanished,omitempty"  jsonschema:"remove from the copy the backups the source no longer has"`
-		TransferLast    int      `json:"transfer_last,omitempty"    jsonschema:"copy only this many of each group's newest backups"`
-		MaxDepth        *int     `json:"max_depth,omitempty"        jsonschema:"how many levels of namespaces under it to copy too: 0 for none; every level unless given"`
+		TransferLast    int64    `json:"transfer_last,omitempty"    jsonschema:"copy only this many of each group's newest backups"`
+		MaxDepth        *int64   `json:"max_depth,omitempty"        jsonschema:"how many levels of namespaces under it to copy too: 0 for none; every level unless given"`
 		Keys            []string `json:"keys,omitempty"             jsonschema:"on a push, the one key to encrypt what goes out with; on a pull, the keys to decrypt what comes in with: each as encryption_key_list names it"`
 		VerifiedOnly    bool     `json:"verified_only,omitempty"    jsonschema:"copy only backups that passed their last verify"`
 		EncryptedOnly   bool     `json:"encrypted_only,omitempty"   jsonschema:"copy only backups that are encrypted"`

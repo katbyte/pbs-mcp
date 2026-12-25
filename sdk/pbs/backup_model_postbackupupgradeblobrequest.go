@@ -5,7 +5,7 @@ package pbs
 // PostBackupUpgradeBlobRequest is an object the document declares inline.
 type PostBackupUpgradeBlobRequest struct {
 	// Encoded blob size.
-	EncodedSize int `json:"encoded-size"`
+	EncodedSize int64 `json:"encoded-size"`
 
 	// Backup archive name.
 	FileName string `json:"file-name"`

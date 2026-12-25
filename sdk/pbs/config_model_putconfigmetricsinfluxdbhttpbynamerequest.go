@@ -20,7 +20,7 @@ type PutConfigMetricsInfluxdbHttpByNameRequest struct {
 	Enable *bool `json:"enable,omitempty"`
 
 	// The (optional) maximum body size
-	MaxBodySize int `json:"max-body-size,omitempty"`
+	MaxBodySize int64 `json:"max-body-size,omitempty"`
 
 	// InfluxDB Organization.
 	Organization string `json:"organization,omitempty"`

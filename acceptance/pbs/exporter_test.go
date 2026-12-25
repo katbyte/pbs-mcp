@@ -107,7 +107,7 @@ func TestExporterNamespacesAndSnapshots(t *testing.T) {
 	if s.Verification == nil || s.Verification.State != "ok" {
 		t.Errorf("the backup in %s was verified, and its verification read as %+v", testenv.Lab, s.Verification)
 	}
-	if age := time.Since(time.Unix(int64(s.BackupTime), 0)); age < 71*time.Hour || age > 30*24*time.Hour {
+	if age := time.Since(time.Unix(s.BackupTime, 0)); age < 71*time.Hour || age > 30*24*time.Hour {
 		t.Errorf("the backup in %s was taken 3 days before the server was made, and its time reads as %s ago", testenv.Lab, age)
 	}
 
@@ -193,8 +193,7 @@ func TestExporterTasks(t *testing.T) {
 	t.Parallel()
 
 	c := reader(t)
-	since, all := int(time.Now().Add(-30*24*time.Hour).Unix()), 0
-	tasks, err := c.GetNodesByNodeTasks(t.Context(), pbs.Node, pbs.GetNodesByNodeTasksOptions{Since: &since, Limit: &all})
+	tasks, err := c.GetNodesByNodeTasks(t.Context(), pbs.Node, pbs.GetNodesByNodeTasksOptions{Since: new(time.Now().Add(-30 * 24 * time.Hour).Unix()), Limit: new(int64(0))})
 	if err != nil {
 		t.Fatal(err)
 	}

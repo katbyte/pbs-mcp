@@ -8,7 +8,7 @@ import (
 func TestParseTimeTakesWhatTheAnswersGive(t *testing.T) {
 	t.Parallel()
 
-	for in, want := range map[string]int{"2026-12-19T22:44:02Z": 1797720242, "2026-12-19T23:44:02+01:00": 1797720242, "1797720242": 1797720242} {
+	for in, want := range map[string]int64{"2026-12-19T22:44:02Z": 1797720242, "2026-12-19T23:44:02+01:00": 1797720242, "1797720242": 1797720242} {
 		if got, err := parseTime("backup_time", in); err != nil || got != want {
 			t.Errorf("parseTime(%q) = %d, %v; want %d", in, got, err, want)
 		}
@@ -78,7 +78,7 @@ func TestCompareIDsOrdersGuestsByNumber(t *testing.T) {
 func TestJobsAreSaidInWords(t *testing.T) {
 	t.Parallel()
 
-	zero, two := 0, 2
+	zero, two := int64(0), int64(2)
 	for _, c := range []struct{ got, want string }{
 		{reach("backups", "", nil), "backups and every namespace under it"},
 		{reach("backups", "lab", &zero), "backups, namespace lab alone"},

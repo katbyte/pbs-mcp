@@ -118,7 +118,7 @@ func TestTheServerIsLookedAfter(t *testing.T) {
 }
 
 // testSource is where the test packages' source is written: its file, and its place in it.
-func testSource(t *testing.T, c *pbs.Client) (path string, index int) {
+func testSource(t *testing.T, c *pbs.Client) (path string, index int64) {
 	t.Helper()
 
 	repos, err := c.GetNodesByNodeAptRepositories(t.Context(), pbs.Node)
@@ -128,7 +128,7 @@ func testSource(t *testing.T, c *pbs.Client) (path string, index int) {
 	for _, f := range repos.Answer.Files {
 		for i, r := range f.Repositories {
 			if slices.Contains(r.Components, "pbstest") || slices.Contains(r.Components, "pbs-test") {
-				return f.Path, i
+				return f.Path, int64(i)
 			}
 		}
 	}

@@ -13,7 +13,7 @@ type GetTapeDriveAnswer struct {
 	Changer string `json:"changer,omitempty"`
 
 	// Associated changer drive number (requires option changer)
-	ChangerDrivenum int `json:"changer-drivenum,omitempty"`
+	ChangerDrivenum int64 `json:"changer-drivenum,omitempty"`
 
 	// Model (autodetected)
 	Model string `json:"model,omitempty"`

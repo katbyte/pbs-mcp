@@ -154,7 +154,7 @@
           "Description": "Backup time (Unix epoch.)",
           "Required": true,
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -313,7 +313,7 @@
           "Description": "Backup time (Unix epoch.)",
           "Required": true,
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -392,7 +392,7 @@
           "Description": "Backup time (Unix epoch.)",
           "Required": true,
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -467,7 +467,7 @@
           "Description": "Backup time (Unix epoch.)",
           "Required": true,
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -542,7 +542,7 @@
           "Description": "Backup time (Unix epoch.)",
           "Required": true,
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -719,7 +719,7 @@
           "In": "Query",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -778,7 +778,7 @@
           "Description": "Backup time (Unix epoch.)",
           "Required": true,
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -843,7 +843,7 @@
           "Description": "Backup time (Unix epoch.)",
           "Required": true,
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -917,7 +917,7 @@
           "Description": "Backup time (Unix epoch.)",
           "Required": true,
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1705,7 +1705,7 @@
           "In": "Query",
           "Required": true,
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1999,7 +1999,7 @@
           "JsonName": "protected-snapshots",
           "Description": "Number of entities",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2008,7 +2008,7 @@
           "JsonName": "removed-groups",
           "Description": "Number of entities",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2017,7 +2017,7 @@
           "JsonName": "removed-snapshots",
           "Description": "Number of entities",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         }
@@ -2032,7 +2032,7 @@
           "JsonName": "protected-snapshots",
           "Description": "The protected backups left in place, which keep the namespace.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -2040,7 +2040,7 @@
           "JsonName": "removed-groups",
           "Description": "The backup groups removed.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -2048,7 +2048,7 @@
           "JsonName": "removed-snapshots",
           "Description": "The backups removed.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -2123,7 +2123,7 @@
           "Name": "Read",
           "JsonName": "read",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2131,7 +2131,7 @@
           "Name": "Write",
           "JsonName": "write",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         }
@@ -2175,14 +2175,14 @@
           "Name": "Mtime",
           "JsonName": "mtime",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
           "Name": "Size",
           "JsonName": "size",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -2230,7 +2230,7 @@
           "JsonName": "size",
           "Description": "Archive size (from backup manifest).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -2253,7 +2253,7 @@
           "JsonName": "disk-bytes",
           "Description": "Bytes used on disk.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2262,7 +2262,7 @@
           "JsonName": "disk-chunks",
           "Description": "Chunks used on disk.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2271,7 +2271,7 @@
           "JsonName": "duration",
           "Description": "Duration of last gc run",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -2279,7 +2279,7 @@
           "JsonName": "index-data-bytes",
           "Description": "Sum of bytes referred by index files.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2288,7 +2288,7 @@
           "JsonName": "index-file-count",
           "Description": "Number of processed index files.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2297,7 +2297,7 @@
           "JsonName": "last-run-endtime",
           "Description": "Endtime of the last gc run",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -2313,7 +2313,7 @@
           "JsonName": "next-run",
           "Description": "Time of the next gc run",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -2321,7 +2321,7 @@
           "JsonName": "pending-bytes",
           "Description": "Sum of pending bytes (pending removal - kept for safety).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2330,7 +2330,7 @@
           "JsonName": "pending-chunks",
           "Description": "Number of pending chunks (pending removal - kept for safety).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2339,7 +2339,7 @@
           "JsonName": "removed-bad",
           "Description": "Number of chunks marked as .bad by verify that have been removed by GC.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2348,7 +2348,7 @@
           "JsonName": "removed-bytes",
           "Description": "Sum of removed bytes.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2357,7 +2357,7 @@
           "JsonName": "removed-chunks",
           "Description": "Number of removed chunks.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2374,7 +2374,7 @@
           "JsonName": "still-bad",
           "Description": "Number of chunks still marked as .bad after garbage collection.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2406,7 +2406,7 @@
           "JsonName": "hits",
           "Description": "Number of atime update cache hits",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2415,7 +2415,7 @@
           "JsonName": "misses",
           "Description": "Number of atime update cache misses",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         }
@@ -2430,7 +2430,7 @@
           "JsonName": "backup-count",
           "Description": "Number of contained snapshots",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2477,7 +2477,7 @@
           "JsonName": "last-backup",
           "Description": "Backup time (Unix epoch.)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2528,7 +2528,7 @@
           "Name": "Time",
           "JsonName": "time",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2567,7 +2567,7 @@
           "JsonName": "backup-time",
           "Description": "Backup time (Unix epoch.)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2631,7 +2631,7 @@
           "JsonName": "size",
           "Description": "Overall snapshot size (sum of all archive sizes).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -2671,7 +2671,7 @@
           "JsonName": "size",
           "Description": "Archive size (from backup manifest).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -2709,7 +2709,7 @@
           "JsonName": "avail",
           "Description": "Available space (bytes).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2754,7 +2754,7 @@
           "JsonName": "total",
           "Description": "Total space (bytes).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2763,7 +2763,7 @@
           "JsonName": "used",
           "Description": "Used space (bytes).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         }
@@ -2820,7 +2820,7 @@
           "JsonName": "groups",
           "Description": "The number of groups of the type.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2829,7 +2829,7 @@
           "JsonName": "snapshots",
           "Description": "The number of snapshots of the type.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         }
@@ -2844,7 +2844,7 @@
           "JsonName": "groups",
           "Description": "The number of groups of the type.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2853,7 +2853,7 @@
           "JsonName": "snapshots",
           "Description": "The number of snapshots of the type.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         }
@@ -2868,7 +2868,7 @@
           "JsonName": "groups",
           "Description": "The number of groups of the type.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2877,7 +2877,7 @@
           "JsonName": "snapshots",
           "Description": "The number of snapshots of the type.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         }
@@ -2892,7 +2892,7 @@
           "JsonName": "groups",
           "Description": "The number of groups of the type.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2901,7 +2901,7 @@
           "JsonName": "snapshots",
           "Description": "The number of snapshots of the type.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         }
@@ -2925,7 +2925,7 @@
           "JsonName": "disk-bytes",
           "Description": "Bytes used on disk.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2934,7 +2934,7 @@
           "JsonName": "disk-chunks",
           "Description": "Chunks used on disk.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2943,7 +2943,7 @@
           "JsonName": "index-data-bytes",
           "Description": "Sum of bytes referred by index files.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2952,7 +2952,7 @@
           "JsonName": "index-file-count",
           "Description": "Number of processed index files.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2961,7 +2961,7 @@
           "JsonName": "pending-bytes",
           "Description": "Sum of pending bytes (pending removal - kept for safety).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2970,7 +2970,7 @@
           "JsonName": "pending-chunks",
           "Description": "Number of pending chunks (pending removal - kept for safety).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2979,7 +2979,7 @@
           "JsonName": "removed-bad",
           "Description": "Number of chunks marked as .bad by verify that have been removed by GC.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2988,7 +2988,7 @@
           "JsonName": "removed-bytes",
           "Description": "Sum of removed bytes.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -2997,7 +2997,7 @@
           "JsonName": "removed-chunks",
           "Description": "Number of removed chunks.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3006,7 +3006,7 @@
           "JsonName": "still-bad",
           "Description": "Number of chunks still marked as .bad after garbage collection.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3029,7 +3029,7 @@
           "JsonName": "hits",
           "Description": "Number of atime update cache hits",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3038,7 +3038,7 @@
           "JsonName": "misses",
           "Description": "Number of atime update cache misses",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         }
@@ -3053,7 +3053,7 @@
           "JsonName": "delete",
           "Description": "Delete requests",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3062,7 +3062,7 @@
           "JsonName": "downloaded",
           "Description": "Total downloaded (bytes).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3071,7 +3071,7 @@
           "JsonName": "get",
           "Description": "Get requests",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3080,7 +3080,7 @@
           "JsonName": "head",
           "Description": "Head requests",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3089,7 +3089,7 @@
           "JsonName": "post",
           "Description": "Post requests",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3098,7 +3098,7 @@
           "JsonName": "put",
           "Description": "Put requests",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3107,7 +3107,7 @@
           "JsonName": "uploaded",
           "Description": "Total uploaded (bytes).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         }
@@ -3131,7 +3131,7 @@
           "JsonName": "disk-bytes",
           "Description": "Bytes used on disk.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3140,7 +3140,7 @@
           "JsonName": "disk-chunks",
           "Description": "Chunks used on disk.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3149,7 +3149,7 @@
           "JsonName": "duration",
           "Description": "Duration of last gc run",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -3157,7 +3157,7 @@
           "JsonName": "index-data-bytes",
           "Description": "Sum of bytes referred by index files.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3166,7 +3166,7 @@
           "JsonName": "index-file-count",
           "Description": "Number of processed index files.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3175,7 +3175,7 @@
           "JsonName": "last-run-endtime",
           "Description": "Endtime of the last gc run",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -3191,7 +3191,7 @@
           "JsonName": "next-run",
           "Description": "Time of the next gc run",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -3199,7 +3199,7 @@
           "JsonName": "pending-bytes",
           "Description": "Sum of pending bytes (pending removal - kept for safety).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3208,7 +3208,7 @@
           "JsonName": "pending-chunks",
           "Description": "Number of pending chunks (pending removal - kept for safety).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3217,7 +3217,7 @@
           "JsonName": "removed-bad",
           "Description": "Number of chunks marked as .bad by verify that have been removed by GC.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3226,7 +3226,7 @@
           "JsonName": "removed-bytes",
           "Description": "Sum of removed bytes.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3235,7 +3235,7 @@
           "JsonName": "removed-chunks",
           "Description": "Number of removed chunks.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3252,7 +3252,7 @@
           "JsonName": "still-bad",
           "Description": "Number of chunks still marked as .bad after garbage collection.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3284,7 +3284,7 @@
           "JsonName": "hits",
           "Description": "Number of atime update cache hits",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3293,7 +3293,7 @@
           "JsonName": "misses",
           "Description": "Number of atime update cache misses",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         }
@@ -3317,7 +3317,7 @@
           "JsonName": "disk-bytes",
           "Description": "Bytes used on disk.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3326,7 +3326,7 @@
           "JsonName": "disk-chunks",
           "Description": "Chunks used on disk.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3335,7 +3335,7 @@
           "JsonName": "duration",
           "Description": "Duration of last gc run",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -3343,7 +3343,7 @@
           "JsonName": "index-data-bytes",
           "Description": "Sum of bytes referred by index files.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3352,7 +3352,7 @@
           "JsonName": "index-file-count",
           "Description": "Number of processed index files.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3361,7 +3361,7 @@
           "JsonName": "last-run-endtime",
           "Description": "Endtime of the last gc run",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -3377,7 +3377,7 @@
           "JsonName": "next-run",
           "Description": "Time of the next gc run",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -3385,7 +3385,7 @@
           "JsonName": "pending-bytes",
           "Description": "Sum of pending bytes (pending removal - kept for safety).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3394,7 +3394,7 @@
           "JsonName": "pending-chunks",
           "Description": "Number of pending chunks (pending removal - kept for safety).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3403,7 +3403,7 @@
           "JsonName": "removed-bad",
           "Description": "Number of chunks marked as .bad by verify that have been removed by GC.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3412,7 +3412,7 @@
           "JsonName": "removed-bytes",
           "Description": "Sum of removed bytes.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3421,7 +3421,7 @@
           "JsonName": "removed-chunks",
           "Description": "Number of removed chunks.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3438,7 +3438,7 @@
           "JsonName": "still-bad",
           "Description": "Number of chunks still marked as .bad after garbage collection.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3470,7 +3470,7 @@
           "JsonName": "hits",
           "Description": "Number of atime update cache hits",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -3479,7 +3479,7 @@
           "JsonName": "misses",
           "Description": "Number of atime update cache misses",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         }
@@ -3568,7 +3568,7 @@
           "JsonName": "keep-daily",
           "Description": "Number of daily backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -3576,7 +3576,7 @@
           "JsonName": "keep-hourly",
           "Description": "Number of hourly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -3584,7 +3584,7 @@
           "JsonName": "keep-last",
           "Description": "Number of backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -3592,7 +3592,7 @@
           "JsonName": "keep-monthly",
           "Description": "Number of monthly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -3600,7 +3600,7 @@
           "JsonName": "keep-weekly",
           "Description": "Number of weekly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -3608,7 +3608,7 @@
           "JsonName": "keep-yearly",
           "Description": "Number of yearly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -3616,7 +3616,7 @@
           "JsonName": "last-run-endtime",
           "Description": "Endtime of the last run.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -3640,7 +3640,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion, empty == automatic full recursion, namespace depths reduce maximum allowed value)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Nullable": true,
           "KeepsNull": true
@@ -3650,7 +3650,7 @@
           "JsonName": "next-run",
           "Description": "Estimated time of the next run (UNIX epoch).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -3789,7 +3789,7 @@
           "JsonName": "last-run-endtime",
           "Description": "Endtime of the last run.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -3813,7 +3813,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion, empty == automatic full recursion, namespace depths reduce maximum allowed value)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Nullable": true,
           "KeepsNull": true
@@ -3823,7 +3823,7 @@
           "JsonName": "next-run",
           "Description": "Estimated time of the next run (UNIX epoch).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -3937,7 +3937,7 @@
           "JsonName": "transfer-last",
           "Description": "Limit transfer to last N snapshots (per group), skipping others",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -3961,7 +3961,7 @@
           "JsonName": "worker-threads",
           "Description": "The number of worker threads to process groups in parallel.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -4013,7 +4013,7 @@
           "JsonName": "cur-rate-in",
           "Description": "Current ingress rate in bytes/second",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -4022,7 +4022,7 @@
           "JsonName": "cur-rate-out",
           "Description": "Current egress rate in bytes/second",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -4122,7 +4122,7 @@
           "JsonName": "last-run-endtime",
           "Description": "Endtime of the last run.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4146,7 +4146,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Nullable": true,
           "KeepsNull": true
@@ -4156,7 +4156,7 @@
           "JsonName": "next-run",
           "Description": "Estimated time of the next run (UNIX epoch).",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4172,7 +4172,7 @@
           "JsonName": "outdated-after",
           "Description": "Days after that a verification becomes outdated. (0 is deprecated)'",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4180,7 +4180,7 @@
           "JsonName": "read-threads",
           "Description": "The number of threads to use for reading chunks in verify job.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4205,7 +4205,7 @@
           "JsonName": "verify-threads",
           "Description": "The number of threads to use for verifying chunks in verify job.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -4327,7 +4327,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4398,7 +4398,7 @@
           "JsonName": "backup-time",
           "Description": "Backup time (Unix epoch.)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -4438,7 +4438,7 @@
           "JsonName": "keep-daily",
           "Description": "Number of daily backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4446,7 +4446,7 @@
           "JsonName": "keep-hourly",
           "Description": "Number of hourly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4454,7 +4454,7 @@
           "JsonName": "keep-last",
           "Description": "Number of backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4462,7 +4462,7 @@
           "JsonName": "keep-monthly",
           "Description": "Number of monthly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4470,7 +4470,7 @@
           "JsonName": "keep-weekly",
           "Description": "Number of weekly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4478,7 +4478,7 @@
           "JsonName": "keep-yearly",
           "Description": "Number of yearly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4486,7 +4486,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion, empty == automatic full recursion, namespace depths reduce maximum allowed value)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "KeepsNull": true
         },
@@ -4534,7 +4534,7 @@
           "JsonName": "keep-daily",
           "Description": "Number of daily backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4542,7 +4542,7 @@
           "JsonName": "keep-hourly",
           "Description": "Number of hourly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4550,7 +4550,7 @@
           "JsonName": "keep-last",
           "Description": "Number of backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4558,7 +4558,7 @@
           "JsonName": "keep-monthly",
           "Description": "Number of monthly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4566,7 +4566,7 @@
           "JsonName": "keep-weekly",
           "Description": "Number of weekly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4574,7 +4574,7 @@
           "JsonName": "keep-yearly",
           "Description": "Number of yearly backups to keep.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4611,7 +4611,7 @@
           "JsonName": "backup-time",
           "Description": "Backup time (Unix epoch.)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4635,7 +4635,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "KeepsNull": true
         },
@@ -4652,7 +4652,7 @@
           "JsonName": "outdated-after",
           "Description": "Days after that a verification becomes outdated. (0 is deprecated)'",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4660,7 +4660,7 @@
           "JsonName": "read-threads",
           "Description": "The number of threads to use for reading chunks in verify job.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -4668,7 +4668,7 @@
           "JsonName": "verify-threads",
           "Description": "The number of threads to use for verifying chunks in verify job.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -4730,7 +4730,7 @@
           "JsonName": "backup-time",
           "Description": "Backup time (Unix epoch.)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -4779,7 +4779,7 @@
           "JsonName": "backup-time",
           "Description": "Backup time (Unix epoch.)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },

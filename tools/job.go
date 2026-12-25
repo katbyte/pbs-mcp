@@ -22,7 +22,7 @@ type lastRun struct {
 }
 
 // lastRunOf is a job's runs as the server gives them: a run with no end is still going.
-func lastRunOf(schedule string, next int, state string, ended int, upid string) lastRun {
+func lastRunOf(schedule string, next int64, state string, ended int64, upid string) lastRun {
 	if upid != "" && state == "" && ended == 0 {
 		state = running
 	}
@@ -32,18 +32,18 @@ func lastRunOf(schedule string, next int, state string, ended int, upid string) 
 
 // depth is how far below its namespace a job reaches, as an answer gives it: absent for every namespace under it, which the server leaves it out
 // for, and 0 for none.
-type depth = *int
+type depth = *int64
 
 // gcJob is a datastore's garbage collection: what clears out the data no backup uses any more.
 type gcJob struct {
 	Datastore       string `json:"datastore"`
-	DiskBytes       int    `json:"disk_bytes"                 jsonschema:"how much its backups take on disk, what they share counted once, as of the last run"`
-	BackupBytes     int    `json:"backup_bytes"               jsonschema:"how much its backups hold before what they share is counted once, as of the last run"`
+	DiskBytes       int64  `json:"disk_bytes"                 jsonschema:"how much its backups take on disk, what they share counted once, as of the last run"`
+	BackupBytes     int64  `json:"backup_bytes"               jsonschema:"how much its backups hold before what they share is counted once, as of the last run"`
 	Deduplication   string `json:"deduplication,omitempty"    jsonschema:"how many times over what is on disk is used, e.g. 12.5: backup_bytes over disk_bytes"`
-	PendingBytes    int    `json:"pending_bytes"              jsonschema:"data no backup used at the last run that was too new to remove then: the next run frees it"`
-	RemovedBytes    int    `json:"removed_bytes"              jsonschema:"what the last run freed"`
-	StillBad        int    `json:"still_bad,omitempty"        jsonschema:"pieces of data a verify found damaged that a backup still uses: those backups cannot be restored whole"`
-	DurationSeconds int    `json:"duration_seconds,omitempty" jsonschema:"how long the last run took"`
+	PendingBytes    int64  `json:"pending_bytes"              jsonschema:"data no backup used at the last run that was too new to remove then: the next run frees it"`
+	RemovedBytes    int64  `json:"removed_bytes"              jsonschema:"what the last run freed"`
+	StillBad        int64  `json:"still_bad,omitempty"        jsonschema:"pieces of data a verify found damaged that a backup still uses: those backups cannot be restored whole"`
+	DurationSeconds int64  `json:"duration_seconds,omitempty" jsonschema:"how long the last run took"`
 	lastRun
 }
 
@@ -77,7 +77,7 @@ type verifyJob struct {
 	Namespace         string `json:"namespace,omitempty"           jsonschema:"the namespace it starts at; the datastore's top level when absent"`
 	MaxDepth          depth  `json:"max_depth,omitempty"           jsonschema:"how many levels of namespaces below its own it reaches; absent for all of them, 0 for its own alone"`
 	SkipVerified      bool   `json:"skip_verified,omitempty"       jsonschema:"backups found good before are not checked again, unless their check is older than outdated_after_days"`
-	OutdatedAfterDays int    `json:"outdated_after_days,omitempty" jsonschema:"how old a check may be before a backup is checked again; with skip_verified and none, a backup found good once is never checked again"`
+	OutdatedAfterDays int64  `json:"outdated_after_days,omitempty" jsonschema:"how old a check may be before a backup is checked again; with skip_verified and none, a backup found good once is never checked again"`
 	Comment           string `json:"comment,omitempty"`
 	lastRun
 }
@@ -104,12 +104,12 @@ func (r *registry) verifyJobs(ctx context.Context) ([]verifyJob, error) {
 
 // keep is how many backups a prune keeps of each group: the newest n, and the newest of each of the last n hours, days and so on.
 type keep struct {
-	Last    int `json:"last,omitempty"    jsonschema:"the newest backups, however close together"`
-	Hourly  int `json:"hourly,omitempty"  jsonschema:"the newest backup of each of this many hours"`
-	Daily   int `json:"daily,omitempty"   jsonschema:"the newest backup of each of this many days"`
-	Weekly  int `json:"weekly,omitempty"  jsonschema:"the newest backup of each of this many weeks"`
-	Monthly int `json:"monthly,omitempty" jsonschema:"the newest backup of each of this many months"`
-	Yearly  int `json:"yearly,omitempty"  jsonschema:"the newest backup of each of this many years"`
+	Last    int64 `json:"last,omitempty"    jsonschema:"the newest backups, however close together"`
+	Hourly  int64 `json:"hourly,omitempty"  jsonschema:"the newest backup of each of this many hours"`
+	Daily   int64 `json:"daily,omitempty"   jsonschema:"the newest backup of each of this many days"`
+	Weekly  int64 `json:"weekly,omitempty"  jsonschema:"the newest backup of each of this many weeks"`
+	Monthly int64 `json:"monthly,omitempty" jsonschema:"the newest backup of each of this many months"`
+	Yearly  int64 `json:"yearly,omitempty"  jsonschema:"the newest backup of each of this many years"`
 }
 
 // any says whether it has a rule at all: a prune with none keeps every backup.
@@ -159,7 +159,7 @@ type syncJob struct {
 	MaxDepth        depth    `json:"max_depth,omitempty"        jsonschema:"how many levels of namespaces below its own it reaches; absent for all of them, 0 for its own alone"`
 	GroupFilter     []string `json:"group_filter,omitempty"     jsonschema:"the groups it copies, as the server writes them: group:vm/100, type:ct, regex:..., exclude:...; every group when absent"`
 	RemoveVanished  bool     `json:"remove_vanished,omitempty"  jsonschema:"removes the backups that are gone from where it copies from: a mistake there is copied too"`
-	TransferLast    int      `json:"transfer_last,omitempty"    jsonschema:"copies only each group's newest this many backups"`
+	TransferLast    int64    `json:"transfer_last,omitempty"    jsonschema:"copies only each group's newest this many backups"`
 	VerifiedOnly    bool     `json:"verified_only,omitempty"    jsonschema:"copies only backups a verify found good"`
 	EncryptedOnly   bool     `json:"encrypted_only,omitempty"   jsonschema:"copies only encrypted backups"`
 	Owner           string   `json:"owner,omitempty"            jsonschema:"who the copies belong to, for a pull"`
@@ -196,7 +196,7 @@ func (r *registry) syncJobs(ctx context.Context) ([]syncJob, error) {
 type remote struct {
 	Name        string `json:"name"                  jsonschema:"its name here, which a sync job's remote gives"`
 	Host        string `json:"host"                  jsonschema:"its address"`
-	Port        int    `json:"port,omitempty"        jsonschema:"its port; 8007 when absent"`
+	Port        int64  `json:"port,omitempty"        jsonschema:"its port; 8007 when absent"`
 	AuthID      string `json:"auth_id"               jsonschema:"the user or token this server signs in to it as"`
 	Fingerprint string `json:"fingerprint,omitempty" jsonschema:"the fingerprint of the certificate it must show; absent when its certificate is trusted by who signed it"`
 	Comment     string `json:"comment,omitempty"`

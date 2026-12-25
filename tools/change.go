@@ -60,13 +60,13 @@ func joined(a, b string) string {
 }
 
 // sized is a number of bytes as a person reads it: 512 B, 1.5 GiB.
-func sized(n int) string {
+func sized(n int64) string {
 	const unit = 1024
 	if n < unit {
 		return fmt.Sprintf("%d B", n)
 	}
 
-	div, exp := unit, 0
+	div, exp := int64(unit), 0
 	for m := n / unit; m >= unit; m /= unit {
 		div *= unit
 		exp++

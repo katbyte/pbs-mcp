@@ -11,7 +11,7 @@ type PostAccessVncticketRequest struct {
 	Path string `json:"path"`
 
 	// Port for verifying terminal tickets.
-	Port int `json:"port,omitempty"`
+	Port int64 `json:"port,omitempty"`
 
 	// Verify ticket, and check if user have access 'privs' on 'path'.
 	Privs string `json:"privs"`

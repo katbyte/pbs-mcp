@@ -28,10 +28,10 @@ type GetNodesByNodeTasksByUpidLogOptions struct {
 	Download *bool
 
 	// The amount of lines to read from the tasklog. Setting this parameter to 0 will return all lines until the end of the file.
-	Limit *int
+	Limit *int64
 
 	// Start at this line when reading the tasklog
-	Start *int
+	Start *int64
 
 	// Test task status, and set result attribute "active" accordingly.
 	TestStatus *bool
@@ -49,10 +49,10 @@ func (o GetNodesByNodeTasksByUpidLogOptions) ToQuery() *client.QueryParams {
 		out.Append("download", strconv.FormatBool(*o.Download))
 	}
 	if o.Limit != nil {
-		out.Append("limit", strconv.Itoa(*o.Limit))
+		out.Append("limit", strconv.FormatInt(*o.Limit, 10))
 	}
 	if o.Start != nil {
-		out.Append("start", strconv.Itoa(*o.Start))
+		out.Append("start", strconv.FormatInt(*o.Start, 10))
 	}
 	if o.TestStatus != nil {
 		out.Append("test-status", strconv.FormatBool(*o.TestStatus))

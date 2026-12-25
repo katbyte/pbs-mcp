@@ -17,7 +17,7 @@ func TestOperationGetAdminDatastoreByStoreDownloadDecoded(t *testing.T) {
 	c, s := newOperationServer(t, 200, "application/octet-stream", "file bytes")
 	result, err := c.GetAdminDatastoreByStoreDownloadDecoded(t.Context(), "p/store", GetAdminDatastoreByStoreDownloadDecodedOptions{
 		BackupId:   "v-BackupId",
-		BackupTime: new(7),
+		BackupTime: new(int64(7)),
 		BackupType: "v-BackupType",
 		FileName:   "v-FileName",
 		Ns:         "v-Ns",
@@ -48,7 +48,7 @@ func TestOperationGetAdminDatastoreByStoreDownloadDecoded(t *testing.T) {
 	c, _ = newOperationServer(t, 200, "application/octet-stream", "file bytes")
 	result, err = c.GetAdminDatastoreByStoreDownloadDecoded(t.Context(), "p/store", GetAdminDatastoreByStoreDownloadDecodedOptions{
 		BackupId:   "v-BackupId",
-		BackupTime: new(7),
+		BackupTime: new(int64(7)),
 		BackupType: "v-BackupType",
 		FileName:   "v-FileName",
 		Ns:         "v-Ns",
@@ -62,7 +62,7 @@ func TestOperationGetAdminDatastoreByStoreDownloadDecoded(t *testing.T) {
 	c, _ = newOperationServer(t, 200, "application/octet-stream", "file bytes")
 	result, err = c.GetAdminDatastoreByStoreDownloadDecoded(t.Context(), "p/store", GetAdminDatastoreByStoreDownloadDecodedOptions{
 		BackupId:   "v-BackupId",
-		BackupTime: new(7),
+		BackupTime: new(int64(7)),
 		BackupType: "v-BackupType",
 		FileName:   "v-FileName",
 		Ns:         "v-Ns",
@@ -88,7 +88,7 @@ func TestOperationGetAdminDatastoreByStoreDownloadDecoded(t *testing.T) {
 	c, _ = newOperationServer(t, 418, "text/plain", "no")
 	result, err = c.GetAdminDatastoreByStoreDownloadDecoded(t.Context(), "p/store", GetAdminDatastoreByStoreDownloadDecodedOptions{
 		BackupId:   "v-BackupId",
-		BackupTime: new(7),
+		BackupTime: new(int64(7)),
 		BackupType: "v-BackupType",
 		FileName:   "v-FileName",
 		Ns:         "v-Ns",

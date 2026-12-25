@@ -13,7 +13,7 @@ type GetNodesByNodeAccessLogStatsAnswerClients struct {
 	Rows []GetNodesByNodeAccessLogStatsAnswerClientsRows `json:"rows"`
 
 	// The number of values counted separately. Without truncation, these are all of them.
-	Tracked int `json:"tracked"`
+	Tracked int64 `json:"tracked"`
 
 	// Whether there were more values than get counted separately, so further values only count
 	// as others. The rows are then the tracked values with the most requests, which need not be

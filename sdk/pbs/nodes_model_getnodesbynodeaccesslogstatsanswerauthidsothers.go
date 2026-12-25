@@ -7,14 +7,14 @@ package pbs
 // Request counts.
 type GetNodesByNodeAccessLogStatsAnswerAuthIdsOthers struct {
 	// The number of requests with a known client-error status, 400 to 499.
-	ClientErrors int `json:"client-errors"`
+	ClientErrors int64 `json:"client-errors"`
 
 	// The number of requests.
-	Requests int `json:"requests"`
+	Requests int64 `json:"requests"`
 
 	// The number of requests with a known server-error status, 500 or more.
-	ServerErrors int `json:"server-errors"`
+	ServerErrors int64 `json:"server-errors"`
 
 	// The number of requests without an authenticated user.
-	Unauthenticated int `json:"unauthenticated"`
+	Unauthenticated int64 `json:"unauthenticated"`
 }

@@ -42,8 +42,8 @@ type tape struct {
 	Location     string `json:"location"                 jsonschema:"online in a drive or changer, offline, or vault and the vault's name"`
 	MediaSet     string `json:"media_set,omitempty"      jsonschema:"the media set it is part of, by name"`
 	MediaSetUUID string `json:"media_set_uuid,omitempty" jsonschema:"the media set's UUID, which tape_restore takes"`
-	SeqNr        int    `json:"seq_nr,omitempty"         jsonschema:"where in its media set it comes, from 0"`
-	BytesUsed    int    `json:"bytes_used,omitempty"`
+	SeqNr        int64  `json:"seq_nr,omitempty"         jsonschema:"where in its media set it comes, from 0"`
+	BytesUsed    int64  `json:"bytes_used,omitempty"`
 	Expired      bool   `json:"expired"                  jsonschema:"whether its media set is past the pool's retention, so it may be written over"`
 	Catalog      bool   `json:"catalog"                  jsonschema:"whether the server has its catalog, of what is on it"`
 }
@@ -204,7 +204,7 @@ func registerTapeTools(r *registry) {
 		Label        string `json:"label"          jsonschema:"the tape it is on"`
 		MediaSet     string `json:"media_set"`
 		MediaSetUUID string `json:"media_set_uuid" jsonschema:"which tape_restore takes"`
-		SeqNr        int    `json:"seq_nr"         jsonschema:"where its tape comes in the media set"`
+		SeqNr        int64  `json:"seq_nr"         jsonschema:"where its tape comes in the media set"`
 	}
 	type contentOut struct {
 		Backups []onTape `json:"backups" jsonschema:"the backups on tape, newest first"`
@@ -235,7 +235,7 @@ func registerTapeTools(r *registry) {
 		Drive   string `json:"drive"              jsonschema:"the drive, as tape_drive_list names it, or a virtual one by its name"`
 		Action  string `json:"action"             jsonschema:"load, unload, eject, rewind, clean, inventory (read the labels of every tape in the changer), catalog (read what is on the tape in the drive into the server's catalog) or export (move a tape to the changer's export slot)"`
 		Label   string `json:"label,omitempty"    jsonschema:"for load and export, the tape, by label"`
-		Slot    int    `json:"slot,omitempty"     jsonschema:"for load, the changer's slot to load from in place of a label; for unload, the slot to put it back in"`
+		Slot    int64  `json:"slot,omitempty"     jsonschema:"for load, the changer's slot to load from in place of a label; for unload, the slot to put it back in"`
 		ReadAll bool   `json:"read_all,omitempty" jsonschema:"for inventory, load and read every tape, not only those the server does not know"`
 		Wait    int    `json:"wait,omitempty"     jsonschema:"seconds to wait for it to finish, 120 unless given and 600 at most; less than 0 answers once it has started"`
 		DryRun  bool   `json:"dry_run,omitempty"  jsonschema:"say what would be done, and do nothing"`
@@ -433,7 +433,7 @@ func registerTapeTools(r *registry) {
 		Pool           string   `json:"pool"                       jsonschema:"the media pool whose tapes to write to, as tape_pool_list names it"`
 		Drive          string   `json:"drive"                      jsonschema:"the drive to write with"`
 		Namespace      string   `json:"namespace,omitempty"        jsonschema:"one namespace of it, and those under it; the whole datastore unless given"`
-		MaxDepth       *int     `json:"max_depth,omitempty"        jsonschema:"how many levels of namespaces under it to write too: 0 for none; every level unless given"`
+		MaxDepth       *int64   `json:"max_depth,omitempty"        jsonschema:"how many levels of namespaces under it to write too: 0 for none; every level unless given"`
 		Groups         []string `json:"groups,omitempty"           jsonschema:"which groups alone: type:vm, group:vm/100, or regex: and a pattern"`
 		LatestOnly     bool     `json:"latest_only,omitempty"      jsonschema:"write only each group's newest backup"`
 		Eject          bool     `json:"eject,omitempty"            jsonschema:"eject the tape once done"`

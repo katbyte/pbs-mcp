@@ -18,7 +18,7 @@ func TestOperationGetAdminDatastoreByStorePxarFileDownload(t *testing.T) {
 	result, err := c.GetAdminDatastoreByStorePxarFileDownload(t.Context(), "p/store", GetAdminDatastoreByStorePxarFileDownloadOptions{
 		ArchiveName: "v-ArchiveName",
 		BackupId:    "v-BackupId",
-		BackupTime:  new(7),
+		BackupTime:  new(int64(7)),
 		BackupType:  "v-BackupType",
 		Filepath:    "v-Filepath",
 		Ns:          "v-Ns",
@@ -53,7 +53,7 @@ func TestOperationGetAdminDatastoreByStorePxarFileDownload(t *testing.T) {
 	result, err = c.GetAdminDatastoreByStorePxarFileDownload(t.Context(), "p/store", GetAdminDatastoreByStorePxarFileDownloadOptions{
 		ArchiveName: "v-ArchiveName",
 		BackupId:    "v-BackupId",
-		BackupTime:  new(7),
+		BackupTime:  new(int64(7)),
 		BackupType:  "v-BackupType",
 		Filepath:    "v-Filepath",
 		Ns:          "v-Ns",
@@ -69,7 +69,7 @@ func TestOperationGetAdminDatastoreByStorePxarFileDownload(t *testing.T) {
 	result, err = c.GetAdminDatastoreByStorePxarFileDownload(t.Context(), "p/store", GetAdminDatastoreByStorePxarFileDownloadOptions{
 		ArchiveName: "v-ArchiveName",
 		BackupId:    "v-BackupId",
-		BackupTime:  new(7),
+		BackupTime:  new(int64(7)),
 		BackupType:  "v-BackupType",
 		Filepath:    "v-Filepath",
 		Ns:          "v-Ns",
@@ -97,7 +97,7 @@ func TestOperationGetAdminDatastoreByStorePxarFileDownload(t *testing.T) {
 	result, err = c.GetAdminDatastoreByStorePxarFileDownload(t.Context(), "p/store", GetAdminDatastoreByStorePxarFileDownloadOptions{
 		ArchiveName: "v-ArchiveName",
 		BackupId:    "v-BackupId",
-		BackupTime:  new(7),
+		BackupTime:  new(int64(7)),
 		BackupType:  "v-BackupType",
 		Filepath:    "v-Filepath",
 		Ns:          "v-Ns",

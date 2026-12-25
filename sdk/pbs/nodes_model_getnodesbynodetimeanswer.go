@@ -7,10 +7,10 @@ package pbs
 // Returns server time and timezone.
 type GetNodesByNodeTimeAnswer struct {
 	// Seconds since 1970-01-01 00:00:00 UTC. (local time)
-	Localtime int `json:"localtime"`
+	Localtime int64 `json:"localtime"`
 
 	// Seconds since 1970-01-01 00:00:00 UTC.
-	Time int `json:"time"`
+	Time int64 `json:"time"`
 
 	// Time zone. The file '/usr/share/zoneinfo/zone.tab' contains the list of valid names.
 	Timezone string `json:"timezone"`

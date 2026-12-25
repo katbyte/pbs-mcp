@@ -7,7 +7,7 @@ package pbs
 // Media label info
 type GetTapeDriveByDriveReadLabelAnswer struct {
 	// Creation time stamp
-	Ctime int `json:"ctime"`
+	Ctime int64 `json:"ctime"`
 
 	// Encryption key fingerprint
 	EncryptionKeyFingerprint string `json:"encryption-key-fingerprint,omitempty"`
@@ -16,7 +16,7 @@ type GetTapeDriveByDriveReadLabelAnswer struct {
 	LabelText string `json:"label-text"`
 
 	// MediaSet Creation time stamp
-	MediaSetCtime int `json:"media-set-ctime,omitempty"`
+	MediaSetCtime int64 `json:"media-set-ctime,omitempty"`
 
 	// MediaSet Uuid (We use the all-zero Uuid to reserve an empty media for a specific pool).
 	MediaSetUuid string `json:"media-set-uuid,omitempty"`
@@ -25,7 +25,7 @@ type GetTapeDriveByDriveReadLabelAnswer struct {
 	Pool string `json:"pool,omitempty"`
 
 	// MediaSet media sequence number
-	SeqNr int `json:"seq-nr,omitempty"`
+	SeqNr int64 `json:"seq-nr,omitempty"`
 
 	// Media Uuid.
 	Uuid string `json:"uuid"`

@@ -47,7 +47,7 @@ func TestBackupsAreLookedAfter(t *testing.T) {
 	if err != nil || len(listed.Answer) != 2 {
 		t.Fatalf("the two backups taken: %+v, %v", listed.Answer, err)
 	}
-	times := []int{listed.Answer[0].BackupTime, listed.Answer[1].BackupTime}
+	times := []int64{listed.Answer[0].BackupTime, listed.Answer[1].BackupTime}
 	slices.Sort(times)
 	oldest, newest := times[0], times[1]
 
@@ -103,7 +103,7 @@ func TestBackupsAreLookedAfter(t *testing.T) {
 	} else if kept := slices.IndexFunc(got.Answer, func(p pbs.PostAdminDatastoreByStorePruneAnswer) bool { return p.Keep }); len(got.Answer) != 2 || kept < 0 || got.Answer[kept].BackupTime != newest {
 		t.Errorf("a dry prune keeping the newest: %+v", got.Answer)
 	}
-	if got, err := c.PostAdminDatastoreByStorePruneDatastore(ctx, store, pbs.PostAdminDatastoreByStorePruneDatastoreRequest{Ns: ns, MaxDepth: new(0), KeepLast: 1, DryRun: new(true)}); err != nil || got.Answer == nil {
+	if got, err := c.PostAdminDatastoreByStorePruneDatastore(ctx, store, pbs.PostAdminDatastoreByStorePruneDatastoreRequest{Ns: ns, MaxDepth: new(int64(0)), KeepLast: 1, DryRun: new(true)}); err != nil || got.Answer == nil {
 		t.Errorf("a dry prune of the namespace started no task: %v", err)
 	} else if end := endOf(ctx, t, c, *got.Answer); !strings.Contains(end, "TASK OK") {
 		t.Errorf("a dry prune of the namespace ended %q", end)

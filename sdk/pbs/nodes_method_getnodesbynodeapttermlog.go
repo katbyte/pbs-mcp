@@ -27,10 +27,10 @@ type GetNodesByNodeAptTermlogOptions struct {
 	Format string
 
 	// Start index of the transaction, as listed in the APT history.
-	StartIndex *int
+	StartIndex *int64
 
 	// Start time of the transaction, as listed in the APT history.
-	StartTime *int
+	StartTime *int64
 }
 
 // ToHeaders returns the header parameters the options set.
@@ -45,10 +45,10 @@ func (o GetNodesByNodeAptTermlogOptions) ToQuery() *client.QueryParams {
 		out.Append("format", o.Format)
 	}
 	if o.StartIndex != nil {
-		out.Append("start-index", strconv.Itoa(*o.StartIndex))
+		out.Append("start-index", strconv.FormatInt(*o.StartIndex, 10))
 	}
 	if o.StartTime != nil {
-		out.Append("start-time", strconv.Itoa(*o.StartTime))
+		out.Append("start-time", strconv.FormatInt(*o.StartTime, 10))
 	}
 	return &out
 }

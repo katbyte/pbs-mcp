@@ -8,7 +8,7 @@ type PostAdminDatastoreByStoreMoveNamespaceRequest struct {
 	DeleteSource *bool `json:"delete-source,omitempty"`
 
 	// How many levels of namespaces should be operated on (0 == no recursion)
-	MaxDepth int `json:"max-depth,omitempty"`
+	MaxDepth int64 `json:"max-depth,omitempty"`
 
 	// If a group with the same name already exists in the target namespace, merge snapshots into it. Requires matching ownership and non-overlapping snapshot times.
 	MergeGroups *bool `json:"merge-groups,omitempty"`

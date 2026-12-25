@@ -11,5 +11,5 @@ type PostBackupUpgradeFixedIndexRequest struct {
 	ReuseCsum string `json:"reuse-csum,omitempty"`
 
 	// File size.
-	Size int `json:"size,omitempty"`
+	Size int64 `json:"size,omitempty"`
 }

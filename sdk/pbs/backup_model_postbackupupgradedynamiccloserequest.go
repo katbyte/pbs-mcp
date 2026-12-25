@@ -5,14 +5,14 @@ package pbs
 // PostBackupUpgradeDynamicCloseRequest is an object the document declares inline.
 type PostBackupUpgradeDynamicCloseRequest struct {
 	// Chunk count. This is used to verify that the server got all chunks.
-	ChunkCount int `json:"chunk-count"`
+	ChunkCount int64 `json:"chunk-count"`
 
 	// Digest list checksum.
 	Csum string `json:"csum"`
 
 	// File size. This is used to verify that the server got all data.
-	Size int `json:"size"`
+	Size int64 `json:"size"`
 
 	// Dynamic writer ID.
-	Wid int `json:"wid"`
+	Wid int64 `json:"wid"`
 }

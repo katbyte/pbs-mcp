@@ -7,7 +7,7 @@ package pbs
 // Medium auxiliary memory attributes (MAM)
 type GetTapeDriveByDriveCartridgeMemoryAnswer struct {
 	// Attribute id
-	Id int `json:"id"`
+	Id int64 `json:"id"`
 
 	// Attribute name
 	Name string `json:"name"`
@@ -20,4 +20,4 @@ type GetTapeDriveByDriveCartridgeMemoryAnswer struct {
 func (m GetTapeDriveByDriveCartridgeMemoryAnswer) GetName() string { return m.Name }
 
 // GetId is the record's Id, for code that handles records of several types alike.
-func (m GetTapeDriveByDriveCartridgeMemoryAnswer) GetId() int { return m.Id }
+func (m GetTapeDriveByDriveCartridgeMemoryAnswer) GetId() int64 { return m.Id }

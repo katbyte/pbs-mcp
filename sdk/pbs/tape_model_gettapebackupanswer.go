@@ -25,7 +25,7 @@ type GetTapeBackupAnswer struct {
 	Id string `json:"id"`
 
 	// Endtime of the last run.
-	LastRunEndtime int `json:"last-run-endtime,omitempty"`
+	LastRunEndtime int64 `json:"last-run-endtime,omitempty"`
 
 	// Result of the last run.
 	LastRunState string `json:"last-run-state,omitempty"`
@@ -37,13 +37,13 @@ type GetTapeBackupAnswer struct {
 	LatestOnly bool `json:"latest-only"`
 
 	// How many levels of namespaces should be operated on (0 == no recursion)
-	MaxDepth int `json:"max-depth,omitempty"`
+	MaxDepth int64 `json:"max-depth,omitempty"`
 
 	// Next tape used (best guess)
 	NextMediaLabel string `json:"next-media-label,omitempty"`
 
 	// Estimated time of the next run (UNIX epoch).
-	NextRun int `json:"next-run,omitempty"`
+	NextRun int64 `json:"next-run,omitempty"`
 
 	// Configure how notifications for this datastore should be sent.
 	// `legacy-sendmail` sends email notifications to the user configured
@@ -68,5 +68,5 @@ type GetTapeBackupAnswer struct {
 	Store string `json:"store"`
 
 	// The number of threads to use for the tape backup job.
-	WorkerThreads int `json:"worker-threads,omitempty"`
+	WorkerThreads int64 `json:"worker-threads,omitempty"`
 }

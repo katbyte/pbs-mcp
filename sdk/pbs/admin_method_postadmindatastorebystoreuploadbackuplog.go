@@ -20,7 +20,7 @@ type PostAdminDatastoreByStoreUploadBackupLogResponse struct {
 // PostAdminDatastoreByStoreUploadBackupLogOptions holds the query and header parameters of PostAdminDatastoreByStoreUploadBackupLog.
 type PostAdminDatastoreByStoreUploadBackupLogOptions struct {
 	BackupId   string
-	BackupTime *int
+	BackupTime *int64
 	BackupType string
 	Ns         string
 }
@@ -37,7 +37,7 @@ func (o PostAdminDatastoreByStoreUploadBackupLogOptions) ToQuery() *client.Query
 		out.Append("backup-id", o.BackupId)
 	}
 	if o.BackupTime != nil {
-		out.Append("backup-time", strconv.Itoa(*o.BackupTime))
+		out.Append("backup-time", strconv.FormatInt(*o.BackupTime, 10))
 	}
 	if o.BackupType != "" {
 		out.Append("backup-type", o.BackupType)

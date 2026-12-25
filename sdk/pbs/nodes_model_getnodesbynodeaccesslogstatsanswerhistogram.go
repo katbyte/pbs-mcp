@@ -7,11 +7,11 @@ package pbs
 // The requests over time.
 type GetNodesByNodeAccessLogStatsAnswerHistogram struct {
 	// The length of a bucket in seconds.
-	Bucket int `json:"bucket"`
+	Bucket int64 `json:"bucket"`
 
 	// The requests of each bucket.
 	Counts []GetNodesByNodeAccessLogStatsAnswerHistogramCounts `json:"counts"`
 
 	// The start of the first bucket, in seconds since the epoch.
-	Start int `json:"start"`
+	Start int64 `json:"start"`
 }

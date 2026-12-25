@@ -35,7 +35,7 @@ type GetConfigAccessAdAnswer struct {
 	Mode string `json:"mode,omitempty"`
 
 	// AD server Port
-	Port int `json:"port,omitempty"`
+	Port int64 `json:"port,omitempty"`
 
 	// Realm name.
 	Realm string `json:"realm"`

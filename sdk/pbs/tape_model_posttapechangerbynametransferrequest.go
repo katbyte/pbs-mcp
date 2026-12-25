@@ -5,8 +5,8 @@ package pbs
 // PostTapeChangerByNameTransferRequest is an object the document declares inline.
 type PostTapeChangerByNameTransferRequest struct {
 	// Source slot number
-	From int `json:"from"`
+	From int64 `json:"from"`
 
 	// Destination slot number
-	To int `json:"to"`
+	To int64 `json:"to"`
 }

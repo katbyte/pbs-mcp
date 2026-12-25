@@ -7,10 +7,10 @@ package pbs
 // Encryption/Decryption Key Info with ID.
 type GetConfigEncryptionKeysAnswer struct {
 	// Timestamp when key was archived (not set if key is active).
-	ArchivedAt int `json:"archived-at,omitempty"`
+	ArchivedAt int64 `json:"archived-at,omitempty"`
 
 	// Key creation time
-	Created int `json:"created"`
+	Created int64 `json:"created"`
 
 	// X509 certificate fingerprint (sha256).
 	Fingerprint string `json:"fingerprint,omitempty"`
@@ -25,7 +25,7 @@ type GetConfigEncryptionKeysAnswer struct {
 	Kdf string `json:"kdf"`
 
 	// Key modification time
-	Modified int `json:"modified"`
+	Modified int64 `json:"modified"`
 
 	// Path to key (if stored in a file)
 	Path string `json:"path,omitempty"`

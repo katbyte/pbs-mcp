@@ -14,7 +14,7 @@ func TestOperationGetNodesByNodeVncwebsocket(t *testing.T) {
 
 	c, s := newOperationServer(t, 200, "application/json", "{}")
 	result, err := c.GetNodesByNodeVncwebsocket(t.Context(), "p/node", GetNodesByNodeVncwebsocketOptions{
-		Port:      new(7),
+		Port:      new(int64(7)),
 		Vncticket: "v-Vncticket",
 	})
 	if err != nil {
@@ -35,7 +35,7 @@ func TestOperationGetNodesByNodeVncwebsocket(t *testing.T) {
 	// an answer that does not decode is an error, with the response
 	c, _ = newOperationServer(t, 200, "application/json", "<html>")
 	result, err = c.GetNodesByNodeVncwebsocket(t.Context(), "p/node", GetNodesByNodeVncwebsocketOptions{
-		Port:      new(7),
+		Port:      new(int64(7)),
 		Vncticket: "v-Vncticket",
 	})
 	if err == nil || client.StatusCode(err) != 0 || result.HttpResponse == nil {
@@ -45,7 +45,7 @@ func TestOperationGetNodesByNodeVncwebsocket(t *testing.T) {
 	// a status the operation does not document is an error, with the response
 	c, _ = newOperationServer(t, 418, "text/plain", "no")
 	result, err = c.GetNodesByNodeVncwebsocket(t.Context(), "p/node", GetNodesByNodeVncwebsocketOptions{
-		Port:      new(7),
+		Port:      new(int64(7)),
 		Vncticket: "v-Vncticket",
 	})
 	if client.StatusCode(err) != 418 || result.HttpResponse == nil {

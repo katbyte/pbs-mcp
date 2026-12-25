@@ -13,7 +13,7 @@ import (
 // PutTapeDriveByDriveExportMediaResponse is the result of PutTapeDriveByDriveExportMedia.
 type PutTapeDriveByDriveExportMediaResponse struct {
 	HttpResponse *http.Response
-	Answer       *int
+	Answer       *int64
 }
 
 // Answered reports whether the server answered with a body that was decoded:
@@ -50,7 +50,7 @@ func (c Client) PutTapeDriveByDriveExportMedia(ctx context.Context, drive string
 		return result, err
 	}
 
-	var answer int
+	var answer int64
 	result.Answer = &answer
 	if err := resp.Unmarshal(result.Answer); err != nil {
 		return result, err

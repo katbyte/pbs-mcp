@@ -25,22 +25,22 @@ type GetConfigS3ByIdAnswer struct {
 	Id string `json:"id"`
 
 	// Combined rate limit for PUT, POST and DELETE requests given as #request/s.
-	LimitActiveRequests int `json:"limit-active-requests,omitempty"`
+	LimitActiveRequests int64 `json:"limit-active-requests,omitempty"`
 
 	// Combined rate limit for GET and HEAD requests given as #request/s.
-	LimitPassiveRequests int `json:"limit-passive-requests,omitempty"`
+	LimitPassiveRequests int64 `json:"limit-passive-requests,omitempty"`
 
 	// Use path style bucket addressing over vhost style.
 	PathStyle bool `json:"path-style"`
 
 	// Port to access S3 object store.
-	Port int `json:"port,omitempty"`
+	Port int64 `json:"port,omitempty"`
 
 	// List of provider specific feature implementation quirks.
 	ProviderQuirks []string `json:"provider-quirks,omitzero"`
 
 	// Rate limit for put requests given as #request/s (deprecated: use limit-active-requests instead).
-	PutRateLimit int `json:"put-rate-limit,omitempty"`
+	PutRateLimit int64 `json:"put-rate-limit,omitempty"`
 
 	// Byte size with optional unit (B, KB (base 10), MB, GB, ..., KiB (base 2), MiB, Gib, ...).
 	RateIn string `json:"rate-in,omitempty"`

@@ -38,7 +38,7 @@ const running = "running"
 var aboutDatastore = []string{"backup", "reader", "verify", "verify_group", "verify_snapshot", "verificationjob", "garbage_collection", "prune", "prunejob", "create-datastore", "delete-datastore", "mount-datastore", "unmount-datastore", "delete-group", "delete-namespace"}
 
 // taskOf is a task as the tools give it: the host name from its ID, where the list says localhost, and what it was about read from its worker_id.
-func taskOf(upid, node, kind, workerID, user, status string, started, ended int) task {
+func taskOf(upid, node, kind, workerID, user, status string, started, ended int64) task {
 	t := task{UPID: upid, Node: node, Type: kind, WorkerID: workerID, User: user, Status: status, OK: ok(status), Started: unix(started), Ended: unix(ended)}
 	if id, err := pbs.ParseUPID(upid); err == nil {
 		t.Node = id.Node
@@ -128,16 +128,16 @@ const defaultTaskDays = 7
 
 // tasks are the tasks the server has a record of, newest first, as in says.
 func (r *registry) tasks(ctx context.Context, in taskIn) ([]task, error) {
-	since := int(time.Now().Add(-defaultTaskDays * 24 * time.Hour).Unix())
+	sinceSeconds := time.Now().Add(-defaultTaskDays * 24 * time.Hour).Unix()
 	if in.Since != "" {
 		var err error
-		if since, err = parseTime("since", in.Since); err != nil {
+		if sinceSeconds, err = parseTime("since", in.Since); err != nil {
 			return nil, err
 		}
 	}
 	// every task in the window at once, which is cheap: the server reads its records newest first and stops at since. Its count of them is not
 	// one: it is how many it read past start, and one more when there are more
-	opts := pbs.GetNodesByNodeTasksOptions{Since: &since, Limit: new(0), Typefilter: in.Type, Store: in.Datastore, Userfilter: in.User}
+	opts := pbs.GetNodesByNodeTasksOptions{Since: &sinceSeconds, Limit: new(int64(0)), Typefilter: in.Type, Store: in.Datastore, Userfilter: in.User}
 	if in.Until != "" {
 		until, err := parseTime("until", in.Until)
 		if err != nil {

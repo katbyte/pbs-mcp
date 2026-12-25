@@ -8,7 +8,7 @@ type PutAdminDatastoreByStoreNotesRequest struct {
 	BackupId string `json:"backup-id"`
 
 	// Backup time (Unix epoch.)
-	BackupTime int `json:"backup-time"`
+	BackupTime int64 `json:"backup-time"`
 
 	// Backup types.
 	BackupType string `json:"backup-type"`

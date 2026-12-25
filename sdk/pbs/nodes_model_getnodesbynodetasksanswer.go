@@ -7,19 +7,19 @@ package pbs
 // Task properties.
 type GetNodesByNodeTasksAnswer struct {
 	// The task end time (Epoch)
-	Endtime int `json:"endtime,omitempty"`
+	Endtime int64 `json:"endtime,omitempty"`
 
 	// The node name where the task is running on.
 	Node string `json:"node"`
 
 	// The Unix PID
-	Pid int `json:"pid"`
+	Pid int64 `json:"pid"`
 
 	// The task start time (Epoch)
-	Pstart int `json:"pstart"`
+	Pstart int64 `json:"pstart"`
 
 	// The task start time (Epoch)
-	Starttime int `json:"starttime"`
+	Starttime int64 `json:"starttime"`
 
 	// Task end status
 	Status string `json:"status,omitempty"`

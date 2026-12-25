@@ -7,7 +7,7 @@ package pbs
 // Proxmox subscription information
 type GetNodesByNodeSubscriptionAnswer struct {
 	// timestamp of the last check done
-	Checktime int `json:"checktime,omitempty"`
+	Checktime int64 `json:"checktime,omitempty"`
 
 	// the subscription key, if set and permitted to access
 	Key string `json:"key,omitempty"`

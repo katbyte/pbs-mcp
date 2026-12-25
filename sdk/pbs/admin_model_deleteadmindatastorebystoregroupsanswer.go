@@ -7,11 +7,11 @@ package pbs
 // Statistics for removed backup groups
 type DeleteAdminDatastoreByStoreGroupsAnswer struct {
 	// Number of entities
-	ProtectedSnapshots int `json:"protected-snapshots"`
+	ProtectedSnapshots int64 `json:"protected-snapshots"`
 
 	// Number of entities
-	RemovedGroups int `json:"removed-groups"`
+	RemovedGroups int64 `json:"removed-groups"`
 
 	// Number of entities
-	RemovedSnapshots int `json:"removed-snapshots"`
+	RemovedSnapshots int64 `json:"removed-snapshots"`
 }

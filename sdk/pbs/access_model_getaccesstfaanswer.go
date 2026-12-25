@@ -10,7 +10,7 @@ type GetAccessTfaAnswer struct {
 	Entries []GetAccessTfaAnswerEntries `json:"entries"`
 
 	// If a user's second factor is blocked, this contains the block's expiration time.
-	TfaLockedUntil int `json:"tfa-locked-until,omitempty"`
+	TfaLockedUntil int64 `json:"tfa-locked-until,omitempty"`
 
 	// The user is locked out of TOTP authentication.
 	TotpLocked bool `json:"totp-locked"`

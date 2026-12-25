@@ -25,13 +25,13 @@ type GetNodesByNodeDisksListAnswer struct {
 	Partitions []GetNodesByNodeDisksListAnswerPartitions `json:"partitions,omitzero"`
 
 	// RPM
-	Rpm int `json:"rpm,omitempty"`
+	Rpm int64 `json:"rpm,omitempty"`
 
 	// Serisal number
 	Serial string `json:"serial,omitempty"`
 
 	// Disk size
-	Size int `json:"size"`
+	Size int64 `json:"size"`
 
 	// SMART status
 	Status string `json:"status"`

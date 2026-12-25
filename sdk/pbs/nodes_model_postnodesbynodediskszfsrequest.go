@@ -8,7 +8,7 @@ type PostNodesByNodeDisksZfsRequest struct {
 	AddDatastore *bool `json:"add-datastore,omitempty"`
 
 	// Pool sector size exponent.
-	Ashift int `json:"ashift,omitempty"`
+	Ashift int64 `json:"ashift,omitempty"`
 
 	// The ZFS compression algorithm to use.
 	Compression string `json:"compression,omitempty"`

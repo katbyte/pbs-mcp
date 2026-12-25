@@ -34,7 +34,7 @@ type GetNodesByNodeJournalOptions struct {
 	Kernel *bool
 
 	// Limit to the last X lines. Conflicts with a range.
-	Lastentries *int
+	Lastentries *int64
 
 	// Only print messages of this syslog priority: a single level from 0 (emerg) to 7 (debug), selecting that level and everything more severe, or a 'LOW..HIGH' range. Empty means no filter.
 	Priority string
@@ -43,7 +43,7 @@ type GetNodesByNodeJournalOptions struct {
 	Service string
 
 	// Display all log since this UNIX epoch. Conflicts with 'startcursor'.
-	Since *int
+	Since *int64
 
 	// Start after the given Cursor. Conflicts with 'since'.
 	Startcursor string
@@ -58,7 +58,7 @@ type GetNodesByNodeJournalOptions struct {
 	Units *bool
 
 	// Display all log until this UNIX epoch. Conflicts with 'endcursor'.
-	Until *int
+	Until *int64
 }
 
 // ToHeaders returns the header parameters the options set.
@@ -79,7 +79,7 @@ func (o GetNodesByNodeJournalOptions) ToQuery() *client.QueryParams {
 		out.Append("kernel", strconv.FormatBool(*o.Kernel))
 	}
 	if o.Lastentries != nil {
-		out.Append("lastentries", strconv.Itoa(*o.Lastentries))
+		out.Append("lastentries", strconv.FormatInt(*o.Lastentries, 10))
 	}
 	if o.Priority != "" {
 		out.Append("priority", o.Priority)
@@ -88,7 +88,7 @@ func (o GetNodesByNodeJournalOptions) ToQuery() *client.QueryParams {
 		out.Append("service", o.Service)
 	}
 	if o.Since != nil {
-		out.Append("since", strconv.Itoa(*o.Since))
+		out.Append("since", strconv.FormatInt(*o.Since, 10))
 	}
 	if o.Startcursor != "" {
 		out.Append("startcursor", o.Startcursor)
@@ -103,7 +103,7 @@ func (o GetNodesByNodeJournalOptions) ToQuery() *client.QueryParams {
 		out.Append("units", strconv.FormatBool(*o.Units))
 	}
 	if o.Until != nil {
-		out.Append("until", strconv.Itoa(*o.Until))
+		out.Append("until", strconv.FormatInt(*o.Until, 10))
 	}
 	return &out
 }

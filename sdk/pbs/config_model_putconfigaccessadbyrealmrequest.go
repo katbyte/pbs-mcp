@@ -42,7 +42,7 @@ type PutConfigAccessAdByRealmRequest struct {
 	Password string `json:"password,omitempty"`
 
 	// AD server Port
-	Port int `json:"port,omitempty"`
+	Port int64 `json:"port,omitempty"`
 
 	// AD server address
 	Server1 string `json:"server1,omitempty"`

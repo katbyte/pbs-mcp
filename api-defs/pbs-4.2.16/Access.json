@@ -993,7 +993,7 @@
           "JsonName": "tfa-locked-until",
           "Description": "If a user's second factor is blocked, this contains the block's expiration time.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1025,7 +1025,7 @@
           "JsonName": "created",
           "Description": "Creation time of this entry as unix epoch.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1077,7 +1077,7 @@
           "JsonName": "created",
           "Description": "Creation time of this entry as unix epoch.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1127,7 +1127,7 @@
           "Name": "Created",
           "JsonName": "created",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "Required": true
         },
@@ -1184,7 +1184,7 @@
           "JsonName": "expire",
           "Description": "Account expiration date (seconds since epoch). '0' means no expiration date.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1208,7 +1208,7 @@
           "JsonName": "tfa-locked-until",
           "Description": "Contains a timestamp until when a user is locked out of 2nd factors",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1268,7 +1268,7 @@
           "JsonName": "expire",
           "Description": "Account expiration date (seconds since epoch). '0' means no expiration date.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1316,7 +1316,7 @@
           "JsonName": "expire",
           "Description": "Account expiration date (seconds since epoch). '0' means no expiration date.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1372,7 +1372,7 @@
           "JsonName": "expire",
           "Description": "Account expiration date (seconds since epoch). '0' means no expiration date.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1421,7 +1421,7 @@
           "JsonName": "expire",
           "Description": "Account expiration date (seconds since epoch). '0' means no expiration date.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1594,7 +1594,7 @@
           "Type": {
             "Type": "List",
             "NestedItem": {
-              "Type": "Integer"
+              "Type": "Integer64"
             }
           },
           "Required": true
@@ -1726,7 +1726,7 @@
           "JsonName": "port",
           "Description": "Port for verifying terminal tickets.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1812,7 +1812,7 @@
           "JsonName": "expire",
           "Description": "Account expiration date (seconds since epoch). '0' means no expiration date.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]
@@ -1849,7 +1849,7 @@
           "JsonName": "expire",
           "Description": "Account expiration date (seconds since epoch). '0' means no expiration date.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -1913,7 +1913,7 @@
           "JsonName": "port",
           "Description": "Port for verifying terminal tickets.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -2110,7 +2110,7 @@
           "JsonName": "expire",
           "Description": "Account expiration date (seconds since epoch). '0' means no expiration date.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -2196,7 +2196,7 @@
           "JsonName": "expire",
           "Description": "Account expiration date (seconds since epoch). '0' means no expiration date.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {

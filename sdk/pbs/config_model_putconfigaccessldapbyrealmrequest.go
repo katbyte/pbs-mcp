@@ -42,7 +42,7 @@ type PutConfigAccessLdapByRealmRequest struct {
 	Password string `json:"password,omitempty"`
 
 	// Port
-	Port int `json:"port,omitempty"`
+	Port int64 `json:"port,omitempty"`
 
 	// LDAP server address
 	Server1 string `json:"server1,omitempty"`

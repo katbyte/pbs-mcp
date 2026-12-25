@@ -16,7 +16,7 @@ type GetAccessUsersAnswer struct {
 	Enable *bool `json:"enable,omitempty"`
 
 	// Account expiration date (seconds since epoch). '0' means no expiration date.
-	Expire int `json:"expire,omitempty"`
+	Expire int64 `json:"expire,omitempty"`
 
 	// First name.
 	Firstname string `json:"firstname,omitempty"`
@@ -25,7 +25,7 @@ type GetAccessUsersAnswer struct {
 	Lastname string `json:"lastname,omitempty"`
 
 	// Contains a timestamp until when a user is locked out of 2nd factors
-	TfaLockedUntil int `json:"tfa-locked-until,omitempty"`
+	TfaLockedUntil int64 `json:"tfa-locked-until,omitempty"`
 
 	// List of user's API tokens.
 	Tokens []GetAccessUsersAnswerTokens `json:"tokens,omitzero"`

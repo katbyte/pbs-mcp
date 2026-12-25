@@ -10,7 +10,7 @@ type GetAdminDatastoreByStoreSnapshotsAnswer struct {
 	BackupId string `json:"backup-id"`
 
 	// Backup time (Unix epoch.)
-	BackupTime int `json:"backup-time"`
+	BackupTime int64 `json:"backup-time"`
 
 	// Backup types.
 	BackupType string `json:"backup-type"`
@@ -31,7 +31,7 @@ type GetAdminDatastoreByStoreSnapshotsAnswer struct {
 	Protected bool `json:"protected"`
 
 	// Overall snapshot size (sum of all archive sizes).
-	Size int `json:"size,omitempty"`
+	Size int64 `json:"size,omitempty"`
 
 	// Task properties.
 	Verification *GetAdminDatastoreByStoreSnapshotsAnswerVerification `json:"verification,omitempty"`

@@ -8,11 +8,11 @@ type PostBackupUpgradeDynamicChunkRequest struct {
 	Digest string `json:"digest"`
 
 	// Encoded chunk size.
-	EncodedSize int `json:"encoded-size"`
+	EncodedSize int64 `json:"encoded-size"`
 
 	// Chunk size.
-	Size int `json:"size"`
+	Size int64 `json:"size"`
 
 	// Dynamic writer ID.
-	Wid int `json:"wid"`
+	Wid int64 `json:"wid"`
 }

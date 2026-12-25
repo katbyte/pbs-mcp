@@ -5,5 +5,5 @@ package pbs
 // PostTapeDriveByDriveUnloadRequest is an object the document declares inline.
 type PostTapeDriveByDriveUnloadRequest struct {
 	// Target slot number. If omitted, defaults to the slot that the drive was loaded from.
-	TargetSlot int `json:"target-slot,omitempty"`
+	TargetSlot int64 `json:"target-slot,omitempty"`
 }

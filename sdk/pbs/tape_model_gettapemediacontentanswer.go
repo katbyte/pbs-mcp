@@ -7,13 +7,13 @@ package pbs
 // Media content list entry
 type GetTapeMediaContentAnswer struct {
 	// Snapshot creation time (epoch)
-	BackupTime int `json:"backup-time"`
+	BackupTime int64 `json:"backup-time"`
 
 	// Media label text (or Barcode)
 	LabelText string `json:"label-text"`
 
 	// MediaSet Creation time stamp
-	MediaSetCtime int `json:"media-set-ctime"`
+	MediaSetCtime int64 `json:"media-set-ctime"`
 
 	// Media set name
 	MediaSetName string `json:"media-set-name"`
@@ -25,7 +25,7 @@ type GetTapeMediaContentAnswer struct {
 	Pool string `json:"pool"`
 
 	// Media set seq_nr
-	SeqNr int `json:"seq-nr"`
+	SeqNr int64 `json:"seq-nr"`
 
 	// Backup snapshot
 	Snapshot string `json:"snapshot"`

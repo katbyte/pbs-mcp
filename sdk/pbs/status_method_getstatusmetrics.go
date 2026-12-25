@@ -45,7 +45,7 @@ type GetStatusMetricsOptions struct {
 	History *bool
 
 	// Only return values with a timestamp > start-time. Only has an effect if 'history' is also set
-	StartTime *int
+	StartTime *int64
 }
 
 // ToHeaders returns the header parameters the options set.
@@ -60,7 +60,7 @@ func (o GetStatusMetricsOptions) ToQuery() *client.QueryParams {
 		out.Append("history", strconv.FormatBool(*o.History))
 	}
 	if o.StartTime != nil {
-		out.Append("start-time", strconv.Itoa(*o.StartTime))
+		out.Append("start-time", strconv.FormatInt(*o.StartTime, 10))
 	}
 	return &out
 }

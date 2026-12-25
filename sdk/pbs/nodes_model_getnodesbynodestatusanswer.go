@@ -37,7 +37,7 @@ type GetNodesByNodeStatusAnswer struct {
 	Swap *GetNodesByNodeStatusAnswerSwap `json:"swap"`
 
 	// The current uptime of the server.
-	Uptime int `json:"uptime"`
+	Uptime int64 `json:"uptime"`
 
 	// Total IO wait since last query.
 	Wait float64 `json:"wait"`

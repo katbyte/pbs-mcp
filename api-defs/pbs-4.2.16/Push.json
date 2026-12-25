@@ -77,7 +77,7 @@
           "JsonName": "max-depth",
           "Description": "How many levels of namespaces should be operated on (0 == no recursion, empty == automatic full recursion, namespace depths reduce maximum allowed value)",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           },
           "KeepsNull": true
         },
@@ -153,7 +153,7 @@
           "JsonName": "transfer-last",
           "Description": "Limit transfer to last N snapshots (per group), skipping others",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         },
         {
@@ -169,7 +169,7 @@
           "JsonName": "worker-threads",
           "Description": "The number of worker threads to process groups in parallel.",
           "Type": {
-            "Type": "Integer"
+            "Type": "Integer64"
           }
         }
       ]

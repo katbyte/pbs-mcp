@@ -7,7 +7,7 @@ package pbs
 // A line of a task's log.
 type GetNodesByNodeTasksByUpidLogAnswer struct {
 	// The line's number, from 1.
-	N int `json:"n"`
+	N int64 `json:"n"`
 
 	// The line's text.
 	T string `json:"t"`

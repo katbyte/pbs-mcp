@@ -16,25 +16,25 @@ type GetConfigPruneAnswer struct {
 	Id string `json:"id"`
 
 	// Number of daily backups to keep.
-	KeepDaily int `json:"keep-daily,omitempty"`
+	KeepDaily int64 `json:"keep-daily,omitempty"`
 
 	// Number of hourly backups to keep.
-	KeepHourly int `json:"keep-hourly,omitempty"`
+	KeepHourly int64 `json:"keep-hourly,omitempty"`
 
 	// Number of backups to keep.
-	KeepLast int `json:"keep-last,omitempty"`
+	KeepLast int64 `json:"keep-last,omitempty"`
 
 	// Number of monthly backups to keep.
-	KeepMonthly int `json:"keep-monthly,omitempty"`
+	KeepMonthly int64 `json:"keep-monthly,omitempty"`
 
 	// Number of weekly backups to keep.
-	KeepWeekly int `json:"keep-weekly,omitempty"`
+	KeepWeekly int64 `json:"keep-weekly,omitempty"`
 
 	// Number of yearly backups to keep.
-	KeepYearly int `json:"keep-yearly,omitempty"`
+	KeepYearly int64 `json:"keep-yearly,omitempty"`
 
 	// How many levels of namespaces should be operated on (0 == no recursion, empty == automatic full recursion, namespace depths reduce maximum allowed value)
-	MaxDepth int `json:"max-depth,omitempty"`
+	MaxDepth int64 `json:"max-depth,omitempty"`
 
 	// Namespace.
 	Ns string `json:"ns,omitempty"`

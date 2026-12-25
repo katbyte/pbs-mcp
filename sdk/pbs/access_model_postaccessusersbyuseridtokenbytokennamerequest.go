@@ -14,5 +14,5 @@ type PostAccessUsersByUseridTokenByTokenNameRequest struct {
 	Enable *bool `json:"enable,omitempty"`
 
 	// Account expiration date (seconds since epoch). '0' means no expiration date.
-	Expire int `json:"expire,omitempty"`
+	Expire int64 `json:"expire,omitempty"`
 }

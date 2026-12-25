@@ -10,10 +10,10 @@ type GetTapeScanChangersAnswer struct {
 	Kind string `json:"kind"`
 
 	// Device major number
-	Major int `json:"major"`
+	Major int64 `json:"major"`
 
 	// Device minor number
-	Minor int `json:"minor"`
+	Minor int64 `json:"minor"`
 
 	// Model (autodetected)
 	Model string `json:"model"`

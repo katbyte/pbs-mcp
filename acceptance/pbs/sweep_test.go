@@ -44,7 +44,7 @@ func noted(t *testing.T) *shapes.Notes {
 	t.Helper()
 
 	svc := service(t)
-	notes := &shapes.Notes{Rules: svc.AnswerRules}
+	notes := svc.AnswerNotes()
 	t.Cleanup(func() {
 		if err := notes.Save(svc.Path(svc.AnswersPath(svc.Version))); err != nil {
 			t.Error(err)

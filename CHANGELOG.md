@@ -1,11 +1,16 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-26)
 
-- **One settings file, in your home folder.** Breaking: one in the current folder is no longer read; `--config` names another.
+### Breaking
+
+- **One settings file, in your home folder.** One in the current folder is no longer read; `--config` names another.
 - **A name in the settings file that is no setting stops the start.** Before, it did nothing.
+- **`--read-only` is gone.** Drop it, as every tool only reads unless `--enable-write` is given.
+
+### Added
+
 - **`--log` sets how much is logged.** `LOG=debug` in the settings file does too.
-- **`--read-only` is gone.** Breaking: drop it, as every tool only reads unless `--enable-write` is given.
 
 ## 0.2.0 (2026-12-25)
 

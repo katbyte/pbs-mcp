@@ -49,4 +49,4 @@ A narrower role works where it covers the call: `DatastorePowerUser` protects an
 
 ## Logging
 
-`PBS_LOG` sets how much is logged: `INFO`, `DEBUG`, or `TRACE` for every call, with the token hidden.
+`--log` (`PBS_LOG`) sets how much is logged: `info`, `debug`, or `trace` for every call, with the token hidden.

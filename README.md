@@ -92,9 +92,11 @@ Each audit only reports, and changes nothing. [Audits](docs/audits.md) has every
 | `--allow-tools`, `--deny-tools` | `PBS_ALLOW_TOOLS`, `PBS_DENY_TOOLS` | add or take away tools by name |
 | `--listen` | `PBS_LISTEN` | serve over HTTP on this address, in place of stdio |
 | `--auth-token` | `PBS_AUTH_TOKEN` | the token an HTTP client must send |
-| | `PBS_LOG` | `INFO`, `DEBUG` or `TRACE` |
+| `--allow-no-auth` | `PBS_ALLOW_NO_AUTH` | serve over HTTP with no token, for anyone who can reach the port |
+| `--config` | `PBS_CONFIG` | read settings from this file, in place of `~/.pbs-mcp` |
+| `--log` | `PBS_LOG` | how much to log: `info`, `debug` or `trace` |
 
-The same settings can go in a `.pbs-mcp` file in `$HOME`, and in the working directory over it, as `SERVER=...` or `TOKEN_FILE=...` lines.
+The same settings can go in a `.pbs-mcp` file in your home directory, as `SERVER=...` or `TOKEN_FILE=...` lines. A name in it that is no setting stops the start. No file in the current directory is read.
 
 ## Use it from Go
 

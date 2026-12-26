@@ -1,8 +1,7 @@
-// Package cli implements the pbs-mcp command line interface: the cobra commands and the flag, environment and config file handling.
+// Package cli implements the pbs-mcp command line interface: the commands, and the settings each takes.
 package cli
 
 import (
-	"errors"
 	"fmt"
 	"strings"
 
@@ -10,36 +9,9 @@ import (
 	"github.com/katbyte/pandorest/client"
 	"github.com/katbyte/pbs-mcp/tools"
 	"github.com/spf13/cobra"
-	"github.com/spf13/viper"
 )
 
-func ValidateParams(params []string) func(cmd *cobra.Command, args []string) error {
-	return func(_ *cobra.Command, _ []string) error {
-		for _, p := range params {
-			if viper.GetString(p) != "" {
-				continue
-			}
-
-			return errors.New(p + " parameter can't be empty")
-		}
-
-		return nil
-	}
-}
-
-// connectionGiven refuses to start a command that talks to a server without an address and a token, before anything is sent.
-func connectionGiven(cmd *cobra.Command, args []string) error {
-	if err := ValidateParams([]string{"server"})(cmd, args); err != nil {
-		return err
-	}
-	if viper.GetString("token") == "" && viper.GetString("token-file") == "" {
-		return errors.New("token parameter can't be empty (or give token-file)")
-	}
-
-	return nil
-}
-
-func Make() (*cobra.Command, error) {
+func Make() *cobra.Command {
 	root := &cobra.Command{
 		Use:   "pbs-mcp [command]",
 		Short: "pbs-mcp is an MCP server and CLI for looking after a Proxmox Backup Server",
@@ -52,6 +24,8 @@ Complete documentation is available at https://github.com/katbyte/pbs-mcp`,
 		},
 	}
 
+	f := configureFlags(root)
+
 	root.AddCommand(&cobra.Command{
 		Use:           "version",
 		Short:         "Print the version number of pbs-mcp",
@@ -63,20 +37,20 @@ Complete documentation is available at https://github.com/katbyte/pbs-mcp`,
 		},
 	})
 
-	root.AddCommand(serveCmd())
-	root.AddCommand(toolsCmd())
+	root.AddCommand(serveCmd(f))
+	root.AddCommand(toolsCmd(f))
 
 	root.AddCommand(&cobra.Command{
 		Use:           "info",
 		Short:         "Check the connection and the token, and print the server's version",
 		Long:          `Connects to the configured Proxmox Backup Server with the API token and prints the version it runs: the way to find out that the address, the certificate and the token are right.`,
 		Args:          cobra.NoArgs,
-		PreRunE:       connectionGiven,
+		PreRunE:       func(cmd *cobra.Command, _ []string) error { return f.connection(cmd) },
 		SilenceErrors: true,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			cmd.SilenceUsage = true
 
-			c, err := GetFlags().NewClient()
+			c, err := f.NewClient()
 			if err != nil {
 				return err
 			}
@@ -91,11 +65,7 @@ Complete documentation is available at https://github.com/katbyte/pbs-mcp`,
 		},
 	})
 
-	if err := configureFlags(root); err != nil {
-		return nil, fmt.Errorf("unable to configure flags: %w", err)
-	}
-
-	return root, nil
+	return root
 }
 
 // kindWidth is how wide the kind column is: wide enough for "delete, asks" when a tool asks, and for "delete" when none does.
@@ -107,7 +77,7 @@ func kindWidth(asks int) int {
 	return len("delete")
 }
 
-func toolsCmd() *cobra.Command {
+func toolsCmd(f *FlagData) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "tools",
 		Short: "List the tools and toolsets, and what the current flags would register",
@@ -121,13 +91,13 @@ Needs no server: it reports what would be registered, not what a server accepts.
   pbs-mcp tools --toolsets all --ask          # every tool, those that change or delete asking first
   pbs-mcp tools -q                            # names only`,
 		Args:          cobra.NoArgs,
+		PreRunE:       func(cmd *cobra.Command, _ []string) error { return f.load(cmd) },
 		SilenceErrors: true,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			cmd.SilenceUsage = true
 			out := cmd.OutOrStdout()
 			quiet, _ := cmd.Flags().GetBool("quiet")
 
-			f := GetFlags()
 			opts, err := f.ToolOptions()
 			if err != nil {
 				return err
@@ -175,9 +145,9 @@ Needs no server: it reports what would be registered, not what a server accepts.
 				_, _ = fmt.Fprintf(out, "%d of them ask the person at the client before each call\n", asks)
 			}
 			switch {
-			case !f.EnableWrite:
+			case !opts.EnableWrite:
 				_, _ = fmt.Fprintln(out, "only tools that read are listed; --enable-write registers the ones that change something, and --enable-delete beside it the ones that delete; --ask beside them asks the person at the client before each call")
-			case !f.EnableDelete:
+			case !opts.EnableDelete:
 				_, _ = fmt.Fprintln(out, "delete tools are hidden; --enable-delete registers them")
 			default:
 			}

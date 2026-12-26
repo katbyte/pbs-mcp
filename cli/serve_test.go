@@ -11,21 +11,21 @@ import (
 	"github.com/katbyte/go-kt/mcp/server"
 	"github.com/katbyte/pbs-mcp/tools"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
+	"github.com/spf13/cobra"
 )
 
 const (
 	testBearer = "s3cret"
-	testListen = ":8080"
 	coreTool   = "server_info"
 )
 
-// Serving itself is go-kt's, tested there. What is this tool's own is what it hands over: the flags, and the names an operator and a client are told.
-func TestServeHandsOverTheFlagsAndThisToolsOwnNames(t *testing.T) {
+// Serving itself is go-kt's, tested there. What is this tool's own is what it hands over: the names an operator and a client are told.
+func TestServeHandsOverThisToolsOwnNames(t *testing.T) {
 	t.Parallel()
 
-	f := &FlagData{Listen: testListen, AuthToken: testBearer, AllowNoAuth: true}
-	if got, want := f.serveOptions(), (server.Options{Listen: testListen, AuthToken: testBearer, AllowNoAuth: true, Name: "pbs-mcp", EnvPrefix: "PBS"}); got != want {
-		t.Errorf("serveOptions = %+v, want %+v", got, want)
+	f := configureFlags(&cobra.Command{Use: toolName})
+	if want := (server.Options{Name: "pbs-mcp", EnvPrefix: "PBS"}); f.Serve != want {
+		t.Errorf("how it serves = %+v, want %+v", f.Serve, want)
 	}
 }
 
@@ -34,8 +34,8 @@ func TestServeHandsOverTheFlagsAndThisToolsOwnNames(t *testing.T) {
 func TestTheHealthProbeIsOpenAndTheEndpointIsBehindTheToken(t *testing.T) {
 	t.Parallel()
 
-	srv := mcp.NewServer(&mcp.Implementation{Name: "pbs-mcp", Version: "test"}, nil)
-	routes := server.Handler(srv, (&FlagData{AuthToken: testBearer}).serveOptions())
+	srv := mcp.NewServer(&mcp.Implementation{Name: toolName, Version: "test"}, nil)
+	routes := server.Handler(srv, server.Options{AuthToken: testBearer, Name: toolName, EnvPrefix: envPrefix})
 
 	rec := httptest.NewRecorder()
 	routes.ServeHTTP(rec, httptest.NewRequestWithContext(t.Context(), http.MethodGet, server.HealthPath, http.NoBody))
@@ -56,16 +56,13 @@ func TestTheHealthProbeIsOpenAndTheEndpointIsBehindTheToken(t *testing.T) {
 // --listen with no bearer token is an open port, so serve refuses it unless the operator said so in as many words, and the refusal names this tool's
 // own variables. It is refused before the server is asked anything.
 //
-//nolint:paralleltest // viper is global state; Make mutates it
+//nolint:paralleltest // the environment and the home folder are the process's, and run sets both
 func TestServeRefusesAnOpenPortAndAContradiction(t *testing.T) {
 	if _, err := run(t, "serve", "--server", testServer, "--token", testToken, "--listen", "127.0.0.1:0"); err == nil || !strings.Contains(err.Error(), "PBS_AUTH_TOKEN") || !strings.Contains(err.Error(), "PBS_ALLOW_NO_AUTH") {
 		t.Errorf("--listen with no token = %v, want a refusal naming both ways out", err)
 	}
-	if _, err := run(t, "serve", "--server", testServer, "--token", testToken, "--read-only", "--enable-write"); err == nil || !strings.Contains(err.Error(), "contradict") {
-		t.Errorf("--read-only beside --enable-write = %v", err)
-	}
-	if _, err := run(t, "serve", "--server", testServer, "--token", testToken, "--read-only", "--ask"); err == nil || !strings.Contains(err.Error(), "--read-only and --ask contradict") {
-		t.Errorf("--read-only beside --ask = %v", err)
+	if _, err := run(t, "serve", "--server", testServer, "--token", testToken, "--read-only"); err == nil || !strings.Contains(err.Error(), "unknown flag: --read-only") {
+		t.Errorf("--read-only, which is gone = %v", err)
 	}
 	if _, err := run(t, "serve", "--server", testServer, "--token", testToken, "--enable-delete"); err == nil || !strings.Contains(err.Error(), "--enable-delete needs --enable-write") {
 		t.Errorf("--enable-delete alone = %v", err)
@@ -77,7 +74,7 @@ func TestServeRefusesAnOpenPortAndAContradiction(t *testing.T) {
 
 // `pbs-mcp tools` needs no server, so it has to work with nothing configured.
 //
-//nolint:paralleltest // viper is global state; Make mutates it
+//nolint:paralleltest // the environment and the home folder are the process's, and run sets both
 func TestToolsListsWhatWouldBeRegisteredWithNothingConfigured(t *testing.T) {
 	out, err := run(t, "tools")
 	if err != nil {
@@ -108,7 +105,7 @@ func TestToolsListsWhatWouldBeRegisteredWithNothingConfigured(t *testing.T) {
 
 // What the listing holds and what it says is held back follow the flags, and a choice that cannot be made is refused as serve refuses it.
 //
-//nolint:paralleltest // viper is global state; Make mutates it
+//nolint:paralleltest // the environment and the home folder are the process's, and run sets both
 func TestToolsFollowsTheFlags(t *testing.T) {
 	if out, err := run(t, "tools", "--allow-tools", "server_i*", "-q"); err != nil || strings.TrimSpace(out) != coreTool {
 		t.Errorf("tools --allow-tools server_i* -q = %q, %v", out, err)
@@ -139,16 +136,8 @@ func TestToolsFollowsTheFlags(t *testing.T) {
 	if _, err = run(t, "tools", "--enable-delete"); err == nil || !strings.Contains(err.Error(), "--enable-delete needs --enable-write") {
 		t.Errorf("tools --enable-delete alone = %v", err)
 	}
-	if _, err = run(t, "tools", "--read-only", "--enable-write"); err == nil || !strings.Contains(err.Error(), "contradict") {
-		t.Errorf("tools --read-only --enable-write = %v", err)
-	}
-	if _, err = run(t, "tools", "--read-only", "--ask"); err == nil || !strings.Contains(err.Error(), "--read-only and --ask contradict") {
-		t.Errorf("tools --read-only --ask = %v", err)
-	}
-	for _, flags := range [][]string{{"--ask"}, {"--enable-delete", "--ask"}} {
-		if _, err = run(t, append([]string{"tools"}, flags...)...); err == nil || !strings.Contains(err.Error(), "--ask needs --enable-write") {
-			t.Errorf("tools %v = %v", flags, err)
-		}
+	if _, err = run(t, "tools", "--ask"); err == nil || !strings.Contains(err.Error(), "--ask needs --enable-write") {
+		t.Errorf("tools --ask alone = %v", err)
 	}
 	if _, err = run(t, "tools", "--toolsets", "nope"); err == nil || !strings.Contains(err.Error(), "core") || !strings.Contains(err.Error(), "server") {
 		t.Errorf("an unknown toolset = %v, want an error naming the sets and families", err)

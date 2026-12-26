@@ -53,10 +53,11 @@ func runSuite(m *testing.M) int {
 	for _, token := range []string{world.AdminToken, world.ReadToken} {
 		_, secret, _ := strings.Cut(token, ":")
 		suite.Secret(secret)
+		binary.Secrets = append(binary.Secrets, secret)
 	}
 
 	code := m.Run()
-	removeBinary()
+	binary.Remove()
 
 	// every registered tool must have answered something above, not only refused it. Only a whole run can say that, so a -run or -skip filter skips
 	// the check

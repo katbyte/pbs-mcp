@@ -9,7 +9,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func serveCmd() *cobra.Command {
+func serveCmd(f *FlagData) *cobra.Command {
 	return &cobra.Command{
 		Use:   "serve",
 		Short: "Run the MCP server (stdio by default, HTTP with --listen)",
@@ -27,23 +27,22 @@ its user is refused it.
 The server is not called at start: one that is down is something the tools report, not a reason to have no tools.`,
 		Args: cobra.NoArgs,
 		// the version comes first, so that a start that is refused still says what refused it
-		PreRunE: func(cmd *cobra.Command, args []string) error {
+		PreRunE: func(cmd *cobra.Command, _ []string) error {
 			announce("pbs-mcp %s starting", versionLine())
 
-			return connectionGiven(cmd, args)
+			return f.connection(cmd)
 		},
 		SilenceErrors: true,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			cmd.SilenceUsage = true
 
-			f := GetFlags()
 			opts, err := f.ToolOptions()
 			if err != nil {
 				return err
 			}
 			// an open port is refused before the server is asked anything; stdio has no port to guard
-			if f.Listen != "" {
-				if err := server.CheckAuth(f.serveOptions()); err != nil {
+			if f.Serve.Listen != "" {
+				if err := server.CheckAuth(f.Serve); err != nil {
 					return err
 				}
 			}
@@ -64,7 +63,7 @@ The server is not called at start: one that is down is something the tools repor
 			}
 			clog.Log.Infof("registered %d tools for the Proxmox Backup Server at %s", len(registered), c.Client.BaseURL)
 
-			return server.Run(cmd.Context(), srv, f.serveOptions())
+			return server.Run(cmd.Context(), srv, f.Serve)
 		},
 	}
 }

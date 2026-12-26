@@ -8,20 +8,14 @@
 package tools_test
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
-	"fmt"
-	"io"
-	"net"
 	"net/http"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"slices"
 	"strings"
 	"sync"
-	"syscall"
 	"testing"
 	"time"
 
@@ -30,151 +24,22 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
-var (
-	binOnce   sync.Once
-	binPath   string
-	binDir    string
-	errBinary error
-)
-
-// removeBinary deletes the binary the smoke test built, at the end of the run: it is built once for the suite, so no one test can clean it up.
-func removeBinary() {
-	if binDir != "" {
-		_ = os.RemoveAll(binDir)
-	}
-}
-
-// builtBinary builds pbs-mcp from this checkout, once per run, so the test speaks to the code in the tree rather than to whatever is installed.
-func builtBinary(t *testing.T) string {
-	t.Helper()
-
-	if !suite.Ready {
-		t.Skip(suite.NotReady)
-	}
-	binOnce.Do(func() {
-		// not t.TempDir: the binary is built once and outlives the test that built it
-		binDir, errBinary = os.MkdirTemp("", "pbs-mcp-binary") //nolint:usetesting // removed by removeBinary at the end of the run
-		if errBinary != nil {
-			return
-		}
-		binPath = filepath.Join(binDir, "pbs-mcp")
-		build := exec.CommandContext(context.Background(), "go", "build", "-o", binPath, ".") //nolint:gosec // G204: go build, with the arguments the test wrote
-		build.Dir = "../.."
-		if out, err := build.CombinedOutput(); err != nil {
-			errBinary = fmt.Errorf("building pbs-mcp: %w\n%s", err, out)
-		}
-	})
-	if errBinary != nil {
-		t.Fatal(errBinary)
-	}
-
-	return binPath
-}
-
-// bareEnv is an environment with nothing of ours in it: a stray PBS_* in the shell running the tests cannot change what is registered, and HOME is an
-// empty directory, so a real ~/.pbs-mcp cannot either.
-func bareEnv(t *testing.T, extra ...string) []string {
-	t.Helper()
-
-	return append([]string{"PATH=" + os.Getenv("PATH"), "HOME=" + t.TempDir()}, extra...)
-}
+// binary is pbs-mcp built from this checkout, once for the run, so the tests speak to the code in the tree and not to whatever is installed.
+var binary = &acctest.Binary{Root: "../..", Name: "pbs-mcp", CoverPkg: "./tools/...,./cli/...,./sdk/..."}
 
 // serverEnv is the environment a client would give the binary: the server under test, its fingerprint, and the admin token.
 func serverEnv(t *testing.T, extra ...string) []string {
 	t.Helper()
 
-	return bareEnv(t, append([]string{"PBS_SERVER=" + world.URL, "PBS_TOKEN=" + world.AdminToken, "PBS_FINGERPRINT=" + world.Fingerprint}, extra...)...)
+	return acctest.BareEnv(t, append([]string{"PBS_SERVER=" + world.URL, "PBS_TOKEN=" + world.AdminToken, "PBS_FINGERPRINT=" + world.Fingerprint}, extra...)...)
 }
 
-// secrets are what the binary must never write: both tokens' secrets.
-func secrets() []string {
-	out := make([]string, 0, 2)
-	for _, token := range []string{world.AdminToken, world.ReadToken} {
-		_, secret, _ := strings.Cut(token, ":")
-		out = append(out, secret)
-	}
-
-	return out
-}
-
-// syncBuffer collects output a process writes while a test reads it.
-type syncBuffer struct {
-	mu  sync.Mutex
-	buf bytes.Buffer
-}
-
-func (b *syncBuffer) Write(p []byte) (int, error) {
-	b.mu.Lock()
-	defer b.mu.Unlock()
-
-	return b.buf.Write(p)
-}
-
-func (b *syncBuffer) String() string {
-	b.mu.Lock()
-	defer b.mu.Unlock()
-
-	return b.buf.String()
-}
-
-// teeReadCloser is a reader that also closes the process's stdout.
-type teeReadCloser struct {
-	io.Reader
-	io.Closer
-}
-
-// stdio starts "pbs-mcp serve" as a client does, connects an MCP session over its stdin and stdout, and keeps everything the process wrote to
-// each stream so a test can read them. dir is the working directory, for the config file.
-func stdio(t *testing.T, dir string, env []string, args ...string) (session *mcp.ClientSession, wrote, wroteErr *syncBuffer) {
+// stdio starts "pbs-mcp serve" as a client does, in an empty folder, and connects an MCP session over its stdin and stdout, keeping everything
+// the process wrote to each stream so a test can read them.
+func stdio(t *testing.T, env []string, args ...string) (session *mcp.ClientSession, wrote, wroteErr *acctest.Output) {
 	t.Helper()
 
-	ctx := context.WithoutCancel(t.Context())
-	cmd := exec.CommandContext(ctx, builtBinary(t), append([]string{"serve"}, args...)...) //nolint:gosec // G204: the binary this test built itself, run with the arguments the test wrote
-	cmd.Env = env
-	cmd.Dir = dir
-	stdin, err := cmd.StdinPipe()
-	if err != nil {
-		t.Fatal(err)
-	}
-	stdout, err := cmd.StdoutPipe()
-	if err != nil {
-		t.Fatal(err)
-	}
-	out, errOut := &syncBuffer{}, &syncBuffer{}
-	cmd.Stderr = errOut
-	if err := cmd.Start(); err != nil {
-		t.Fatal(err)
-	}
-
-	session, err = mcp.NewClient(&mcp.Implementation{Name: "binary-test", Version: "0"}, nil).Connect(ctx, &mcp.IOTransport{Reader: teeReadCloser{Reader: io.TeeReader(stdout, out), Closer: stdout}, Writer: stdin}, nil)
-	if err != nil {
-		_ = cmd.Process.Kill()
-		t.Fatalf("connecting to the binary over stdio: %v\nstderr: %s", err, errOut)
-	}
-	t.Cleanup(func() {
-		_ = session.Close()
-		_ = cmd.Process.Kill()
-		_ = cmd.Wait()
-	})
-
-	return session, out, errOut
-}
-
-// toolNamesOf lists the tools a session's server registered.
-func toolNamesOf(t *testing.T, session *mcp.ClientSession) []string {
-	t.Helper()
-
-	res, err := session.ListTools(t.Context(), nil)
-	if err != nil {
-		t.Fatal(err)
-	}
-	listed := make([]string, 0, len(res.Tools))
-	for _, tool := range res.Tools {
-		listed = append(listed, tool.Name)
-	}
-	slices.Sort(listed)
-
-	return listed
+	return binary.Stdio(t, "", env, append([]string{"serve"}, args...)...)
 }
 
 // through calls a tool that takes no arguments over the session and returns what it answered, held to what the tool says it answers.
@@ -217,7 +82,9 @@ func reachedThrough(t *testing.T, session *mcp.ClientSession) bool {
 //
 //nolint:paralleltest // each starts the binary, and they share one server
 func TestTheBinarySpeaksOnlyTheProtocolOnStdout(t *testing.T) {
-	session, out, errOut := stdio(t, t.TempDir(), serverEnv(t, "PBS_LOG=TRACE"), "--toolsets", "all")
+	live(t)
+
+	session, out, errOut := stdio(t, serverEnv(t, "PBS_LOG=TRACE"), "--toolsets", "all")
 
 	if !reachedThrough(t, session) {
 		t.Error("server_info through the binary does not answer for the test server with the admin token")
@@ -237,19 +104,14 @@ func TestTheBinarySpeaksOnlyTheProtocolOnStdout(t *testing.T) {
 			t.Fatalf("stdout line %d is not a protocol message, which breaks the stream: %q", i+1, line)
 		}
 	}
-	// the logging that must not be on stdout does happen, on stderr: the version it started as first, the start, and the traffic at trace, with no
-	// secret in it
+	// the logging that must not be on stdout does happen, on stderr: the version it started as first, the start, and the traffic at trace. The
+	// harness fails the test if a token's secret is in any of it
 	logged := errOut.String()
 	if !strings.Contains(logged, "registered") || !strings.Contains(logged, "/api2/json/version") {
 		t.Errorf("stderr has no start line and no traffic at trace level: %q", logged)
 	}
 	if first, _, _ := strings.Cut(logged, "\n"); !strings.Contains(first, `msg="pbs-mcp `) || !strings.HasSuffix(first, ` starting"`) {
 		t.Errorf("stderr does not open with the version the binary started as: %q", first)
-	}
-	for _, secret := range secrets() {
-		if strings.Contains(logged, secret) || strings.Contains(out.String(), secret) {
-			t.Error("a token's secret is in what the binary wrote")
-		}
 	}
 }
 
@@ -263,6 +125,8 @@ var (
 //
 //nolint:paralleltest // each starts the binary, and they share one server
 func TestTheBinaryRegistersWhatTheFlagsAsk(t *testing.T) {
+	live(t)
+
 	for _, c := range []struct {
 		name string
 		env  []string
@@ -278,34 +142,66 @@ func TestTheBinaryRegistersWhatTheFlagsAsk(t *testing.T) {
 		{name: "the same, each asking first", args: []string{"--allow-tools", "*_snapshot_delete,task_*", "--enable-write", "--enable-delete", "--ask"}, want: []string{"backup_snapshot_delete", "task_get", "task_list", "task_log", "task_stop"}},
 	} {
 		t.Run(c.name, func(t *testing.T) { //nolint:paralleltest // as the test
-			// an empty working directory: only the flags and the environment under test decide what is registered
-			session, _, _ := stdio(t, t.TempDir(), serverEnv(t, c.env...), c.args...)
+			// an empty folder and an empty home: only the flags and the environment under test decide what is registered
+			session, _, _ := stdio(t, serverEnv(t, c.env...), c.args...)
 			slices.Sort(c.want)
-			if listed := toolNamesOf(t, session); !slices.Equal(listed, c.want) {
+			if listed := acctest.ToolNamesOf(t, session); !slices.Equal(listed, c.want) {
 				t.Errorf("registered %v, want %v", listed, c.want)
 			}
 		})
 	}
 }
 
-// A .pbs-mcp in the working directory is how a project configures the binary without putting a token in .mcp.json. A setting of two words is
-// spelled there as the environment spells it.
+// A .pbs-mcp in the home folder is how the binary is configured without putting a token in .mcp.json, and --config names another to read in its
+// place. One in the folder the binary is started in is not read: nothing left in a project can say where a token goes.
 //
 //nolint:paralleltest // each starts the binary, and they share one server
-func TestTheBinaryReadsTheConfigFileInTheWorkingDirectory(t *testing.T) {
-	dir := t.TempDir()
-	config := "SERVER=" + world.URL + "\nTOKEN=" + world.AdminToken + "\nPBS_FINGERPRINT=" + world.Fingerprint + "\nTOOLSETS=remote\n"
-	if err := os.WriteFile(filepath.Join(dir, ".pbs-mcp"), []byte(config), 0o600); err != nil {
-		t.Fatal(err)
+func TestTheBinaryReadsTheSettingsFileAtHomeOrTheOneNamed(t *testing.T) {
+	live(t)
+
+	settings := "SERVER=" + world.URL + "\nTOKEN='" + world.AdminToken + "'\nPBS_FINGERPRINT=" + world.Fingerprint + "\nTOOLSETS=remote\nLOG=trace\n"
+	write := func(dir, name string) string {
+		t.Helper()
+
+		path := filepath.Join(dir, name)
+		if err := os.WriteFile(path, []byte(settings), 0o600); err != nil {
+			t.Fatal(err)
+		}
+
+		return path
 	}
 
 	// nothing in the environment: the file is all it has
-	session, _, _ := stdio(t, dir, bareEnv(t))
-	if listed := toolNamesOf(t, session); !slices.Contains(listed, "remote_list") || len(listed) != len(core)+2 {
-		t.Errorf("the toolset in the config file was not used: %v", listed)
+	home := t.TempDir()
+	write(home, ".pbs-mcp")
+	for name, start := range map[string]func() (*mcp.ClientSession, *acctest.Output){
+		"the one at home": func() (*mcp.ClientSession, *acctest.Output) {
+			session, _, logged := stdio(t, acctest.BareEnv(t, "HOME="+home))
+
+			return session, logged
+		},
+		"the one --config names": func() (*mcp.ClientSession, *acctest.Output) {
+			session, _, logged := stdio(t, acctest.BareEnv(t), "--config", write(t.TempDir(), "work"))
+
+			return session, logged
+		},
+	} {
+		session, logged := start()
+		if listed := acctest.ToolNamesOf(t, session); !slices.Contains(listed, "remote_list") || len(listed) != len(core)+2 {
+			t.Errorf("the toolset in %s was not used: %v", name, listed)
+		}
+		if !reachedThrough(t, session) {
+			t.Errorf("the address, the fingerprint and the token in %s did not reach the client", name)
+		}
+		// how much is logged is a setting too: at trace, every call is
+		if !strings.Contains(logged.String(), "/api2/json/version") {
+			t.Errorf("the log level in %s was not used: %q", name, logged)
+		}
 	}
-	if !reachedThrough(t, session) {
-		t.Error("the address, the fingerprint and the token in the config file did not reach the client")
+
+	// started in the folder that holds one, with an empty home, it has no server
+	if _, stderr, err := binary.Run(t, home, acctest.BareEnv(t), "serve"); err == nil || !strings.Contains(stderr, "server parameter can't be empty") {
+		t.Errorf("started in a folder holding a settings file: %v\n%s", err, stderr)
 	}
 }
 
@@ -315,21 +211,10 @@ func TestTheBinaryReadsTheConfigFileInTheWorkingDirectory(t *testing.T) {
 func TestTheBinaryServesHTTP(t *testing.T) {
 	const token = "zzyzx-binary-token" //nolint:gosec // G101: a made-up value for the throwaway server, which is no credential of anything real
 
-	ctx := context.WithoutCancel(t.Context())
-	addr := freePort(t)
-	cmd := exec.CommandContext(ctx, builtBinary(t), "serve", "--listen", addr, "--auth-token", token, "--toolsets", "all") //nolint:gosec // G204: the binary this test built itself, run with the arguments the test wrote
-	cmd.Env = serverEnv(t)
-	errOut := &syncBuffer{}
-	cmd.Stderr, cmd.Stdout = errOut, errOut
-	if err := cmd.Start(); err != nil {
-		t.Fatal(err)
-	}
-	exited := make(chan error, 1)
-	go func() { exited <- cmd.Wait() }()
-	t.Cleanup(func() { _ = cmd.Process.Kill() })
+	live(t)
 
-	base := "http://" + addr
-	waitHealthy(t, base, exited, errOut)
+	ctx := context.WithoutCancel(t.Context())
+	base, errOut, stop := binary.HTTP(t, "", serverEnv(t), "serve", "--auth-token", token, "--toolsets", "all")
 
 	// get answers the status and the challenge, if any
 	get := func(path, auth string) (status int, challenge string) {
@@ -374,7 +259,7 @@ func TestTheBinaryServesHTTP(t *testing.T) {
 	var session *mcp.ClientSession
 	t.Run("and serves the protocol with it", func(t *testing.T) { //nolint:paralleltest // each step needs the one before it
 		var err error
-		session, err = mcp.NewClient(&mcp.Implementation{Name: "binary-test", Version: "0"}, nil).Connect(ctx, &mcp.StreamableClientTransport{Endpoint: base + "/mcp", HTTPClient: &http.Client{Transport: bearer(token)}}, nil)
+		session, err = mcp.NewClient(&mcp.Implementation{Name: "binary-test", Version: "0"}, nil).Connect(ctx, &mcp.StreamableClientTransport{Endpoint: base + "/mcp", HTTPClient: &http.Client{Transport: acctest.Bearer(token)}}, nil)
 		if err != nil {
 			t.Fatalf("connecting over HTTP: %v\n%s", err, errOut)
 		}
@@ -389,102 +274,42 @@ func TestTheBinaryServesHTTP(t *testing.T) {
 		if session == nil {
 			t.Skip("no session to hold open")
 		}
-		asked := time.Now()
-		if err := cmd.Process.Signal(syscall.SIGTERM); err != nil {
-			t.Fatal(err)
-		}
-		select {
-		case err := <-exited:
-			if err != nil {
-				t.Errorf("exit after SIGTERM: %v\n%s", err, errOut)
-			}
-			// a container gets ten seconds to stop before it is killed
-			if took := time.Since(asked); took > 5*time.Second {
-				t.Errorf("took %s to stop with a client connected", took.Round(time.Millisecond))
-			}
-		case <-time.After(shutdownGrace):
-			t.Errorf("still running %s after SIGTERM", shutdownGrace)
+		// a container gets ten seconds to stop before it is killed, so this one gets five
+		if err := stop(5 * time.Second); err != nil {
+			t.Errorf("asked to stop with a client connected: %v\n%s", err, errOut)
 		}
 	})
-}
-
-// shutdownGrace is how long the binary gets to drain and exit.
-const shutdownGrace = 15 * time.Second
-
-// bearer adds the HTTP endpoint's token to every request.
-func bearer(token string) http.RoundTripper {
-	return roundTripper(func(r *http.Request) (*http.Response, error) {
-		r.Header.Set("Authorization", "Bearer "+token)
-
-		return http.DefaultTransport.RoundTrip(r)
-	})
-}
-
-type roundTripper func(*http.Request) (*http.Response, error)
-
-func (f roundTripper) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
-
-// freePort is an address nothing is listening on, for --listen.
-func freePort(t *testing.T) string {
-	t.Helper()
-
-	l, err := (&net.ListenConfig{}).Listen(t.Context(), "tcp", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := l.Close(); err != nil {
-		t.Fatal(err)
-	}
-
-	return l.Addr().String()
-}
-
-// waitHealthy polls the health probe until the server answers it, failing with whatever the process said if it exits first.
-func waitHealthy(t *testing.T, base string, exited <-chan error, out *syncBuffer) {
-	t.Helper()
-
-	for range 100 {
-		select {
-		case err := <-exited:
-			t.Fatalf("the server exited before serving: %v\n%s", err, out)
-		default:
-		}
-		req, err := http.NewRequestWithContext(t.Context(), http.MethodGet, base+"/healthz", http.NoBody)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if res, err := http.DefaultClient.Do(req); err == nil {
-			body, _ := io.ReadAll(res.Body)
-			_ = res.Body.Close()
-			if res.StatusCode == http.StatusOK && strings.TrimSpace(string(body)) == "ok" {
-				return
-			}
-		}
-		time.Sleep(100 * time.Millisecond)
-	}
-	t.Fatalf("no health response from the server\n%s", out)
 }
 
 // A start that cannot work has to say so and stop. A client waiting on stdio sees nothing at all otherwise, and a container restarts in a loop.
 //
 //nolint:paralleltest // each starts the binary, and they share one server
 func TestTheBinaryRefusesAStartItCannotMake(t *testing.T) {
+	live(t)
+
+	wrongHome := t.TempDir()
+	if err := os.WriteFile(filepath.Join(wrongHome, ".pbs-mcp"), []byte("READ_ONLY=true\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+
 	for _, c := range []struct {
 		name string
 		env  []string
 		args []string
 		says string
 	}{
-		{name: "no server", env: bareEnv(t), says: "server parameter can't be empty"},
-		{name: "no token", env: bareEnv(t, "PBS_SERVER="+world.URL), says: "token parameter can't be empty"},
-		{name: "a token without its secret", env: bareEnv(t, "PBS_SERVER="+world.URL, "PBS_TOKEN="+testenv.Admin), says: "secret"},
-		{name: "a fingerprint that is not one", env: bareEnv(t, "PBS_SERVER="+world.URL, "PBS_TOKEN="+world.AdminToken, "PBS_FINGERPRINT=zzyzx"), says: "fingerprint"},
+		{name: "no server", env: acctest.BareEnv(t), says: "server parameter can't be empty"},
+		{name: "no token", env: acctest.BareEnv(t, "PBS_SERVER="+world.URL), says: "token parameter can't be empty"},
+		{name: "a token without its secret", env: acctest.BareEnv(t, "PBS_SERVER="+world.URL, "PBS_TOKEN="+testenv.Admin), says: "secret"},
+		{name: "a fingerprint that is not one", env: acctest.BareEnv(t, "PBS_SERVER="+world.URL, "PBS_TOKEN="+world.AdminToken, "PBS_FINGERPRINT=zzyzx"), says: "fingerprint"},
+		{name: "a settings file with a name that is no setting", env: serverEnv(t, "HOME="+wrongHome), says: "READ_ONLY in " + filepath.Join(wrongHome, ".pbs-mcp") + " names no setting"},
+		{name: "a setting that is not a value its flag takes", env: serverEnv(t, "PBS_ASK=maybe"), says: "PBS_ASK is not a value --ask takes"},
+		{name: "a log level that is none", env: serverEnv(t, "PBS_LOG=zzyzx"), says: "PBS_LOG is not a value --log takes"},
 		{name: "--listen with no auth token", args: []string{"--listen", "127.0.0.1:0"}, says: "--auth-token"},
 		{name: "a toolset that does not exist", args: []string{"--toolsets", "zzyzx"}, says: "zzyzx"},
 		{name: "an allow pattern matching nothing", args: []string{"--allow-tools", "zzyzx_*"}, says: "zzyzx_*"},
 		{name: "deleting with no leave to change", args: []string{"--enable-delete"}, says: "--enable-delete needs --enable-write"},
-		{name: "reading only and changing at once", args: []string{"--read-only", "--enable-write"}, says: "contradict each other"},
-		{name: "reading only and asking to change at once", args: []string{"--read-only", "--ask"}, says: "--read-only and --ask contradict"},
+		{name: "--read-only, which is gone", args: []string{"--read-only"}, says: "unknown flag: --read-only"},
 		{name: "asking with nothing to ask about", args: []string{"--ask"}, says: "--ask needs --enable-write"},
 		{name: "a flag there is none of", args: []string{"--zzyzx"}, says: "zzyzx"},
 	} {
@@ -493,34 +318,14 @@ func TestTheBinaryRefusesAStartItCannotMake(t *testing.T) {
 			if env == nil {
 				env = serverEnv(t)
 			}
-			cmd := exec.CommandContext(context.WithoutCancel(t.Context()), builtBinary(t), append([]string{"serve"}, c.args...)...) //nolint:gosec // G204: the binary this test built itself, run with the arguments the test wrote
-			cmd.Env = env
-			cmd.Dir = t.TempDir() // no .pbs-mcp to fall back on
-			out := &syncBuffer{}
-			cmd.Stdout, cmd.Stderr = out, out
-
-			done := make(chan error, 1)
-			if err := cmd.Start(); err != nil {
-				t.Fatal(err)
+			// a bad start has to fail, not hang: the harness stops one still running after a minute, and says so
+			stdout, stderr, err := binary.Run(t, "", env, append([]string{"serve"}, c.args...)...)
+			out := stdout + stderr
+			if err == nil {
+				t.Errorf("exited 0, want a refusal: %s", out)
 			}
-			go func() { done <- cmd.Wait() }()
-
-			select {
-			case err := <-done:
-				if err == nil {
-					t.Errorf("exited 0, want a refusal: %s", out)
-				}
-			case <-time.After(shutdownGrace):
-				_ = cmd.Process.Kill()
-				t.Fatalf("still running: a bad start has to fail, not hang\n%s", out)
-			}
-			if got := out.String(); !strings.Contains(got, c.says) {
-				t.Errorf("said %q, want it to name %q", got, c.says)
-			}
-			for _, secret := range secrets() {
-				if strings.Contains(out.String(), secret) {
-					t.Error("the refusal repeats a token's secret")
-				}
+			if !strings.Contains(out, c.says) {
+				t.Errorf("said %q, want it to name %q", out, c.says)
 			}
 		})
 	}
@@ -533,7 +338,9 @@ func TestTheBinaryRefusesAStartItCannotMake(t *testing.T) {
 func TestTheBinarySaysTheTokenIsWrongWhenAToolIsCalled(t *testing.T) {
 	const wrong = "0f0e0d0c-zzyz-4zzy-8zzy-zzyzxzzyzxzz"
 
-	session, out, errOut := stdio(t, t.TempDir(), bareEnv(t, "PBS_SERVER="+world.URL, "PBS_TOKEN="+testenv.Admin+":"+wrong, "PBS_FINGERPRINT="+world.Fingerprint))
+	live(t)
+
+	session, out, errOut := stdio(t, acctest.BareEnv(t, "PBS_SERVER="+world.URL, "PBS_TOKEN="+testenv.Admin+":"+wrong, "PBS_FINGERPRINT="+world.Fingerprint))
 	res, err := session.CallTool(t.Context(), &mcp.CallToolParams{Name: "server_info"})
 	if err != nil {
 		t.Fatal(err)
@@ -555,7 +362,7 @@ func TestTheBinarySaysTheTokenIsWrongWhenAToolIsCalled(t *testing.T) {
 func TestTheBinaryRefusesAChangeItCannotAskAbout(t *testing.T) {
 	live(t)
 
-	session, _, _ := stdio(t, t.TempDir(), serverEnv(t), "--enable-write", "--enable-delete", "--ask", "--allow-tools", "namespace_*")
+	session, _, _ := stdio(t, serverEnv(t), "--enable-write", "--enable-delete", "--ask", "--allow-tools", "namespace_*")
 	res, err := session.CallTool(t.Context(), &mcp.CallToolParams{Name: "namespace_create", Arguments: map[string]any{"datastore": testenv.Archive, "namespace": "never-asked"}})
 	if err != nil {
 		t.Fatal(err)
@@ -581,18 +388,9 @@ func TestTheBinaryAsksOverHTTP(t *testing.T) {
 	const token, ns = "zzyzx-asking-token", "asked-over-http" //nolint:gosec // G101: a made-up value for the throwaway server, which is no credential of anything real
 	ctx := context.WithoutCancel(t.Context())
 
-	addr := freePort(t)
-	cmd := exec.CommandContext(ctx, builtBinary(t), "serve", "--listen", addr, "--auth-token", token, "--enable-write", "--enable-delete", "--ask", "--allow-tools", "namespace_*") //nolint:gosec // G204: the binary this test built itself, run with the arguments the test wrote
-	cmd.Env = serverEnv(t)
-	errOut := &syncBuffer{}
-	cmd.Stderr, cmd.Stdout = errOut, errOut
-	if err := cmd.Start(); err != nil {
-		t.Fatal(err)
-	}
-	exited := make(chan error, 1)
-	go func() { exited <- cmd.Wait() }()
-	t.Cleanup(func() { _ = cmd.Process.Kill() })
-	waitHealthy(t, "http://"+addr, exited, errOut)
+	live(t)
+
+	base, errOut, _ := binary.HTTP(t, "", serverEnv(t), "serve", "--auth-token", token, "--enable-write", "--enable-delete", "--ask", "--allow-tools", "namespace_*")
 
 	// the user answers what say holds, and every question is kept
 	var mu sync.Mutex
@@ -605,7 +403,7 @@ func TestTheBinaryAsksOverHTTP(t *testing.T) {
 
 		return &mcp.ElicitResult{Action: say}, nil
 	}
-	session, err := mcp.NewClient(&mcp.Implementation{Name: "binary-test", Version: "0"}, &mcp.ClientOptions{ElicitationHandler: answer}).Connect(ctx, &mcp.StreamableClientTransport{Endpoint: "http://" + addr + "/mcp", HTTPClient: &http.Client{Transport: bearer(token)}}, nil)
+	session, err := mcp.NewClient(&mcp.Implementation{Name: "binary-test", Version: "0"}, &mcp.ClientOptions{ElicitationHandler: answer}).Connect(ctx, &mcp.StreamableClientTransport{Endpoint: base + "/mcp", HTTPClient: &http.Client{Transport: acctest.Bearer(token)}}, nil)
 	if err != nil {
 		t.Fatalf("connecting over HTTP: %v\n%s", err, errOut)
 	}
@@ -654,17 +452,17 @@ func TestTheBinaryAsksOverHTTP(t *testing.T) {
 //
 //nolint:paralleltest // each starts the binary, and they share one server
 func TestTheBinarysCommandsForAPerson(t *testing.T) {
+	live(t)
+
 	run := func(t *testing.T, args ...string) string {
 		t.Helper()
-		cmd := exec.CommandContext(context.WithoutCancel(t.Context()), builtBinary(t), args...) //nolint:gosec // G204: the binary this test built itself, run with the arguments the test wrote
-		cmd.Env = serverEnv(t)
-		cmd.Dir = t.TempDir()
-		out, err := cmd.Output()
+
+		out, _, err := binary.Run(t, "", serverEnv(t), args...)
 		if err != nil {
 			t.Fatalf("%v: %v", args, err)
 		}
 
-		return string(out)
+		return out
 	}
 
 	if got := run(t, "version"); !strings.HasPrefix(got, "pbs-mcp ") {

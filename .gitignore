@@ -7,7 +7,6 @@ dist/
 .tools/venv/
 .tools/npm/
 .env
-.pbs-mcp
 .coverage/
 
 # what the live tests need to log into the throwaway server, written by make testacc

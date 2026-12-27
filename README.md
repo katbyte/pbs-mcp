@@ -2,7 +2,6 @@
 
 [![GitHub release](https://img.shields.io/github/v/release/katbyte/pbs-mcp?color=blueviolet)](https://github.com/katbyte/pbs-mcp/releases/latest)
 [![Go Version](https://img.shields.io/github/go-mod/go-version/katbyte/pbs-mcp?color=00ADD8)](https://github.com/katbyte/pbs-mcp/blob/main/go.mod)
-[![License](https://img.shields.io/github/license/katbyte/pbs-mcp?color=blue)](https://github.com/katbyte/pbs-mcp/blob/main/LICENSE)
 ![build](https://github.com/katbyte/pbs-mcp/actions/workflows/build.yaml/badge.svg)
 ![tests](https://github.com/katbyte/pbs-mcp/actions/workflows/pr-tests.yaml/badge.svg)
 ![acceptance](https://github.com/katbyte/pbs-mcp/actions/workflows/pr-acceptance.yaml/badge.svg)

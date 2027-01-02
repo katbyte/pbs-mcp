@@ -18,6 +18,13 @@ An [MCP](https://modelcontextprotocol.io) server, CLI and Go SDK for looking aft
 
 Take a binary from [the releases](https://github.com/katbyte/pbs-mcp/releases), run the image `ghcr.io/katbyte/pbs-mcp`, or build it with `make install`. It is built and tested against Proxmox Backup Server 4.2.
 
+Every release is signed with cosign and carries a record of how it was built. To check a download, or the image:
+
+```bash
+gh attestation verify pbs-mcp_*_linux_amd64.tar.gz --repo katbyte/pbs-mcp
+gh attestation verify oci://ghcr.io/katbyte/pbs-mcp:latest --repo katbyte/pbs-mcp
+```
+
 ## Quick start
 
 Make an API token in the server's interface (Configuration, then Access Control, then API Token), and give it and its user the `Audit` role on `/`. [Connecting](docs/connecting.md) has the roles for changing things too.
